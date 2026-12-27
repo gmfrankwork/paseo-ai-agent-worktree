@@ -1,209 +1,138 @@
-<div align="center">
-
 # Paseo AI Agent Worktree
 
-**[开始实战：从空仓库到第一份可审核的书目说明 →](docs/field-guide/README.md)**
+用 **13 个连续实验**，在自己的 GitHub 仓库里完成一次图书管理需求的交付：从建仓、分支管理，到用 Git Worktree 隔离任务、在 Paseo 中分配工作，再通过 Pull Request（PR，合并请求）审核和集成。
 
-按 13 个连续实验操作，或直接读 [Issue #3 全流程复盘](cases/issue-3.md)。已有仓库的读者请用独立练习目录，不要在正式项目重复建仓。
+**[从第 1 课开始 →](labs/001-repository.md)**　·　[环境准备与完整手册](docs/field-guide/README.md)　·　[下载 v0.1.0 离线手册](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v0.1.0/Git-Paseo-v0.1.0.html)
 
-### 基于 Paseo 与 Git Worktree 的多 AI 智能体协同开发实战
+你将交付两份小文件：`docs/book.md` 定义书目字段，`examples/book.txt` 给出一条示例。最终它们应出现在练习库的 `develop`，而 `main` 不包含这次任务的修改。**这是开发流程练习，不是可运行的图书管理系统。**
 
-A hands-on guide to multi-agent software development with
-Paseo, Git Worktrees and GitHub.
+## 从哪里开始？
 
-![Git](https://img.shields.io/badge/Git-Worktree-F05032?logo=git&logoColor=white)
-![GitHub](https://img.shields.io/badge/GitHub-Actions-2088FF?logo=githubactions&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-green)
-![Status](https://img.shields.io/badge/Status-In%20Progress-orange)
+| 你的情况 | 建议入口 |
+|---|---|
+| 第一次使用 GitHub 和 Git | 先看[环境准备](docs/field-guide/README.md)，再按下表从 LAB-001 顺序做。准备 GitHub 账号、浏览器和 Git 2.31+，终端示例使用 macOS。 |
+| 已有 `main` 和 `develop`，想了解 Worktree | 先看[为什么只克隆一次](docs/field-guide/worktrees.md)。只有远端分支时从 [LAB-004](labs/004-clone.md) 开始；已有两棵工作树则直接做 [LAB-006 的只读检查](labs/006-isolation.md)。 |
+| 想把现有工作树接入 Paseo | 从 [LAB-007](labs/007-paseo.md) 开始，先核对启动目录和分支，再使用[分阶段 AI 提示词](prompts/handbook.md)。 |
+| 想先看一次真实交付 | 阅读 [Issue #3 到 PR #4 的完整复盘](cases/issue-3.md)，再从 [LAB-008](labs/008-issue.md) 动手。案例中的提交号不是你的练习答案。 |
 
-</div>
+> [!IMPORTANT]
+> 新手请使用自己的独立练习库 `book-flow-lab`，不要在本仓库或已有业务仓库里照做写入和清理步骤。没有 Paseo 或 AI 也可以用终端完成 Git 主线；跳过的界面操作不计为已验证。
 
----
+## 仓库里的文件夹分别放什么？
 
-## 📖 项目介绍
+第一次学习先看 `docs/field-guide/` 选路线，再到 `labs/` 动手。其他目录按需查阅，不必按 GitHub 的文件夹排列顺序阅读。
 
-本项目是一套面向开发者的 AI 多智能体协同开发实战教程。
+| 目录 | 什么时候用 | 推荐先看 |
+|---|---|---|
+| [`docs/`](docs/) | 找教程总目录或了解如何编写教程。这里既有读者手册，也有给作者的规范。 | [教程编写规范](docs/WRITING_GUIDE.md)（供作者使用） |
+| [`docs/field-guide/`](docs/field-guide/) | 开始前准备环境、理解目录设计，学完后按验收表自测。 | [学习路线与环境准备](docs/field-guide/README.md) |
+| [`labs/`](labs/) | 跟着 13 篇编号实验逐步操作、核对结果和做练习。`LAB_TEMPLATE.md` 是写新实验用的模板，不是第 1 课。 | [LAB-001 创建练习库](labs/001-repository.md) |
+| [`cases/`](cases/) | 对照真实项目的提交、审核与合并记录，理解实验结果为什么会变化。 | [Issue #3 交付复盘](cases/issue-3.md) |
+| [`prompts/`](prompts/) | 需要 AI 协助检查、开发或审核时，按阶段选择提示词并替换占位符。 | [分阶段授权提示词](prompts/handbook.md) |
+| [`faq/`](faq/) | 命令报错、分支状态或界面与预期不同时，按现象查原因和恢复方法。 | [常见问题与排错](faq/field-guide.md) |
 
-通过从零构建一个图书管理系统，学习如何将 Git Worktree、
-Paseo、GitHub Issues、GitHub Projects 和 GitHub Actions
-结合起来，建立一套可复现的 AI 辅助软件开发流程。
+注意区分：上表是**同一份仓库里的内容目录**。第三阶段出现的 `main/`、`develop/` 和 `docs-book/` 是你在电脑上创建的**平级工作树**，不是要在本仓库里寻找或新建的子文件夹。
 
-本项目不仅提供示例代码，更注重完整的开发过程、
-操作原理、实战步骤以及常见问题的解决方法。
+## 学习路线：按顺序点开每一课
 
-希望通过本项目，让初次接触 AI 并行开发的开发者，
-也能够独立完成一个完整的软件项目。
+每篇实验末尾都有独立练习、参考答案和下一课链接。中途暂停时，记下最后通过的验收结果；回来后从下一行继续，不用重新建仓。
 
----
+### 第一阶段｜在 GitHub 上完成第一次合并
 
-## 🎯 学习目标
+| 实验与操作手册 | 做完后，检查什么？ |
+|---|---|
+| [LAB-001 · 创建练习仓库](labs/001-repository.md) | `main` 上有 README，能打开初始提交。 |
+| [LAB-002 · 创建 develop 并制造差异](labs/002-branches.md) | 两个分支从同一点出发，后来新增的说明只在 `main` 可见。 |
+| [LAB-003 · 创建第一个 PR](labs/003-first-pr.md) | 以 `develop` 为接收方合并 `main` 的说明。两边 README 相同，最新提交号可以不同。 |
 
-通过本项目，你将学习：
+### 第二阶段｜在电脑上同时打开两个分支
 
-- [ ] Git 与 GitHub 基础操作
-- [ ] Git 分支管理与协作规范
-- [ ] Git Worktree 原理与实际应用
-- [ ] Paseo 工作空间管理
-- [ ] AI Agent 角色划分与任务分配
-- [ ] AI 辅助需求分析与 PRD 编写
-- [ ] GitHub Issues 需求驱动开发
-- [ ] GitHub Projects 项目管理
-- [ ] Milestone 版本规划
-- [ ] Dependencies 任务依赖管理
-- [ ] 多 AI Agent 并行开发
-- [ ] 自动化测试与代码审查
-- [ ] Pull Request 与合并冲突处理
-- [ ] GitHub Actions 持续集成与部署
-- [ ] GitHub Pages 自动发布
-- [ ] Git Tag、Release 与版本回退
+| 实验与操作手册 | 做完后，检查什么？ |
+|---|---|
+| [LAB-004 · 克隆一次，读懂 origin](labs/004-clone.md) | 能区分 GitHub 分支、本地分支和本地记录的 `origin/develop`。 |
+| [LAB-005 · 创建平级工作树](labs/005-add-worktree.md) | `main/` 与 `develop/` 并排存在，各自检出对应分支。 |
+| [LAB-006 · 验证共享与隔离](labs/006-isolation.md) | 两个工作树的 Git 公共目录相同，暂存区路径不同。 |
 
----
+### 第三阶段｜接入 Paseo，把需求变成任务
 
-## 🏗️ 实战项目：图书管理系统
+| 实验与操作手册 | 做完后，检查什么？ |
+|---|---|
+| [LAB-007 · 接入已有 Worktree](labs/007-paseo.md) | 分别打开总控和集成工作区，实际启动路径、分支与预期一致。 |
+| [LAB-008 · 拆分父子 Issue，创建任务树](labs/008-issue.md) | 子任务出现在父任务下；`docs/book` 从 `develop` 起步，工作目录为 `docs-book/`。 |
 
-本教程计划通过一个轻量级图书管理系统，
-逐步演示多个 AI Agent 如何协同完成软件开发。
+此时你的**练习目录**应当是这样。目录名和分支名不必相同：
 
-### 功能规划
+```text
+~/project/book-flow-lab/        ← 外层容器，不是 Git 仓库
+├── main/                      ← main：主工作树
+├── develop/                   ← develop：集成工作树
+└── docs-book/                 ← docs/book：在这里编写两份书目文件
+```
 
-| 功能模块 | 功能说明 | 状态 |
-|---------|----------|------|
-| 基础工程 | 项目初始化、公共样式、基础架构 | ⏳ 计划中 |
-| 图书管理 | 图书列表、新增、删除、查询 | ⏳ 计划中 |
-| 读者管理 | 读者列表、新增、删除、查询 | ⏳ 计划中 |
-| 借阅管理 | 借书、还书、借阅记录 | ⏳ 计划中 |
-| 系统集成 | 首页统计、公共导航、模块联动 | ⏳ 计划中 |
-| 自动化测试 | 功能测试、集成测试、回归测试 | ⏳ 计划中 |
-| 自动部署 | GitHub Actions + GitHub Pages | ⏳ 计划中 |
+### 第四阶段｜提交书目说明，发起并完成审核
 
-### 技术栈（计划）
+| 实验与操作手册 | 做完后，检查什么？ |
+|---|---|
+| [LAB-009 · 分两次暂存文件](labs/009-index.md) | 能指出工作目录、暂存区和上次提交分别包含哪个版本；集成工作树仍然干净。 |
+| [LAB-010 · 核对身份、提交并推送](labs/010-publish.md) | 提交不暴露私人邮箱；本地任务分支、上游引用与 GitHub 的提交号一致。 |
+| [LAB-011 · 创建 PR、逐行审核并合并](labs/011-review.md) | 方向是 `docs/book → develop`；审核意见已发布，不再是 `Pending`，PR 显示 `Merged`。 |
 
-| 技术 | 用途 |
-|------|------|
-| HTML5 | 页面结构 |
-| CSS3 | 页面样式 |
-| JavaScript | 业务逻辑 |
-| Node.js | 运行环境与自动化测试 |
-| Git | 版本控制 |
-| Git Worktree | 多工作目录隔离 |
-| Paseo | AI Agent 管理 |
-| GitHub Actions | 自动化测试与部署 |
-| GitHub Pages | 静态网站托管 |
+### 第五阶段｜同步、验收与安全收尾
 
----
+| 实验与操作手册 | 做完后，检查什么？ |
+|---|---|
+| [LAB-012 · 获取更新并快进本地 develop](labs/012-sync.md) | 能解释为什么 Fetch 后文件可能还没出现；同步后两侧独有提交数为 `0 0`，两份文件都在。 |
+| [LAB-013 · 关闭子任务，检查清理范围](labs/013-cleanup.md) | 父任务进度更新，成果仍在 `develop`。能区分远端分支、本地分支、工作树和 Paseo 工作区；删除操作可跳过。 |
 
-## 🧩 项目开发架构
+**学完怎么验收？** 打开[独立复现记录表](docs/field-guide/verification.md)，用自己的提交号、路径和差异记录逐项核对。若结果不符，先查 [FAQ 与恢复方法](faq/field-guide.md)，不要靠强制覆盖继续。
 
-### Git 分支管理
+## 遇到具体问题时，查哪份文档？
+
+| 问题 | 对应资料 |
+|---|---|
+| 为什么不再克隆一次？工作树应该放在哪？ | [目录设计与 Worktree 原理](docs/field-guide/worktrees.md) |
+| 没手动 Fetch 却显示落后两个提交，怎么查？ | [实际项目的三次同步快照](cases/issue-3.md) |
+| 如何让 AI 先只读检查，再开发、审核或提交 PR？ | [按授权阶段复制提示词](prompts/handbook.md) |
+| `gone`、`Pending` 或工作区选错了怎么办？ | [按现象查找解决方法](faq/field-guide.md) |
+| 想写一篇新教程或贡献实验？ | [教程编写规范](docs/WRITING_GUIDE.md) · [实验手册模板](labs/LAB_TEMPLATE.md) |
+
+## 已发布内容与后续计划
+
+[**v0.1.0 发布说明**](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v0.1.0) · [固定版本的课程目录](https://github.com/gmfrankwork/paseo-ai-agent-worktree/blob/v0.1.0/docs/field-guide/README.md)
+
+当前提供基础课程和真实交付案例。后续计划补充实机截图、独立读者复现、GitHub Projects、Milestone、任务依赖、多 Agent 并行开发、自动化测试与部署。以下是项目规划，不是开始 13 个实验的前提。
+
+<details>
+<summary>展开图书管理系统规划、技术选型与 Agent 分工</summary>
+
+### 计划中的业务模块
+
+| 任务分支 | 负责人角色 | 计划交付 |
+|---|---|---|
+| `feature/init` | 架构负责人 | 基础工程、公共样式与导航 |
+| `feature/book` | 图书开发者 | 图书列表、新增、删除与查询 |
+| `feature/reader` | 读者开发者 | 读者列表、新增、删除与查询 |
+| `feature/borrow` | 借阅开发者 | 借书、还书与借阅记录 |
+| `feature/integration` | 集成开发者 | 首页统计、模块联调与回归测试 |
+
+计划以 HTML、CSS 和 JavaScript 构建页面，用 Node.js 运行自动化测试，使用 GitHub Actions 和 GitHub Pages 完成持续集成与发布。项目总控负责需求、拆分和依赖，独立审核者检查变更与测试证据。
 
 ```mermaid
 flowchart TD
-    A[main 正式分支] --> B[develop 开发分支]
-    B --> C[feature/init 基础工程]
-    C -->|PR| D[develop]
-    D --> E[feature/book 图书管理]
-    D --> F[feature/reader 读者管理]
-    E -->|PR| G[develop]
-    F -->|PR| G
-    G --> H[feature/borrow 借阅管理]
-    H -->|PR| I[develop]
-    I --> J[feature/integration 系统集成]
-    J -->|PR| K[develop]
-    K -->|发布 PR| L[main 正式发布]
+    A[基础工程] --> B[图书管理]
+    A --> C[读者管理]
+    B --> D[借阅管理]
+    C --> D
+    D --> E[系统集成与测试]
+    E --> F[发布审核]
 ```
 
-### AI Agent 分工
+</details>
 
-| Agent | 工作分支 | 主要职责 |
-|------|----------|---------|
-| Project Manager | — | 需求分析、任务拆分与开发计划 |
-| Architect | feature/init | 项目基础架构 |
-| Book Developer | feature/book | 图书管理模块 |
-| Reader Developer | feature/reader | 读者管理模块 |
-| Borrow Developer | feature/borrow | 借阅管理模块 |
-| Integration Developer | feature/integration | 系统集成与联调 |
-| Code Reviewer | — | 代码审查与质量检查 |
+## 参与贡献
 
----
+欢迎通过 [Issues](https://github.com/gmfrankwork/paseo-ai-agent-worktree/issues) 反馈首个无法继续的实验编号、步骤、预期与实际结果。请先移除个人路径、邮箱和凭据。
 
-## 📂 推荐本地项目目录
+本项目的任务分支从 `develop` 创建，使用独立工作树，完成后向 `develop` 提交 PR。AI 只修改授权范围内的文件，不直接推送 `main` 或 `develop`。合并和发布须经人工确认；正式发布通过 `develop → main` 的 PR 进行。
 
-```text
-project/
-└── paseo-ai-agent-worktree/
-    ├── main/                    # 正式发布版本
-    ├── develop/                 # 开发集成版本
-    ├── feature-init/            # 基础工程
-    ├── feature-book/            # 图书管理
-    ├── feature-reader/          # 读者管理
-    ├── feature-borrow/          # 借阅管理
-    └── feature-integration/     # 系统集成
-```
-
-每一个工作目录对应一个独立的 Git Worktree。
-
-所有工作树共享同一个 Git 仓库的提交历史，
-同时拥有独立的工作文件、HEAD 和暂存区。
-
----
-
-## 🚀 学习路线
-
-| 阶段 | 学习内容 |
-|------|----------|
-| 第一阶段 | GitHub 仓库初始化与分支管理 |
-| 第二阶段 | Git Worktree 创建与管理 |
-| 第三阶段 | Paseo 工作空间与 AI Agent 配置 |
-| 第四阶段 | AI 需求分析与任务拆分 |
-| 第五阶段 | GitHub Issues 与 Projects |
-| 第六阶段 | 多 AI Agent 并行开发 |
-| 第七阶段 | 集成测试与代码审查 |
-| 第八阶段 | CI/CD 自动化部署 |
-| 第九阶段 | 版本管理与发布 |
-| 第十阶段 | 项目复盘与独立练习 |
-
----
-
-## 🛡️ AI 协作原则
-
-为了保证项目开发过程可控，遵循以下原则：
-
-- 一个独立开发任务对应一个功能分支。
-- 一个独立开发任务对应一个独立工作目录。
-- 每个 AI Agent 在指定工作目录内开发。
-- AI 不得擅自修改其他模块代码。
-- AI 不得直接向 main 或 develop 推送业务代码。
-- AI 完成开发后通过 Pull Request 提交审核。
-- 人工确认后才能合并和发布。
-- 不提交密钥、密码、Token 等敏感信息。
-
----
-
-## 📚 教程文档
-
-| 想做什么 | 直接入口 |
-|---|---|
-| 新建练习库、分支和第一个 PR | [LAB-001 起步](labs/001-repository.md) |
-| 只克隆一次，验证工作树隔离 | [设计对比](docs/field-guide/worktrees.md) · [动手验证](labs/006-isolation.md) |
-| 绑定 Paseo、安排 AI 分工 | [已有工作树](labs/007-paseo.md) · [分阶段提示词](prompts/handbook.md) |
-| 从任务到可审核的提交 | [父子 Issue](labs/008-issue.md) · [暂存实验](labs/009-index.md) · [提交与推送](labs/010-publish.md) |
-| 审核、合并、更新与收尾 | [Review](labs/011-review.md) · [快进同步](labs/012-sync.md) · [安全清理](labs/013-cleanup.md) |
-| 排错与验收 | [FAQ](faq/field-guide.md) · [独立复现记录表](docs/field-guide/verification.md) |
-| 参与撰写 | [教程规范](docs/WRITING_GUIDE.md) · [实验模板](labs/LAB_TEMPLATE.md) |
-
-后续专题：多 AI 并行开发实测、CI/CD 自动化部署。
-
----
-
-## 🤝 参与贡献
-
-欢迎通过 Issue 提出建议、反馈问题，
-或者通过 Pull Request 参与项目完善。
-
-如果这个项目对你有帮助，欢迎 Star ⭐ 支持。
-
----
-
-## 📄 开源协议
-
-本项目采用 [MIT License](LICENSE) 开源协议。
+[MIT License](LICENSE)
