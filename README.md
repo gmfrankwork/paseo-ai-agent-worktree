@@ -2,6 +2,10 @@
 
 # Paseo AI Agent Worktree
 
+**[开始实战：从空仓库到第一份可审核的书目说明 →](docs/field-guide/README.md)**
+
+按 13 个连续实验操作，或直接读 [Issue #3 全流程复盘](cases/issue-3.md)。已有仓库的读者请用独立练习目录，不要在正式项目重复建仓。
+
 ### 基于 Paseo 与 Git Worktree 的多 AI 智能体协同开发实战
 
 A hands-on guide to multi-agent software development with
@@ -177,16 +181,17 @@ project/
 
 ## 📚 教程文档
 
-本项目将随着实战过程持续更新以下内容：
+| 想做什么 | 直接入口 |
+|---|---|
+| 新建练习库、分支和第一个 PR | [LAB-001 起步](labs/001-repository.md) |
+| 只克隆一次，验证工作树隔离 | [设计对比](docs/field-guide/worktrees.md) · [动手验证](labs/006-isolation.md) |
+| 绑定 Paseo、安排 AI 分工 | [已有工作树](labs/007-paseo.md) · [分阶段提示词](prompts/handbook.md) |
+| 从任务到可审核的提交 | [父子 Issue](labs/008-issue.md) · [暂存实验](labs/009-index.md) · [提交与推送](labs/010-publish.md) |
+| 审核、合并、更新与收尾 | [Review](labs/011-review.md) · [快进同步](labs/012-sync.md) · [安全清理](labs/013-cleanup.md) |
+| 排错与验收 | [FAQ](faq/field-guide.md) · [独立复现记录表](docs/field-guide/verification.md) |
+| 参与撰写 | [教程规范](docs/WRITING_GUIDE.md) · [实验模板](labs/LAB_TEMPLATE.md) |
 
-- [ ] Git 基础教程
-- [ ] Git Worktree 实战教程
-- [ ] Paseo 使用教程
-- [ ] AI Agent 提示词模板
-- [ ] GitHub 项目管理教程
-- [ ] 多 AI 并行开发案例
-- [ ] CI/CD 自动化部署教程
-- [ ] 常见问题与解决方案
+后续专题：多 AI 并行开发实测、CI/CD 自动化部署。
 
 ---
 
