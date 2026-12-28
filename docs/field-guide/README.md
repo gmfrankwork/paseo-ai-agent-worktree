@@ -1,11 +1,15 @@
-# 图书管理练习｜从空仓库到第一份可审核的书目说明
+# 开始练习｜环境与学习路线
 
-**终点**：在自己的 GitHub 练习库创建父子任务，交付 `docs/book.md` 和 `examples/book.txt`，通过 PR 集成到 develop，证明 main 未改动。本次练习不实现借阅接口，不需要运行数据库。正式项目的两份文件是教程规范与模板，练习故意换成更小的书目示例。
+[返回项目首页](../../README.md) · [全部 25 课及验收目标](../../labs/README.md)
+
+**基础篇 LAB-001～013**：在自己的 GitHub 练习库创建父子任务，交付 `docs/book.md` 和 `examples/book.txt`，通过 PR 集成到 develop，证明 main 未改动。本次练习不实现借阅接口，不需要运行数据库。正式项目的两份文件是教程规范与模板，练习故意换成更小的书目示例。
+
+**并行篇 LAB-014～025**：从同一提交创建六棵任务树，分别接入 Paseo 工作区，分配四个开发 Agent、一个审核 Agent 和一个教程 Agent。用组合测试与审核证据做复盘。
 
 ## 选入口
 
-- **第一次操作**：从 001 顺序完成。浏览器打开自己的 GitHub，不要在案例仓库点写入按钮。
-- **手上已有多个工作树**：先读 006、007 的只读检查。切勿照抄写入步骤到现有仓库。
+- **第一次操作**：从 [LAB-001](../../labs/001-repository.md) 顺序完成。浏览器打开自己的 GitHub，不要在案例仓库点写入按钮。
+- **手上已有多个工作树**：先读 [006](../../labs/006-isolation.md)、[007](../../labs/007-paseo.md) 的只读检查。切勿照抄写入步骤到现有仓库。
 - **只想排查同步问题**：直接读 [三次快照](../../cases/issue-3.md) 和 [FAQ](../../faq/field-guide.md)。
 - **想让 AI 做重复劳动**：先读 [授权模板](../../prompts/handbook.md)。不使用 AI 也可完成 Git 主线。
 
@@ -15,23 +19,11 @@ macOS 示例：打开“应用程序 → 实用工具 → 终端”，每次粘�
 
 所有短 ID、界面语言、时间、任务编号均以自己的结果为准。`~/project/book-flow-lab/` 是**练习容器**，不是 Git 仓库。遇到命令报错、意外文件、分支名不符就停，记录最后一步和脱敏输出，不运行强制清理。
 
-## 连续实验目录
+## 从基础篇切换到并行篇
 
-历史草稿 LAB-01～06 在此按同一主题补齐为三位编号，并非第二套实验。
+完成 [LAB-013](../../labs/013-cleanup.md) 后，核对[基础篇验收表](verification.md)。只需保留平级的 `main/` 和 `develop/`，确认本地 `develop` 与远端一致。无需恢复旧任务树，也不必让 `main` 包含练习改动。
 
-1. [LAB-001 · 建一个能开始实验的 GitHub 仓库](../../labs/001-repository.md)
-2. [LAB-002 · 制造可解释的分支差异](../../labs/002-branches.md)
-3. [LAB-003 · 让 develop 收到 README](../../labs/003-first-pr.md)
-4. [LAB-004 · 只克隆一次，读懂 origin](../../labs/004-clone.md)
-5. [LAB-005 · 从 main 建立平级 develop](../../labs/005-add-worktree.md)
-6. [LAB-006 · 拿证据证明共享与隔离](../../labs/006-isolation.md)
-7. [LAB-007 · 在 Paseo 接入已有工作树](../../labs/007-paseo.md)
-8. [LAB-008 · 把图书需求拆成可验收的任务](../../labs/008-issue.md)
-9. [LAB-009 · 用两份文件观察工作目录、Index 和 HEAD](../../labs/009-index.md)
-10. [LAB-010 · 保护提交身份，创建并推送原子提交](../../labs/010-publish.md)
-11. [LAB-011 · 发起 PR、逐行审核并合并](../../labs/011-review.md)
-12. [LAB-012 · 从远端合并到本地快进](../../labs/012-sync.md)
-13. [LAB-013 · 关闭子任务，区分四个清理对象](../../labs/013-cleanup.md)
+从 [LAB-014](../../labs/014-task-design.md) 开始设计新任务。只练调度可先看[角色提示词](../../prompts/parallel.md)；自己编写页面需要 HTML、CSS 和 JavaScript 基础。对照[真实案例](../../cases/parallel-library.md)时，请用自己的提交号和任务编号。
 
 ## 途中可以停在哪里？
 
@@ -41,6 +33,9 @@ macOS 示例：打开“应用程序 → 实用工具 → 终端”，每次粘�
 | 双工作树就绪 | 公共目录相同，Index 路径不同 | 007 |
 | 提交之前 | 两个新增文件、开发树之外无变化 | 010 |
 | 远端已合并 | PR 已 Merged、合并提交号 | 012 |
-| 收尾 | 本地与远端一致，子任务关闭，清理范围有记录 | 阅读案例 |
+| 基础篇收尾 | 本地与远端 develop 一致，子任务关闭 | [014](../../labs/014-task-design.md) |
+| 六棵树接入后 | 每个工作区的路径、分支和起点已核对 | [019](../../labs/019-parallel-start.md) |
+| 四个功能 PR 就绪 | 记录每个 PR 的提交号 | [023](../../labs/023-ai-review.md) |
+| 临时联调后 | 测试记录对应指定的四个版本 | [025](../../labs/025-retrospective.md) |
 
-[目录设计对比](worktrees.md) · [完整案例](../../cases/issue-3.md) · [独立验收表](verification.md) · [编写规范](../WRITING_GUIDE.md) · [实验模板](../../labs/LAB_TEMPLATE.md)
+[目录设计对比](worktrees.md) · [单任务案例](../../cases/issue-3.md) · [基础篇验收表](verification.md) · [编写规范](../WRITING_GUIDE.md) · [实验模板](../../labs/LAB_TEMPLATE.md)

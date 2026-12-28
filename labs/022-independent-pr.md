@@ -1,6 +1,6 @@
 # LAB-022｜为每个功能单独发起PR
 
-[课程入口](../README.md) · 上一步：[LAB-021 · 验证文件、暂存区与运行环境的隔离](021-isolation-check.md)
+[全部 25 课](README.md) · 上一步：[LAB-021 · 验证文件、暂存区与运行环境的隔离](021-isolation-check.md)
 
 ## 1. 实验基本信息
 

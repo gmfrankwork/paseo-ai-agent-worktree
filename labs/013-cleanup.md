@@ -1,6 +1,6 @@
 # LAB-013｜关闭子任务，区分四个清理对象
 
-[学习路线](../docs/field-guide/README.md) · 上一步：[LAB-012 · 从远端合并到本地快进](012-sync.md)
+[全部 25 课](README.md) · 上一步：[LAB-012 · 从远端合并到本地快进](012-sync.md)
 
 ## 1. 实验基本信息
 
@@ -105,4 +105,4 @@ git branch -vv
 
 ## 16. 下一节学习内容
 
-[阅读真实案例，核对自己的记录](../cases/issue-3.md)
+基础篇结束。先[对照案例](../cases/issue-3.md)核对[验收表](../docs/field-guide/verification.md)。确认 `develop` 已同步后，继续 [LAB-014 · 把图书馆拆成可并行的任务](014-task-design.md)。不必恢复已清理的 `docs-book/`。
