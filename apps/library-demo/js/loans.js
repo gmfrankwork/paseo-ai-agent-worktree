@@ -9,6 +9,7 @@
     year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
   });
   let data;
+  let bookNumbers, readerNumbers;
   let returnId = null;
 
   function cell(row, text, label) {
@@ -16,6 +17,14 @@
     td.textContent = text;
     if (label) td.dataset.label = label;
     return td;
+  }
+
+  function addNumber(td, number) {
+    if (!number) return;
+    const note = document.createElement('small');
+    note.className = 'loan-number muted';
+    note.textContent = number;
+    td.append(note);
   }
 
   function render() {
@@ -32,8 +41,12 @@
     for (const loan of matches) {
       const row = records.insertRow();
       const open = loan.returnedAt === null;
-      cell(row, loan.bookTitle);
-      cell(row, loan.readerName, '读者');
+      const title = cell(row, loan.bookTitle);
+      const name = cell(row, loan.readerName, '读者');
+      if (open) {
+        addNumber(title, bookNumbers.get(loan.bookId));
+        addNumber(name, readerNumbers.get(loan.readerId));
+      }
       cell(row, time.format(new Date(loan.borrowedAt)), '借出时间');
       cell(row, open ? '—' : time.format(new Date(loan.returnedAt)), '归还时间');
       const badge = document.createElement('span');
@@ -57,25 +70,36 @@
   }
 
   // 同名时增加编号，后缀冲突则展示完整编号。借出中的书也参与消歧。
-  function fillOptions(select, items, labelOf, placeholder, unavailable = new Set()) {
-    const previous = select.value;
+  const bookLabel = item => `${item.title} · ${item.author}`;
+  const readerLabel = item => item.name;
+
+  function duplicateNumbers(items, labelOf) {
     const groups = new Map();
     for (const item of items) {
       const label = labelOf(item);
       if (!groups.has(label)) groups.set(label, []);
       groups.get(label).push(item.id);
     }
+    const numbers = new Map();
+    for (const ids of groups.values()) {
+      if (ids.length < 2) continue;
+      for (const id of ids) {
+        const suffix = id.slice(-6);
+        const conflict = ids.some(other => other !== id && other.slice(-6) === suffix);
+        numbers.set(id, `编号 ${conflict ? id : suffix}`);
+      }
+    }
+    return numbers;
+  }
+
+  function fillOptions(select, items, labelOf, numbers, placeholder, unavailable = new Set()) {
+    const previous = select.value;
     select.replaceChildren(new Option(placeholder, ''));
     for (const item of items) {
       if (unavailable.has(item.id)) continue;
-      let label = labelOf(item);
-      const ids = groups.get(label);
-      if (ids.length > 1) {
-        const suffix = item.id.slice(-6);
-        const conflict = ids.some(id => id !== item.id && id.slice(-6) === suffix);
-        label = `编号 ${conflict ? item.id : suffix} · ${label}`;
-      }
-      select.add(new Option(label, item.id));
+      const number = numbers.get(item.id);
+      const label = labelOf(item);
+      select.add(new Option(number ? `${number} · ${label}` : label, item.id));
     }
     select.value = previous;
     if (select.selectedIndex < 0) select.selectedIndex = 0;
@@ -92,13 +116,15 @@
       const loan = data.loans.find(item => item.id === returnId);
       const open = loan?.returnedAt === null;
       byId('return-detail').textContent = open
-        ? `确认登记 ${loan.readerName} 归还的《${loan.bookTitle}》？` : '该记录已归还或不存在。';
+        ? [`确认归还《${loan.bookTitle}》？`, bookNumbers.get(loan.bookId),
+          `读者：${loan.readerName}`, readerNumbers.get(loan.readerId)].filter(Boolean).join('\n')
+        : '该记录已归还或不存在。';
       byId('confirm').disabled = !open;
       return;
     }
     const busy = new Set(data.loans.filter(item => item.returnedAt === null).map(item => item.bookId));
-    fillOptions(book, data.books, item => `${item.title} · ${item.author}`, '请选择图书', busy);
-    fillOptions(reader, data.readers, item => item.name, '请选择读者');
+    fillOptions(book, data.books, bookLabel, bookNumbers, '请选择图书', busy);
+    fillOptions(reader, data.readers, readerLabel, readerNumbers, '请选择读者');
     byId('loan-hint').textContent = book.length === 1 ? '暂无可借图书，请先添加图书或办理归还。'
       : reader.length === 1 ? '暂无读者，请先添加读者。' : '仅列出可借图书，借出时间将自动记录。';
     byId('confirm').disabled = book.length === 1 || reader.length === 1;
@@ -115,6 +141,8 @@
   function refresh() {
     try {
       data = window.Library.read();
+      bookNumbers = duplicateNumbers(data.books, bookLabel);
+      readerNumbers = duplicateNumbers(data.readers, readerLabel);
       render();
       if (dialog.open) refreshDialog();
       byId('load-error').textContent = '';

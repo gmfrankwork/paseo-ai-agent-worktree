@@ -15,6 +15,8 @@
 #loan-list td { white-space: nowrap; }
 #loan-list td:nth-child(-n+2) { white-space: normal; overflow-wrap: anywhere; min-width: 6em; max-width: 20em; }
 #loan-list td:first-child { font-weight: 600; }
+.loan-number { display: block; margin-top: 4px; font-weight: 400; overflow-wrap: anywhere; }
+#return-detail { white-space: pre-line; overflow-wrap: anywhere; line-height: 1.7; }
 #loan-list td:nth-child(3), #loan-list td:nth-child(4) { color: var(--muted); font-variant-numeric: tabular-nums; }
 #loan-list .badge { background: #edf3ef; color: #406557; }
 #loan-list .loan-open { background: #fff1d6; color: #8a5109; }
@@ -36,6 +38,7 @@
   #loan-list tr td { grid-column: 1 / -1; padding: 0; border: 0; }
   #loan-list tr td:first-child { grid-area: 1 / 1; min-width: 0; }
   #loan-list td:nth-child(5) { grid-area: 1 / 2; }
+  #loan-list td[data-label] .loan-number { padding-left: 5em; font-size: inherit; }
   #loan-list td[data-label]::before { content: attr(data-label); display: inline-block; width: 5em; color: var(--muted); }
   #loan-list td:last-child { text-align: right; }
   #loan-list td:last-child:empty { display: none; }
