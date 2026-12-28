@@ -141,7 +141,7 @@
   function refresh() {
     try {
       data = window.Library.read();
-      bookNumbers = duplicateNumbers(data.books, bookLabel);
+      bookNumbers = duplicateNumbers(data.books, item => item.title);
       readerNumbers = duplicateNumbers(data.readers, readerLabel);
       render();
       if (dialog.open) refreshDialog();
