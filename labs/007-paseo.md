@@ -1,6 +1,6 @@
 # LAB-007｜在 Paseo 接入已有工作树
 
-[学习路线](../docs/field-guide/README.md) · 上一步：[LAB-006 · 拿证据证明共享与隔离](006-isolation.md)
+[全部 25 课](README.md) · 上一步：[LAB-006 · 拿证据证明共享与隔离](006-isolation.md)
 
 ## 1. 实验基本信息
 

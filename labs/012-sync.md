@@ -1,6 +1,6 @@
 # LAB-012｜从远端合并到本地快进
 
-[学习路线](../docs/field-guide/README.md) · 上一步：[LAB-011 · 发起 PR、逐行审核并合并](011-review.md)
+[全部 25 课](README.md) · 上一步：[LAB-011 · 发起 PR、逐行审核并合并](011-review.md)
 
 ## 1. 实验基本信息
 
