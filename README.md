@@ -1,10 +1,14 @@
 # Paseo AI Agent Worktree
 
-用 **13 个连续实验**，在自己的 GitHub 仓库里完成一次图书管理需求的交付：从建仓、分支管理，到用 Git Worktree 隔离任务、在 Paseo 中分配工作，再通过 Pull Request（PR，合并请求）审核和集成。
+**25 个实验，两条学习路线。** 先在自己的 GitHub 仓库完成一次单任务交付，再用「书屿」图书管理演示练习多人并行：怎样让四位开发者各写一部分，最后证明它们能一起工作？
+
+**[并行篇从 LAB-014 开始 →](labs/014-task-design.md)**　·　[真实分工与证据](cases/parallel-library.md)　·　[运行演示的条件](apps/library-demo/README.md)
 
 **[从第 1 课开始 →](labs/001-repository.md)**　·　[环境准备与完整手册](docs/field-guide/README.md)　·　[下载 v0.1.0 离线手册](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v0.1.0/Git-Paseo-v0.1.0.html)
 
-你将交付两份小文件：`docs/book.md` 定义书目字段，`examples/book.txt` 给出一条示例。最终它们应出现在练习库的 `develop`，而 `main` 不包含这次任务的修改。**这是开发流程练习，不是可运行的图书管理系统。**
+**基础篇 LAB-001～013** 从建仓和分支开始，用 Git Worktree 隔离任务、在 Paseo 中分配工作，通过 Pull Request（PR，拉取请求）审核和集成。你将交付两份小文件：`docs/book.md` 定义书目字段，`examples/book.txt` 给出一条示例。最终它们应出现在练习库的 `develop`，而 `main` 不包含这次任务的修改。**这是开发流程练习，不是可运行的图书管理系统。**
+
+**并行篇 LAB-014～025** 聚焦任务设计、六棵工作树、四个功能 PR 的独立审核和临时组合验证。可以只练调度；要自己实现页面，需基本的 HTML、CSS 和 JavaScript 知识。本轮四个功能 PR 的指定版本已在临时隔离克隆中完成 Chrome 回归，详见[版本与测试证据](cases/parallel-library.md)。课程结束于复盘和人工决策；截至案例记录时，尚未正式合并、发布或完成独立初学者复现。
 
 ## 从哪里开始？
 
@@ -13,6 +17,7 @@
 | 第一次使用 GitHub 和 Git | 先看[环境准备](docs/field-guide/README.md)，再按下表从 LAB-001 顺序做。准备 GitHub 账号、浏览器和 Git 2.31+，终端示例使用 macOS。 |
 | 已有 `main` 和 `develop`，想了解 Worktree | 先看[为什么只克隆一次](docs/field-guide/worktrees.md)。只有远端分支时从 [LAB-004](labs/004-clone.md) 开始；已有两棵工作树则直接做 [LAB-006 的只读检查](labs/006-isolation.md)。 |
 | 想把现有工作树接入 Paseo | 从 [LAB-007](labs/007-paseo.md) 开始，先核对启动目录和分支，再使用[分阶段 AI 提示词](prompts/handbook.md)。 |
+| 已经会交付单个任务 | 先做 [LAB-014 任务设计](labs/014-task-design.md)，核对[共享契约](AGENTS.md)，再看[并行提示词](prompts/parallel.md)。 |
 | 想先看一次真实交付 | 阅读 [Issue #3 到 PR #4 的完整复盘](cases/issue-3.md)，再从 [LAB-008](labs/008-issue.md) 动手。案例中的提交号不是你的练习答案。 |
 
 > [!IMPORTANT]
@@ -26,9 +31,11 @@
 |---|---|---|
 | [`docs/`](docs/) | 找教程总目录或了解如何编写教程。这里既有读者手册，也有给作者的规范。 | [教程编写规范](docs/WRITING_GUIDE.md)（供作者使用） |
 | [`docs/field-guide/`](docs/field-guide/) | 开始前准备环境、理解目录设计，学完后按验收表自测。 | [学习路线与环境准备](docs/field-guide/README.md) |
-| [`labs/`](labs/) | 跟着 13 篇编号实验逐步操作、核对结果和做练习。`LAB_TEMPLATE.md` 是写新实验用的模板，不是第 1 课。 | [LAB-001 创建练习库](labs/001-repository.md) |
+| [`labs/`](labs/) | 跟着 25 篇编号实验逐步操作、核对结果和做练习。`LAB_TEMPLATE.md` 是写新实验用的模板，不是第 1 课。 | [LAB-001 创建练习库](labs/001-repository.md) |
 | [`cases/`](cases/) | 对照真实项目的提交、审核与合并记录，理解实验结果为什么会变化。 | [Issue #3 交付复盘](cases/issue-3.md) |
 | [`prompts/`](prompts/) | 需要 AI 协助检查、开发或审核时，按阶段选择提示词并替换占位符。 | [分阶段授权提示词](prompts/handbook.md) |
+| [`apps/library-demo/`](apps/library-demo/) | 检查演示是否齐备、如何启动和手工验收。 | [书屿运行说明](apps/library-demo/README.md) |
+| [`AGENTS.md`](AGENTS.md) | 核对通用协作规则和本次开发约定。 | [文件归属与接口](AGENTS.md) |
 | [`faq/`](faq/) | 命令报错、分支状态或界面与预期不同时，按现象查原因和恢复方法。 | [常见问题与排错](faq/field-guide.md) |
 
 注意区分：上表是**同一份仓库里的内容目录**。第三阶段出现的 `main/`、`develop/` 和 `docs-book/` 是你在电脑上创建的**平级工作树**，不是要在本仓库里寻找或新建的子文件夹。
@@ -86,6 +93,30 @@
 
 **学完怎么验收？** 打开[独立复现记录表](docs/field-guide/verification.md)，用自己的提交号、路径和差异记录逐项核对。若结果不符，先查 [FAQ 与恢复方法](faq/field-guide.md)，不要靠强制覆盖继续。
 
+### 第六阶段｜把一个需求拆成六份职责
+
+从你自己的 `develop` 已同步、`main/` 与 `develop/` 平级的状态开始。LAB-013 是基础篇终点；不需要恢复已经清理的书目任务树。以下用自己的新任务号和基线，不照抄案例编号。
+
+| 实验与操作手册 | 做完后，检查什么？ |
+|---|---|
+| [LAB-014 · 设计并行任务](labs/014-task-design.md) | 13 个源码文件各有唯一作者，跨页用例有验收人。 |
+| [LAB-015 · 建立父子 Issue](labs/015-sub-issues.md) | 从六个子项都能回到同一个父任务。 |
+| [LAB-016 · 固定 AGENTS.md 与契约](labs/016-contract.md) | 各角色收到同一版本，能解释失败时谁负责不保存。 |
+| [LAB-017 · 批量创建工作树](labs/017-batch-worktrees.md) | 六个任务分支的完整起始提交一致。 |
+| [LAB-018 · 接入已有路径](labs/018-existing-worktrees.md) | Paseo 启动目录各不相同，Git 登记没有重复增加。 |
+
+### 第七阶段｜并行开发、独立审核与临时联调
+
+| 实验与操作手册 | 做完后，检查什么？ |
+|---|---|
+| [LAB-019 · 分轮启动](labs/019-parallel-start.md) | 先核对回执，再逐人放行。 |
+| [LAB-020 · 监控状态](labs/020-monitoring.md) | 每项阻塞都有证据和下一位负责人。 |
+| [LAB-021 · 验证隔离](labs/021-isolation-check.md) | 文件、暂存区、浏览器数据分别核对。 |
+| [LAB-022 · 独立 PR](labs/022-independent-pr.md) | 每个功能只提交自己的文件，目标为 `develop`。 |
+| [LAB-023 · AI 只读审核](labs/023-ai-review.md) | 问题可定位到确切提交和代码行。 |
+| [LAB-024 · 临时集成测试](labs/024-integration.md) | 不合并分支也能检查同一组合的借还闭环。 |
+| [LAB-025 · 证据复盘](labs/025-retrospective.md) | 区分已测版本、当前候选和实际合并结果。 |
+
 ## 遇到具体问题时，查哪份文档？
 
 | 问题 | 对应资料 |
@@ -100,10 +131,10 @@
 
 [**v0.1.0 发布说明**](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v0.1.0) · [固定版本的课程目录](https://github.com/gmfrankwork/paseo-ai-agent-worktree/blob/v0.1.0/docs/field-guide/README.md)
 
-当前提供基础课程和真实交付案例。后续计划补充实机截图、独立读者复现、GitHub Projects、Milestone、任务依赖、多 Agent 并行开发、自动化测试与部署。以下是项目规划，不是开始 13 个实验的前提。
+v0.1.0 离线手册对应基础篇，不包含本页新增的并行篇。并行实践的实际分支和验证状态见[父任务 #12 案例](cases/parallel-library.md)。后续方向包括实机截图、独立读者复现、GitHub Projects、Milestone、自动化测试与部署。下方保留早期构想，**不是本次分工或运行要求**。
 
 <details>
-<summary>展开图书管理系统规划、技术选型与 Agent 分工</summary>
+<summary>展开早期规划（历史方案，勿据此创建本轮分支）</summary>
 
 ### 计划中的业务模块
 
