@@ -1,6 +1,20 @@
 # 用 Paseo 和 Git Worktree 并行开发｜多 AI Agent 实战
 
-怎样让四个 AI Agent 同时开发首页、图书、读者和借阅功能，各自提交代码，最后一起跑通一次借还？这套教程用静态图书应用「书屿」做练习。你负责拆任务、分配工作树、审核改动，并判断哪一版可以合并。
+让四个 AI Agent 同时开发「书屿」的首页、图书、读者和借阅功能。**你来分配任务、检查各自的提交，再把四份代码放在一起，验证一本书能否借出、归还并留下记录。**
+
+[从第 1 课开始](labs/001-repository.md) · [直接学并行开发](labs/014-task-design.md) · [浏览 25 课](labs/README.md) · [看真实交付记录](cases/parallel-library.md)
+
+## 为什么要给 Agent 分开工作目录？
+
+假设图书 Agent 已经暂存了新页面，借阅 Agent 此时执行提交。如果两者共用同一棵工作树，提交就可能连图书页面一起带走，即使它们从没改过同一个文件。
+
+| 开发方式 | 适合什么情况 | 你要留意什么 |
+|---|---|---|
+| 一个 Agent 顺序做 | 先走通一个小任务 | 下一项要等前一项做完。 |
+| 多个 Agent 共用一个目录 | 共同阅读，由一方写入 | 工作文件和 Git 暂存区都共享，需要协调写入和提交。 |
+| 每个任务一棵 Worktree | 多个功能同时开发、分别审核 | 工作文件和暂存区分开了，接口仍需事先约定，合并前还要联调。 |
+
+**学完后，试着交出三份结果**：一张 Agent、目录与分支的对应表，一组能单独审核的 PR（拉取请求），一份写明测试了哪些提交、哪些场景通过的借还记录。下方的真实案例可以用来对照。
 
 ## 第一次来，先做这一件事
 
@@ -22,6 +36,16 @@
 | 只想先看看四个 Agent 做出了什么 | [看书屿运行说明](apps/library-demo/README.md)，或读[六棵工作树的真实交付记录](cases/parallel-library.md)。 |
 
 ## 学习路线｜两篇，七个阶段，25 课
+
+```mermaid
+flowchart TD
+    A["1–3　建仓、建分支、第一次合并"] --> B["4–6　创建工作树，验证隔离"]
+    B --> C["7–8　接入 Paseo，拆分任务"]
+    C --> D["9–11　提交、推送、审核 PR"]
+    D --> E["12–13　同步与验收单个任务"]
+    E --> F["14–18　分配六个角色和工作树"]
+    F --> G["19–25　并行开发、审核、联调与复盘"]
+```
 
 展开一个阶段，点课名进入实验。**每次停下时，记下最后一项已通过的检查和自己的提交号。** 下次直接从下一课继续。想一页浏览所有课程，可看[完整课表](labs/README.md)。
 
@@ -120,6 +144,13 @@
 
 ## 一个 Agent 如何对应一棵工作树？
 
+| 你要做的事 | 用什么 | 怎么确认做对了 |
+|---|---|---|
+| 说明谁做什么 | GitHub Issue | 每个子任务都有交付范围和验收条件。 |
+| 给任务分配开发位置 | Git 分支与 Worktree | 分支记录独立的提交进度，工作树提供实际目录和暂存区。 |
+| 把工作交给 AI | Paseo 工作区与 Agent | Agent 报告的目录、分支和起始提交与任务一致。 |
+| 核对改动、交付版本 | GitHub PR 与 Release | PR 能查看具体提交和差异，Release 能找到获准发布的版本及附件。 |
+
 以图书管理为例：总控从 `develop` 建立 `feature/books` 分支和 `feature-books/` 工作树，在 Paseo 选择**已有 Worktree**，把 Agent B 放进这个工作区。B 的提交进入 [PR #21](https://github.com/gmfrankwork/paseo-ai-agent-worktree/pull/21)，不需要等首页完成才开始写代码。
 
 ```mermaid
@@ -171,6 +202,14 @@ flowchart TD
 左侧每个目录检出一个分支；右侧展示一份集成后的内容。不要在仓库中创建左侧这些同名子目录。
 
 </details>
+
+### 跟踪一次真实修复：同名读者来还书，怎么知道是哪一位？
+
+1. **先找任务。** 从[父任务 #12](https://github.com/gmfrankwork/paseo-ai-agent-worktree/issues/12) 找到[借阅任务 #16](https://github.com/gmfrankwork/paseo-ai-agent-worktree/issues/16)。对照上表，D 在 `feature-loans/` 工作，提交到 `feature/loans`。这不是 B 开发图书页面的目录。
+2. **再看谁改了代码。** [审核 Agent E 的记录](https://github.com/gmfrankwork/paseo-ai-agent-worktree/issues/17#issuecomment-8135896304)指出同名对象不易区分。D 在原 PR 内[补上图书和读者编号](https://github.com/gmfrankwork/paseo-ai-agent-worktree/commit/d148cf78c0cfe40700a723d3714f0769fa437bb7)，E 复核原问题。
+3. **最后比对版本。** 打开 [PR #20 的提交列表](https://github.com/gmfrankwork/paseo-ai-agent-worktree/pull/20/commits)。D 后来又修了同名不同作者的情况。你能解释为什么 E 的复核不能自动覆盖最后这次提交吗？[对照复盘](cases/parallel-library.md)。
+
+GitHub 上能核对任务、提交与审核，但仅凭多个 PR 不能证明用了多棵工作树。自己复现时，请在每个 Paseo 工作区留下[路径和分支核对结果](labs/018-existing-worktrees.md)，再[比较各自的暂存区](labs/021-isolation-check.md)。
 
 ## 运行四个 Agent 合作完成的「书屿」
 
