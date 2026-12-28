@@ -26,6 +26,11 @@
     return { books, readers, loans };
   }
 
+  function isIsoTimestamp(value) {
+    // Require the exact format written by Date.toISOString(), including a valid calendar date.
+    return typeof value === 'string' && new Date(value).toJSON() === value;
+  }
+
   // Historical snapshots may outlive a book or reader. Only open loans require both.
   function validate(state) {
     const invalid = () => { throw new Error('图书馆数据格式异常，请检查本地数据。'); };
@@ -43,9 +48,9 @@
     records(state.loans, ['id', 'bookId', 'readerId', 'bookTitle', 'readerName', 'borrowedAt']);
     const open = new Set();
     for (const loan of state.loans) {
-      if (!Number.isFinite(Date.parse(loan.borrowedAt))) invalid();
+      if (!isIsoTimestamp(loan.borrowedAt)) invalid();
       if (loan.returnedAt !== null) {
-        if (typeof loan.returnedAt !== 'string' || !Number.isFinite(Date.parse(loan.returnedAt))) invalid();
+        if (!isIsoTimestamp(loan.returnedAt)) invalid();
       } else {
         if (!books.has(loan.bookId) || !readers.has(loan.readerId) || open.has(loan.bookId)) invalid();
         open.add(loan.bookId);
