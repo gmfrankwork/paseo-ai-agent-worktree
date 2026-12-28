@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>读者管理 · 书屿</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/readers.css">
+  <script defer src="js/common.js"></script>
+  <script defer src="js/readers.js"></script>
+</head>
+<body>
+  <div id="shell"></div>
+  <main class="main">
+    <header class="page-head">
+      <h1>读者管理</h1>
+      <button class="btn primary" id="add-reader" type="button">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M10 3v14M3 10h14"/></svg>
+        新增读者
+      </button>
+    </header>
+    <section class="panel reader-panel" aria-label="读者名册">
+      <div class="reader-tools">
+        <label class="reader-search">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="6"/><path d="m13 13 4.5 4.5"/></svg>
+          <input type="search" id="reader-search" aria-label="搜索姓名或读者编号" placeholder="搜索姓名或读者编号">
+        </label>
+        <select id="reader-filter" aria-label="借阅情况">
+          <option value="all">全部读者</option>
+          <option value="active">有未还图书</option>
+          <option value="clear">无未还图书</option>
+        </select>
+        <span class="muted" id="reader-count" role="status"></span>
+      </div>
+      <p class="reader-error" id="reader-error" role="alert" hidden></p>
+      <div class="table-wrap" id="reader-list" hidden>
+        <table aria-label="读者列表">
+          <thead><tr><th>读者姓名</th><th>读者编号</th><th>借阅中</th><th>已归还</th><th>操作</th></tr></thead>
+          <tbody id="reader-rows"></tbody>
+        </table>
+      </div>
+      <p class="muted" id="reader-empty" hidden></p>
+    </section>
+  </main>
+  <dialog class="reader-dialog" id="reader-dialog" aria-labelledby="reader-title">
+    <form id="reader-form">
+      <h2 id="reader-title">新增读者</h2>
+      <label id="reader-field">读者姓名
+        <input id="reader-name" maxlength="40" placeholder="请输入姓名，最多 40 个字符" autocomplete="off">
+      </label>
+      <p id="reader-confirm" hidden></p>
+      <p class="reader-error" id="reader-form-error" role="alert" hidden></p>
+      <div class="reader-actions">
+        <button class="btn" type="button" id="reader-cancel">取消</button>
+        <button class="btn primary" type="submit" id="reader-submit">确认新增</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
