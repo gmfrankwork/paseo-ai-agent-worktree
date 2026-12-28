@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>图书管理 · 书屿</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/books.css">
+  <script defer src="js/common.js"></script>
+  <script defer src="js/books.js"></script>
+</head>
+<body>
+  <div id="shell"></div>
+  <main class="main books-page">
+    <header class="page-head">
+      <h1>图书管理</h1>
+      <button class="btn primary" id="add-book">
+        <svg class="book-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        新增图书
+      </button>
+    </header>
+    <p id="books-error" role="alert" hidden></p>
+    <section class="panel catalog" aria-label="馆藏图书">
+      <div class="catalog-tools">
+        <label class="book-search">
+          <svg class="book-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input id="keyword" type="search" placeholder="搜索书名或作者" aria-label="搜索书名或作者">
+        </label>
+        <select id="availability" aria-label="按借阅状态筛选">
+          <option value="all">全部状态</option>
+          <option value="available">在馆</option>
+          <option value="borrowed">借阅中</option>
+        </select>
+        <span class="muted" id="book-count" role="status"></span>
+      </div>
+      <div class="book-row book-head muted" aria-hidden="true">
+        <span>书名</span><span>作者</span><span>借阅状态</span><span>操作</span>
+      </div>
+      <ul id="book-list" aria-label="图书列表"></ul>
+      <div id="books-empty" hidden>
+        <p></p>
+        <button class="btn" id="reset-filter">清除筛选</button>
+      </div>
+    </section>
+    <dialog id="book-dialog" aria-labelledby="book-heading">
+      <form id="book-form">
+        <h2 id="book-heading">新增图书</h2>
+        <label>书名<input name="title" required maxlength="100" placeholder="请输入书名" autofocus></label>
+        <label>作者<input name="author" required maxlength="50" placeholder="请输入作者姓名"></label>
+        <p role="alert" hidden></p>
+        <div class="book-actions">
+          <button class="btn" type="button">取消</button>
+          <button class="btn primary" type="submit">保存图书</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="delete-dialog" aria-labelledby="delete-heading" aria-describedby="delete-description">
+      <form id="delete-form">
+        <h2 id="delete-heading">删除图书？</h2>
+        <p id="delete-description">将从馆藏中删除《<strong></strong>》。已归还的借阅记录会保留，此操作无法撤销。</p>
+        <p role="alert" hidden></p>
+        <div class="book-actions">
+          <button class="btn" type="button" autofocus>取消</button>
+          <button class="btn delete-confirm" type="submit">确认删除</button>
+        </div>
+      </form>
+    </dialog>
+    <template id="book-template">
+      <li class="book-row">
+        <div class="book-info">
+          <svg class="book-cover" viewBox="0 0 44 60" aria-hidden="true">
+            <path fill="currentColor" d="M9 7h23v1H9zm0 3h14v1H9z"/>
+            <g class="landscape">
+              <circle cx="30" cy="26" r="7" fill="currentColor"/>
+              <path fill="#fff" opacity=".35" d="M0 42 16 23l12 16 8-7 8 11v17H0Z"/>
+              <path fill="#102d2a" opacity=".72" d="M0 35Q13 47 25 41t19-5v24H0Z"/>
+              <path d="M8 49h19m-8 4h18" stroke="currentColor"/>
+            </g>
+            <g class="arches" fill="none" stroke="currentColor">
+              <path d="M10 60V32a13 13 0 0 1 26 0v28M14 60V32a9 9 0 0 1 18 0v28M18 60V32a5 5 0 0 1 10 0v28"/>
+              <circle cx="23" cy="39" r="3" fill="currentColor"/>
+            </g>
+            <path fill="#000" opacity=".15" d="M0 0h4v60H0z"/>
+            <path stroke="#fff" opacity=".22" d="M5 0v60"/>
+          </svg>
+          <strong></strong>
+        </div>
+        <span class="book-author muted"></span>
+        <span class="badge book-status"></span>
+        <button class="remove-book" type="button">
+          <svg class="book-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7"/></svg>
+          删除
+        </button>
+      </li>
+    </template>
+  </main>
+</body>
+</html>
