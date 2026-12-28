@@ -1,6 +1,6 @@
 # LAB-011｜发起 PR、逐行审核并合并
 
-[学习路线](../docs/field-guide/README.md) · 上一步：[LAB-010 · 保护提交身份，创建并推送原子提交](010-publish.md)
+[全部 25 课](README.md) · 上一步：[LAB-010 · 保护提交身份，创建并推送原子提交](010-publish.md)
 
 ## 1. 实验基本信息
 

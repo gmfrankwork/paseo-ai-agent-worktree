@@ -1,6 +1,6 @@
 # LAB-006｜拿证据证明共享与隔离
 
-[学习路线](../docs/field-guide/README.md) · 上一步：[LAB-005 · 从 main 建立平级 develop](005-add-worktree.md)
+[全部 25 课](README.md) · 上一步：[LAB-005 · 从 main 建立平级 develop](005-add-worktree.md)
 
 ## 1. 实验基本信息
 
