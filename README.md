@@ -4,11 +4,13 @@
 
 **[并行篇从 LAB-014 开始 →](labs/014-task-design.md)**　·　[真实分工与证据](cases/parallel-library.md)　·　[运行演示的条件](apps/library-demo/README.md)
 
-**[从第 1 课开始 →](labs/001-repository.md)**　·　[环境准备与完整手册](docs/field-guide/README.md)　·　[下载 v0.1.0 离线手册](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v0.1.0/Git-Paseo-v0.1.0.html)
+**[从第 1 课开始 →](labs/001-repository.md)**　·　[环境准备与完整手册](docs/field-guide/README.md)　·　[下载 v0.2.0 离线手册（25 课）](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v0.2.0/Git-Paseo-v0.2.0.html)
+
+**想先体验「书屿」？** [下载静态应用 ZIP](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v0.2.0/shuyu-v0.2.0.zip)，解压后按[运行说明](apps/library-demo/README.md)启动本机静态服务器。无需安装前端依赖，只使用虚构数据。
 
 **基础篇 LAB-001～013** 从建仓和分支开始，用 Git Worktree 隔离任务、在 Paseo 中分配工作，通过 Pull Request（PR，拉取请求）审核和集成。你将交付两份小文件：`docs/book.md` 定义书目字段，`examples/book.txt` 给出一条示例。最终它们应出现在练习库的 `develop`，而 `main` 不包含这次任务的修改。**这是开发流程练习，不是可运行的图书管理系统。**
 
-**并行篇 LAB-014～025** 聚焦任务设计、六棵工作树、四个功能 PR 的独立审核和临时组合验证。可以只练调度；要自己实现页面，需基本的 HTML、CSS 和 JavaScript 知识。本轮四个功能 PR 的指定版本已在临时隔离克隆中完成 Chrome 回归，详见[版本与测试证据](cases/parallel-library.md)。课程结束于复盘和人工决策；截至案例记录时，尚未正式合并、发布或完成独立初学者复现。
+**并行篇 LAB-014～025** 聚焦任务设计、六棵工作树、四个功能 PR 的独立审核和临时组合验证。可以只练调度；要自己实现页面，需基本的 HTML、CSS 和 JavaScript 知识。四个功能 PR 和教程 PR 已合入 `develop`，正式集成版本也已通过 Chrome 回归，详见[版本与测试证据](cases/parallel-library.md)。独立初学者复现仍待验证。
 
 ## 从哪里开始？
 
@@ -128,6 +130,8 @@
 | 想写一篇新教程或贡献实验？ | [教程编写规范](docs/WRITING_GUIDE.md) · [实验手册模板](labs/LAB_TEMPLATE.md) |
 
 ## 已发布内容与后续计划
+
+[**v0.2.0 发布说明**](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v0.2.0) · [并行实验起点](labs/014-task-design.md) · [应用运行说明](apps/library-demo/README.md)
 
 [**v0.1.0 发布说明**](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v0.1.0) · [固定版本的课程目录](https://github.com/gmfrankwork/paseo-ai-agent-worktree/blob/v0.1.0/docs/field-guide/README.md)
 
