@@ -1,0 +1,42 @@
+.loan-panel { min-width: 0; }
+.loan-tools, .loan-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.loan-tools { padding: 20px; }
+.loan-search { position: relative; flex: 1 1 210px; max-width: 360px; }
+.loan-search svg { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted); }
+.loan-search input { width: 100%; padding-left: 40px; }
+.loan-tools select { width: auto; }
+#loan-count { margin-left: auto; font-size: 14px; }
+#loan-empty { text-align: center; padding: 52px 20px; border-top: 1px solid var(--line); margin: 0; }
+#loan-list td { white-space: nowrap; }
+#loan-list td:nth-child(-n+2) { white-space: normal; overflow-wrap: anywhere; min-width: 6em; max-width: 20em; }
+#loan-list td:first-child { font-weight: 600; }
+#loan-list td:nth-child(3), #loan-list td:nth-child(4) { color: var(--muted); font-variant-numeric: tabular-nums; }
+#loan-list .badge { background: #edf3ef; color: #406557; }
+#loan-list .loan-open { background: #fff1d6; color: #8a5109; }
+#loan-list .btn { color: var(--accent); padding: 6px 12px; font-size: 14px; }
+#loan-dialog { width: min(440px, 92vw); overflow-wrap: anywhere; }
+#loan-form h2 { margin: 0 0 22px; font-size: 21px; }
+#loan-fields label { display: block; margin-bottom: 16px; }
+#loan-fields select { display: block; width: 100%; margin-top: 8px; text-overflow: ellipsis; }
+#loan-hint { font-size: 14px; }
+.loan-actions { justify-content: flex-end; margin-top: 24px; }
+.loan-error { color: #ad3827; }
+.loan-error:empty { margin: 0; }
+@media (max-width: 700px) {
+  .loan-tools { padding: 16px; }
+  .loan-search { flex-basis: 100%; max-width: none; }
+  #loan-list thead { display: none; }
+  #loan-list table, #loan-list tbody { display: block; min-width: 0; width: 100%; }
+  #loan-list tr { display: grid; grid-template-columns: 1fr auto; gap: 8px; padding: 16px; border-top: 1px solid var(--line); }
+  #loan-list tr td { grid-column: 1 / -1; padding: 0; border: 0; }
+  #loan-list tr td:first-child { grid-area: 1 / 1; min-width: 0; }
+  #loan-list td:nth-child(5) { grid-area: 1 / 2; }
+  #loan-list td[data-label]::before { content: attr(data-label); display: inline-block; width: 5em; color: var(--muted); }
+  #loan-list td:last-child { text-align: right; }
+  #loan-list td:last-child:empty { display: none; }
+}
