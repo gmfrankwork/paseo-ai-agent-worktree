@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>借阅管理 · 书屿</title>
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/loans.css">
+  <script defer src="js/common.js"></script>
+  <script defer src="js/loans.js"></script>
+</head>
+<body>
+  <div id="shell"></div>
+  <main class="main">
+    <header class="page-head">
+      <h1>借阅管理</h1>
+      <button class="btn primary" id="new-loan" disabled>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>
+        登记借阅
+      </button>
+    </header>
+    <p class="loan-error" id="load-error" role="alert"></p>
+    <section class="panel loan-panel" aria-label="借阅记录">
+      <div class="loan-tools">
+        <label class="loan-search">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input id="query" type="search" maxlength="100" aria-label="搜索书名或读者姓名" placeholder="搜索书名或读者姓名">
+        </label>
+        <select id="status" aria-label="借阅状态">
+          <option value="all">全部状态</option>
+          <option value="open">借阅中</option>
+          <option value="closed">已归还</option>
+        </select>
+        <span class="muted" id="loan-count" role="status"></span>
+      </div>
+      <div class="table-wrap" id="loan-list">
+        <table aria-label="借阅记录">
+          <thead><tr><th>书名</th><th>读者</th><th>借出时间</th><th>归还时间</th><th>状态</th><th>操作</th></tr></thead>
+          <tbody id="records"></tbody>
+        </table>
+      </div>
+      <p class="muted" id="loan-empty" hidden></p>
+    </section>
+  </main>
+  <dialog id="loan-dialog" aria-labelledby="loan-heading">
+    <form id="loan-form">
+      <h2 id="loan-heading"></h2>
+      <div id="loan-fields">
+        <label>图书<select id="book" required></select></label>
+        <label>读者<select id="reader" required></select></label>
+        <p class="muted" id="loan-hint"></p>
+      </div>
+      <p id="return-detail"></p>
+      <p class="loan-error" id="loan-error" role="alert"></p>
+      <div class="loan-actions">
+        <button type="button" class="btn" id="cancel">取消</button>
+        <button type="submit" class="btn primary" id="confirm"></button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
