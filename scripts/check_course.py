@@ -3,6 +3,7 @@
 import os
 from pathlib import Path
 import re
+import stat
 import subprocess
 import sys
 from urllib.parse import unquote
@@ -24,6 +25,42 @@ class Checks:
         self.errors = []
         self.blocks = 0
 
+    def sources(self):
+        """从根目录逐层遍历，不跟随链接；只从已核验的文件描述符读取。"""
+        def walk_error(exc):
+            self.errors.append(f'{exc.filename}: 无法遍历目录：{exc.strerror}')
+
+        for base, dirs, files, parent in os.fwalk('.', onerror=walk_error, follow_symlinks=False):
+            dirs[:] = sorted(name for name in dirs if name != '.git')
+            for name in sorted(dirs + files):
+                path = Path(base) / name
+                wanted = (path.suffix == '.md' or
+                          (path.parent == LABS and path.suffix == '.sh') or
+                          (path.is_relative_to(DEMO) and path.suffix == '.js'))
+                try:
+                    mode = os.stat(name, dir_fd=parent, follow_symlinks=False).st_mode
+                    if stat.S_ISLNK(mode):
+                        if name in dirs:
+                            dirs.remove(name)
+                        self.errors.append(f'{path}: 不允许符号链接')
+                        continue
+                    if not wanted:
+                        continue
+                    if not stat.S_ISREG(mode):
+                        self.errors.append(f'{path}: 不是普通文件')
+                        continue
+                    # 相对于当前目录打开单个文件名，避免重新解析父路径。
+                    flags = os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK
+                    with os.fdopen(os.open(name, flags, dir_fd=parent), 'rb') as stream:
+                        if not stat.S_ISREG(os.fstat(stream.fileno()).st_mode):
+                            self.errors.append(f'{path}: 打开后不是普通文件')
+                            continue
+                        source = stream.read().decode('utf-8').replace('\r\n', '\n')
+                except (OSError, UnicodeError) as exc:
+                    self.errors.append(f'{path}: 无法读取：{exc}')
+                    continue
+                yield path, source
+
     def syntax(self, location, command, source):
         # 只传入源码和 PATH，不继承 BASH_ENV、NODE_OPTIONS 等启动选项。
         result = subprocess.run(command, input=source, text=True, capture_output=True,
@@ -38,8 +75,13 @@ class Checks:
         name = unquote(re.split(r'[?#]', url, 1)[0])
         if not name:
             return
-        target = (path.parent / name).resolve()
-        if not target.is_relative_to(ROOT) or not target.exists():
+        target = ROOT / path.parent
+        for part in Path(name).parts:
+            target = target.parent if part == '..' else target / part
+            if not target.is_relative_to(ROOT) or target.is_symlink():
+                self.errors.append(f'{path}:{line}: 相对路径越界或含符号链接：{url}')
+                return
+        if not target.exists():
             self.errors.append(f'{path}:{line}: 相对路径不存在或越界：{url}')
 
     def markdown(self, path, source):
@@ -116,36 +158,40 @@ class Checks:
             header, end = sections[0], sections[-1]
             for step, label in ((-1, '上一步'), (1, '下一步')):
                 adjacent = f'{int(number) + step:03}'
-                nav = re.findall(label + r'[：:]\s*(\[[^\n]*?\]\([^)]+\))', header)
+                markers = list(re.finditer(label + r'[：:]\s*', header))
                 if adjacent not in lessons:
-                    if any('[LAB-' in item for item in nav):
+                    if any(header[m.end():].startswith('[LAB-') for m in markers):
                         self.errors.append(f'{path}: 多余的{label}课程链接')
                     continue
                 name = re.escape(lessons[adjacent].name)
-                expected = rf'\[LAB-{adjacent}(?!\d)[^\]\n]*\]\({name}\)'
-                required = step == -1 or re.search(label + r'[：:]', header)
-                if (required and not nav) or any(not re.fullmatch(expected, item) for item in nav):
+                # 图片和转义的左方括号都不是可点击的课程导航。
+                expected = re.compile(rf'(?<![!\\])\[LAB-{adjacent}(?!\d)[^\]\n]*(?<!\\)\]\({name}\)')
+                if (step == -1 and not markers) or any(not expected.match(header, m.end())
+                                                       for m in markers):
                     self.errors.append(f'{path}: 页首{label}应指向 LAB-{adjacent}')
-                if step == 1 and not re.search(expected, end):
+                if step == 1 and not expected.search(end):
                     self.errors.append(f'{path}: 第 16 节应链接 LAB-{adjacent}')
         return len(lessons)
 
     def run(self):
-        docs = {path: self.markdown(path, path.read_text(encoding='utf-8'))
-                for path in sorted(Path('.').rglob('*.md')) if '.git' not in path.parts}
+        docs = {}
+        scripts = javascript = 0
+        for path, source in self.sources():
+            if path.suffix == '.md':
+                docs[path] = self.markdown(path, source)
+            elif path.suffix == '.sh':
+                scripts += 1
+                self.syntax(path, ['bash', '-n'], source)
+            else:
+                javascript += 1
+                self.syntax(path, ['node', '--check'], source)
         count = self.course(docs)
-        scripts = sorted(LABS.glob('*.sh'))
-        javascript = sorted(DEMO.rglob('*.js'))
-        for path in scripts:
-            self.syntax(path, ['bash', '-n'], path.read_text(encoding='utf-8'))
-        for path in javascript:
-            self.syntax(path, ['node', '--check'], path.read_text(encoding='utf-8'))
         if not scripts or not javascript:
             self.errors.append('缺少 labs/*.sh 或书屿 JavaScript 文件')
         for error in self.errors:
             print(error, file=sys.stderr)
         print(f'{count} 课，{len(docs)} 份 Markdown，{self.blocks} 个 Bash 块，'
-              f'{len(scripts)} 个 Shell 脚本，{len(javascript)} 个 JS 文件，{len(self.errors)} 项错误')
+              f'{scripts} 个 Shell 脚本，{javascript} 个 JS 文件，{len(self.errors)} 项错误')
         return int(bool(self.errors))
 
 
