@@ -13,4 +13,6 @@
 
 案例记录发生过的事，实验讲你可以怎样练习。案例里的提交号和 Issue 编号不能代替你自己的证据。
 
-[返回首页](../README.md) · [全部 35 课](../labs/README.md)
+[项目排期、PR 检查与键盘联调](graduation.md)：LAB-036～050。
+
+[返回首页](../README.md) · [全部 50 课](../labs/README.md)

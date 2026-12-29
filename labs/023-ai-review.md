@@ -1,6 +1,6 @@
 # LAB-023｜让独立AI审核固定版本
 
-[全部 35 课](README.md) · 上一步：[LAB-022 · 为每个功能单独发起PR](022-independent-pr.md)
+[全部 50 课](README.md) · 上一步：[LAB-022 · 为每个功能单独发起PR](022-independent-pr.md)
 
 ## 1. 实验基本信息
 

@@ -1,0 +1,8 @@
+{
+  "tasks": [
+    {"id":"A", "owner":"HTML", "status":"todo", "priority":1, "depends":[], "files":["apps/library-demo/index.html", "apps/library-demo/books.html", "apps/library-demo/readers.html", "apps/library-demo/loans.html"]},
+    {"id":"B", "owner":"CSS", "status":"todo", "priority":1, "depends":[], "files":["apps/library-demo/css/common.css"]},
+    {"id":"C", "owner":"CI", "status":"todo", "priority":1, "depends":[], "files":[".github/workflows/course-checks.yml", "scripts/check_course.py", "scripts/README.md"]},
+    {"id":"G", "owner":"总控", "status":"todo", "priority":1, "depends":["A", "B", "C"], "files":[]}
+  ]
+}

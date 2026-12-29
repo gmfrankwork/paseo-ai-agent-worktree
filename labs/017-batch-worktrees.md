@@ -1,6 +1,6 @@
 # LAB-017｜从同一提交批量建立工作树
 
-[全部 35 课](README.md) · 上一步：[LAB-016 · 用AGENTS.md固定共享契约](016-contract.md)
+[全部 50 课](README.md) · 上一步：[LAB-016 · 用AGENTS.md固定共享契约](016-contract.md)
 
 ## 1. 实验基本信息
 
