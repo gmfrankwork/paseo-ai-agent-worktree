@@ -7,6 +7,8 @@
 
 [三组 Agent 对照实验](agent-modes.md)：为什么快照相同，提交边界却不同？对照 [LAB-026](../labs/026-solo.md)～[029](../labs/029-native-worktree.md)。
 
+[从可合并到冲突再到复测](integration-order.md)：为什么 GitHub 显示无冲突，程序仍然跑不起来？对应 LAB-030～033。
+
 案例记录发生过的事，实验讲你可以怎样练习。案例里的提交号和 Issue 编号不能代替你自己的证据。
 
-[返回首页](../README.md) · [全部 29 课](../labs/README.md)
+[返回首页](../README.md) · [全部 33 课](../labs/README.md)

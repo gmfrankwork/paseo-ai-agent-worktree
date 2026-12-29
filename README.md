@@ -2,7 +2,7 @@
 
 让四个 AI Agent 同时开发「书屿」的首页、图书、读者和借阅功能。**你来分配任务、检查各自的提交，再把四份代码放在一起，验证一本书能否借出、归还并留下记录。**
 
-[从第 1 课开始](labs/001-repository.md) · [直接学并行开发](labs/014-task-design.md) · [浏览 29 课](labs/README.md) · [看真实交付记录](cases/parallel-library.md)
+[从第 1 课开始](labs/001-repository.md) · [直接学并行开发](labs/014-task-design.md) · [浏览 33 课](labs/README.md) · [看真实交付记录](cases/parallel-library.md)
 
 ## 为什么要给 Agent 分开工作目录？
 
@@ -35,7 +35,7 @@
 | 已经能独立提交并合并任务，`develop` 已同步 | 从 [第 14 课](labs/014-task-design.md) 开始，先把一次借还拆成六份职责，不急着启动 Agent。 |
 | 只想先看看四个 Agent 做出了什么 | [看书屿运行说明](apps/library-demo/README.md)，或读[六棵工作树的真实交付记录](cases/parallel-library.md)。 |
 
-## 学习路线｜三篇，八个阶段，29 课
+## 学习路线｜四篇，九个阶段，33 课
 
 ```mermaid
 flowchart TD
@@ -46,6 +46,7 @@ flowchart TD
     E --> F["14–18　分配六个角色和工作树"]
     F --> G["19–25　并行开发、审核、联调与复盘"]
     G --> H["26–29　对比共享目录与独立工作树"]
+    H --> I["30–33　解决冲突、验证依赖与顺序"]
 ```
 
 展开一个阶段，点课名进入实验。**每次停下时，记下最后一项已通过的检查和自己的提交号。** 下次直接从下一课继续。想一页浏览所有课程，可看[完整课表](labs/README.md)。
@@ -159,6 +160,22 @@ flowchart TD
 
 </details>
 
+### 集成篇 · Git 能合并，就能运行吗？（第 30～33 课）
+
+两个 Agent 分别改借阅天数和借书上限，改动却落在同一行。用独立沙盒重现冲突，再对照[两份真实 PR](cases/integration-order.md)，检查为什么只看 GitHub 状态会漏掉接口依赖。
+
+<details>
+<summary>阶段九 · 第 30～33 课｜同一行冲突、退出重试、运行依赖与集成顺序</summary>
+
+| 点击进入实验 | 做完后检查什么？ |
+|---|---|
+| [LAB-030 · 两棵工作树改同一行](labs/030-same-line.md) | 能从共同起点指出两方各改了什么，解释为何工作目录仍然干净。 |
+| [LAB-031 · 退出冲突并重新合并](labs/031-resolve.md) | 能识别三阶段内容，退出后核实原状态，重试并保留两个需求。 |
+| [LAB-032 · 验证上下游依赖](labs/032-dependency.md) | 能复现语法通过却缺少模块，并用边界值检查组合。 |
+| [LAB-033 · 对照两种集成顺序](labs/033-order.md) | 能区分中间可用性、最后快照和提交历史。 |
+
+</details>
+
 ## 一个 Agent 如何对应一棵工作树？
 
 | 你要做的事 | 用什么 | 怎么确认做对了 |
@@ -241,7 +258,7 @@ GitHub 上能核对任务、提交与审核，但仅凭多个 PR 不能证明用
 | 入口 | 用途 |
 |---|---|
 | [docs/](docs/README.md) · [field-guide/](docs/field-guide/README.md) | 准备环境、理解工作树、核对基础篇验收记录。 |
-| [labs/](labs/README.md) | 按八个阶段查找每课操作与验收目标。 |
+| [labs/](labs/README.md) | 按九个阶段查找每课操作与验收目标。 |
 | [cases/](cases/README.md) | 对照真实 Issue、提交、审核与集成过程。 |
 | [prompts/](prompts/README.md) · [AGENTS.md](AGENTS.md) | 选择角色提示词，核对授权和文件归属。 |
 | [apps/](apps/README.md) · [library-demo/](apps/library-demo/README.md) | 启动静态应用，手工验证借还流程。 |

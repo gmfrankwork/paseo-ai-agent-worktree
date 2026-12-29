@@ -1,6 +1,6 @@
 # LAB-016｜用AGENTS.md固定共享契约
 
-[全部 29 课](README.md) · 上一步：[LAB-015 · 建立父子Issue与交接表](015-sub-issues.md)
+[全部 33 课](README.md) · 上一步：[LAB-015 · 建立父子Issue与交接表](015-sub-issues.md)
 
 ## 1. 实验基本信息
 
