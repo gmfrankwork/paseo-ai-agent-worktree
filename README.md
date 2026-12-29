@@ -2,7 +2,7 @@
 
 让四个 AI Agent 同时开发「书屿」的首页、图书、读者和借阅功能。**你来分配任务、检查各自的提交，再把四份代码放在一起，验证一本书能否借出、归还并留下记录。**
 
-[从第 1 课开始](labs/001-repository.md) · [直接学并行开发](labs/014-task-design.md) · [浏览 35 课](labs/README.md) · [看真实交付记录](cases/parallel-library.md) · [下载手册与实验材料](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v0.3.0)
+[从第 1 课开始](labs/001-repository.md) · [直接学并行开发](labs/014-task-design.md) · [浏览 50 课](labs/README.md) · [看真实交付记录](cases/parallel-library.md) · [下载 v1.0.0 手册与实验材料](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v1.0.0)
 
 ## 为什么要给 Agent 分开工作目录？
 
@@ -34,8 +34,10 @@
 | 电脑上已有两棵工作树，不确定是否共享仓库 | 先做 [第 6 课的只读检查](labs/006-isolation.md)，再用 [第 7 课](labs/007-paseo.md) 接入 Paseo。 |
 | 已经能独立提交并合并任务，`develop` 已同步 | 从 [第 14 课](labs/014-task-design.md) 开始，先把一次借还拆成六份职责，不急着启动 Agent。 |
 | 只想先看看四个 Agent 做出了什么 | [看书屿运行说明](apps/library-demo/README.md)，或读[六棵工作树的真实交付记录](cases/parallel-library.md)。 |
+| 已完成前 35 课 | 从 [第 36 课](labs/036-board.md) 管理依赖，或从 [第 41 课](labs/041-local-checks.md) 做自动检查。 |
+| 准备独立带队 | 看[结业任务](labs/050-capstone.md)，再按[实测案例](cases/graduation.md)核对证据。 |
 
-## 学习路线｜五篇，十个阶段，35 课
+## 学习路线｜八篇，十三个阶段，50 课
 
 ```mermaid
 flowchart TD
@@ -48,6 +50,9 @@ flowchart TD
     G --> H["26–29　对比共享目录与独立工作树"]
     H --> I["30–33　解决冲突、验证依赖与顺序"]
     I --> J["34–35　接管任务、验证归档与恢复"]
+    J --> K["36–40　管理任务和依赖"]
+    K --> L["41–45　持续检查、预览与回退"]
+    L --> M["46–50　调度、独立交付与结业"]
 ```
 
 展开一个阶段，点课名进入实验。**每次停下时，记下最后一项已通过的检查和自己的提交号。** 下次直接从下一课继续。想一页浏览所有课程，可看[完整课表](labs/README.md)。
@@ -191,6 +196,57 @@ flowchart TD
 
 </details>
 
+### 管理篇 · 谁在等谁，下一步该派给谁？（第 36～40 课）
+
+在自己的练习库画一张排期表。没有 Projects 权限也能用 Issues 和本地快照说明阻塞原因。
+
+<details>
+<summary>阶段十一 · 第 36～40 课｜展开验收清单</summary>
+
+| 实验 | 做到什么算通过 |
+|---|---|
+| [LAB-036 · 没有 Projects 也能做看板](labs/036-board.md) | 用相同筛选条件复原任务列表，标明哪些状态不是自动更新的。 |
+| [LAB-037 · 任务分诊](labs/037-triage.md) | 用类型、标签、负责人和优先级分别回答四个问题。 |
+| [LAB-038 · 里程碑和进度分母](labs/038-milestone.md) | 解释为什么七个子任务可能对应八个里程碑条目。 |
+| [LAB-039 · 父子任务与阻塞关系](labs/039-dependencies.md) | 指出谁等谁，用两种方式检查依赖方向。 |
+| [LAB-040 · 有并发上限的周计划](labs/040-planning.md) | 在两个位置的限制下补位，并写出能复算的周报。 |
+
+</details>
+
+### 验证篇 · 检查变绿，能直接上线吗？（第 41～45 课）
+
+先在临时克隆验证错误能被拦下，再用两个本机站点排练回退。不需要公开网站。
+
+<details>
+<summary>阶段十二 · 第 41～45 课｜展开验收清单</summary>
+
+| 实验 | 做到什么算通过 |
+|---|---|
+| [LAB-041 · 本地质量检查](labs/041-local-checks.md) | 在练习副本看到检查通过、拒绝反例、修复后通过。 |
+| [LAB-042 · 最小权限的 GitHub Actions](labs/042-actions.md) | 能解释哪次提交触发了检查，工作流能读写什么。 |
+| [LAB-043 · 定位 PR 检查失败](labs/043-checks.md) | 把日志对应到文件和版本，修复后查新一轮检查。 |
+| [LAB-044 · 从提交导出书屿](labs/044-preview.md) | 只从固定提交导出站点，证明预览不包含草稿。 |
+| [LAB-045 · 部署前先练回退](labs/045-deployment.md) | 识别漏件，恢复旧版本并区分本机预览与真实部署。 |
+
+</details>
+
+### 结业篇 · 独立带队完成一次键盘改造（第 46～50 课）
+
+从 v0.3.0 取未改的书屿，在独立练习库交付“跳到主要内容”。练习用新版工具，不在教材库里重做。
+
+<details>
+<summary>阶段十三 · 第 46～50 课｜展开验收清单</summary>
+
+| 实验 | 做到什么算通过 |
+|---|---|
+| [LAB-046 · 写清任务契约](labs/046-contracts.md) | 列出每个文件的唯一写入者、交付接口和停手条件。 |
+| [LAB-047 · 只读排班](labs/047-dispatch.md) | 手排后运行调度器，区分就绪、入选与实际启动。 |
+| [LAB-048 · 并行派工与交接](labs/048-parallel.md) | 核实两棵工作树及各自负责人，交接时不重复写入。 |
+| [LAB-049 · 审核与放行](labs/049-gates.md) | 逐页验证键盘焦点，写明拒收原因与复测版本。 |
+| [LAB-050 · 结业项目与评分](labs/050-capstone.md) | 交出可复现的交接单，满足三项必过条件且至少得 80 分。 |
+
+</details>
+
 ## 一个 Agent 如何对应一棵工作树？
 
 | 你要做的事 | 用什么 | 怎么确认做对了 |
@@ -262,7 +318,7 @@ GitHub 上能核对任务、提交与审核，但仅凭多个 PR 不能证明用
 
 ## 运行四个 Agent 合作完成的「书屿」
 
-[下载 v0.2.0 应用 ZIP](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v0.2.0/shuyu-v0.2.0.zip)，解压后在 `shuyu-v0.2.0/apps/library-demo/` 打开终端，按[运行说明](apps/library-demo/README.md)启动。试着借出一本书，再回首页检查计数。数据只保存在本机浏览器，请使用虚构资料。
+[下载 v1.0.0 书屿 ZIP](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.0/shuyu-v1.0.0.zip)，解压后在 `shuyu-v1.0.0/apps/library-demo/` 打开终端，按[运行说明](apps/library-demo/README.md)启动。试着借出一本书，再回首页检查计数。数据只保存在本机浏览器，请使用虚构资料。
 
 ![书屿首页实测截图：侧栏可进入图书、读者和借阅管理，首页展示统计与最近借阅](assets/images/library-demo/01-dashboard.png)
 
@@ -273,7 +329,9 @@ GitHub 上能核对任务、提交与审核，但仅凭多个 PR 不能证明用
 | 入口 | 用途 |
 |---|---|
 | [docs/](docs/README.md) · [field-guide/](docs/field-guide/README.md) | 准备环境、理解工作树、核对基础篇验收记录。 |
-| [labs/](labs/README.md) | 按十个阶段查找每课操作与验收目标。 |
+| [tools/](tools/README.md) | 从离线快照看任务、排班，或从提交导出站点。 |
+| [scripts/](scripts/README.md) | 本地复现 `.github/workflows/` 所用的课程静态检查。 |
+| [labs/](labs/README.md) | 按十三个阶段查找每课操作与验收目标。 |
 | [cases/](cases/README.md) | 对照真实 Issue、提交、审核与集成过程。 |
 | [prompts/](prompts/README.md) · [AGENTS.md](AGENTS.md) | 选择角色提示词，核对授权和文件归属。 |
 | [apps/](apps/README.md) · [library-demo/](apps/library-demo/README.md) | 启动静态应用，手工验证借还流程。 |
@@ -289,12 +347,35 @@ GitHub 上能核对任务、提交与审核，但仅凭多个 PR 不能证明用
 
 ## 版本与贡献
 
+### v1.0.0｜按用途下载 50 课
+
+| 想做什么 | 选哪份材料 |
+|---|---|
+| 离线阅读 | [单页 HTML 手册](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.0/Git-Paseo-v1.0.0.html)，下载后用浏览器打开。 |
+| 看源码、跑脚本 | [完整教材 ZIP](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.0/Paseo-Labs-v1.0.0.zip)，含书屿和工具，不含 Git 历史。 |
+| 断网练习 Git 和结业项目 | [脱敏练习库 Bundle](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.0/Paseo-Practice-v1.0.0.bundle)，含练习用 `v0.3.0` 和 `v1.0.0`。 |
+| 校验下载 | [SHA256SUMS.txt](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.0/SHA256SUMS.txt)；在下载目录用 `shasum -a 256 文件名`，与对应行逐字核对。 |
+
+离线练习库保留文件快照和提交关系，替换了历史中的非隐私保护邮箱，因此**提交号与正式仓库不同**。只在新目录练习，不要推送到正式仓库。需要核对真实 PR 或提交号时，请使用[正式仓库](https://github.com/gmfrankwork/paseo-ai-agent-worktree)的完整克隆。
+
+在保存 Bundle 的下载目录打开 Bash，确认 `paseo-practice` 尚不存在，执行以下命令。`-b main` 指定起始分支，`--tags` 读取本地文件中的练习标签，不需要网络：
+
+```bash
+git clone -b main Paseo-Practice-v1.0.0.bundle paseo-practice && cd paseo-practice
+git fetch origin --tags
+git rev-parse HEAD 'v1.0.0^{commit}' 'v0.3.0^{commit}'
+```
+
+第一行失败就停止。预期前两个编号相同，第三个是较早的起点。此处 `origin` 是下载文件，不是 GitHub 远端。
+
+### 历史版本
+
 [v0.1.0 基础篇](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v0.1.0) · [v0.2.0 并行篇与书屿](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v0.2.0) · [MIT License](LICENSE)
 
 [**v0.3.0 多 Agent 对照、冲突与接管**](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v0.3.0) · [下载 35 课离线手册](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v0.3.0/Git-Paseo-v0.3.0.html) · [含实验脚本的完整教材 ZIP](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v0.3.0/Paseo-Labs-v0.3.0.zip)
 
 [v0.2.1 学习路线与文档导航](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v0.2.1) · [下载 v0.2.1 离线手册（25 课）](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v0.2.1/Git-Paseo-v0.2.1.html) · [查看后续任务](https://github.com/gmfrankwork/paseo-ai-agent-worktree/issues/2)
 
-后续计划包括补充实机截图、独立初学者复现、GitHub Projects 与 Milestone、自动化测试及部署。这些不是当前课程的前置条件。
+第 36～50 课请使用含这些课程的源码和配套工具，不能用 v0.3.0 附件代替。Projects、公开部署均为选学；本次没有启用 Pages，也不把 AI 复核当作陌生初学者实测。
 
 遇到卡点，请在 [Issues](https://github.com/gmfrankwork/paseo-ai-agent-worktree/issues) 提供实验编号、步骤、预期和脱敏后的实际结果。贡献教程请看[编写规范](docs/WRITING_GUIDE.md)，从 `develop` 建任务树并向 `develop` 提 PR；合并和发布需人工批准。
