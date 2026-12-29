@@ -1,6 +1,6 @@
 # LAB-020｜用证据跟踪并行状态
 
-[全部 25 课](README.md) · 上一步：[LAB-019 · 分两轮启动并行开发](019-parallel-start.md)
+[全部 35 课](README.md) · 上一步：[LAB-019 · 分两轮启动并行开发](019-parallel-start.md)
 
 ## 1. 实验基本信息
 

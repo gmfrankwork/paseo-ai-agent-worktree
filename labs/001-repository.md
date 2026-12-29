@@ -1,6 +1,6 @@
 # LAB-001｜建一个能开始实验的 GitHub 仓库
 
-[全部 25 课](README.md) · 上一步：[准备环境](../docs/field-guide/README.md)
+[全部 35 课](README.md) · 上一步：[准备环境](../docs/field-guide/README.md)
 
 ## 1. 实验基本信息
 
