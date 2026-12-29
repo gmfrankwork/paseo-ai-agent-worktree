@@ -1,6 +1,6 @@
 # LAB-005｜从 main 建立平级 develop
 
-[全部 33 课](README.md) · 上一步：[LAB-004 · 只克隆一次，读懂 origin](004-clone.md)
+[全部 35 课](README.md) · 上一步：[LAB-004 · 只克隆一次，读懂 origin](004-clone.md)
 
 ## 1. 实验基本信息
 

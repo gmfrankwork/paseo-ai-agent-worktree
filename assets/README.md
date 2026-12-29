@@ -4,4 +4,4 @@
 
 [启动应用](../apps/library-demo/README.md) · [集成测试记录](../cases/parallel-library.md)
 
-[返回首页](../README.md) · [全部 33 课](../labs/README.md)
+[返回首页](../README.md) · [全部 35 课](../labs/README.md)

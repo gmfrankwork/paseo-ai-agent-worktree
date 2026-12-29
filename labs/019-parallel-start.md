@@ -1,6 +1,6 @@
 # LAB-019｜分两轮启动并行开发
 
-[全部 33 课](README.md) · 上一步：[LAB-018 · 在Paseo接入六棵已有工作树](018-existing-worktrees.md)
+[全部 35 课](README.md) · 上一步：[LAB-018 · 在Paseo接入六棵已有工作树](018-existing-worktrees.md)
 
 ## 1. 实验基本信息
 

@@ -1,6 +1,6 @@
 # LAB-031｜三方合并、退出和保留双方约束
 
-[全部 33 课](README.md) · 上一步：[LAB-030](030-same-line.md)
+[全部 35 课](README.md) · 上一步：[LAB-030](030-same-line.md)
 
 ## 1. 实验基本信息
 

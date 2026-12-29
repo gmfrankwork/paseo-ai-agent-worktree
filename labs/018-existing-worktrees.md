@@ -1,6 +1,6 @@
 # LAB-018｜在Paseo接入六棵已有工作树
 
-[全部 33 课](README.md) · 上一步：[LAB-017 · 从同一提交批量建立工作树](017-batch-worktrees.md)
+[全部 35 课](README.md) · 上一步：[LAB-017 · 从同一提交批量建立工作树](017-batch-worktrees.md)
 
 ## 1. 实验基本信息
 
