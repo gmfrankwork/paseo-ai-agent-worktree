@@ -1,6 +1,6 @@
 # LAB-002｜制造可解释的分支差异
 
-[全部 25 课](README.md) · 上一步：[LAB-001 · 建一个能开始实验的 GitHub 仓库](001-repository.md)
+[全部 29 课](README.md) · 上一步：[LAB-001 · 建一个能开始实验的 GitHub 仓库](001-repository.md)
 
 ## 1. 实验基本信息
 

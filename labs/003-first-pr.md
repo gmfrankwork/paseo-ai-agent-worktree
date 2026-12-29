@@ -1,6 +1,6 @@
 # LAB-003｜让 develop 收到 README
 
-[全部 25 课](README.md) · 上一步：[LAB-002 · 制造可解释的分支差异](002-branches.md)
+[全部 29 课](README.md) · 上一步：[LAB-002 · 制造可解释的分支差异](002-branches.md)
 
 ## 1. 实验基本信息
 

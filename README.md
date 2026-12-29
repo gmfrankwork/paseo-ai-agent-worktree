@@ -2,7 +2,7 @@
 
 让四个 AI Agent 同时开发「书屿」的首页、图书、读者和借阅功能。**你来分配任务、检查各自的提交，再把四份代码放在一起，验证一本书能否借出、归还并留下记录。**
 
-[从第 1 课开始](labs/001-repository.md) · [直接学并行开发](labs/014-task-design.md) · [浏览 25 课](labs/README.md) · [看真实交付记录](cases/parallel-library.md)
+[从第 1 课开始](labs/001-repository.md) · [直接学并行开发](labs/014-task-design.md) · [浏览 29 课](labs/README.md) · [看真实交付记录](cases/parallel-library.md)
 
 ## 为什么要给 Agent 分开工作目录？
 
@@ -35,7 +35,7 @@
 | 已经能独立提交并合并任务，`develop` 已同步 | 从 [第 14 课](labs/014-task-design.md) 开始，先把一次借还拆成六份职责，不急着启动 Agent。 |
 | 只想先看看四个 Agent 做出了什么 | [看书屿运行说明](apps/library-demo/README.md)，或读[六棵工作树的真实交付记录](cases/parallel-library.md)。 |
 
-## 学习路线｜两篇，七个阶段，25 课
+## 学习路线｜三篇，八个阶段，29 课
 
 ```mermaid
 flowchart TD
@@ -45,6 +45,7 @@ flowchart TD
     D --> E["12–13　同步与验收单个任务"]
     E --> F["14–18　分配六个角色和工作树"]
     F --> G["19–25　并行开发、审核、联调与复盘"]
+    G --> H["26–29　对比共享目录与独立工作树"]
 ```
 
 展开一个阶段，点课名进入实验。**每次停下时，记下最后一项已通过的检查和自己的提交号。** 下次直接从下一课继续。想一页浏览所有课程，可看[完整课表](labs/README.md)。
@@ -142,6 +143,22 @@ flowchart TD
 
 **学完怎样判断自己会了？** 选一次借出操作，说明它依赖哪几个 Agent 的代码、审核的是哪些提交、组合测试是否通过。对照[第 25 课复盘表](labs/025-retrospective.md)检查记录。临时联调通过不等于已经合并或发布。
 
+### 对照篇 · 同样的文件，为什么提交结果不同？（第 26～29 课）
+
+[先看实测结果](cases/agent-modes.md)：七个 Agent 分三组完成同样的三份文件。请在新建的无远端沙盒里复现风险，不要在日常仓库尝试覆盖。
+
+<details>
+<summary>阶段八 · 第 26～29 课｜顺序提交、共享目录、独立工作树与原生建树</summary>
+
+| 点击进入实验 | 做完后检查什么？ |
+|---|---|
+| [LAB-026 · 单 Agent 顺序交付](labs/026-solo.md) | 三次提交各只有一个目标文件。 |
+| [LAB-027 · 三个 Agent 共享目录](labs/027-shared.md) | 能区分暂存内容混入提交与未暂存文字被覆盖。 |
+| [LAB-028 · 三棵独立工作树](labs/028-isolated.md) | 核对三个 Index、各自的父提交及集成后的文件树。 |
+| [LAB-029 · Paseo 原生建树与接入已有目录](labs/029-native-worktree.md) | 能按 Git 清单说明哪一步新增了工作树。 |
+
+</details>
+
 ## 一个 Agent 如何对应一棵工作树？
 
 | 你要做的事 | 用什么 | 怎么确认做对了 |
@@ -224,7 +241,7 @@ GitHub 上能核对任务、提交与审核，但仅凭多个 PR 不能证明用
 | 入口 | 用途 |
 |---|---|
 | [docs/](docs/README.md) · [field-guide/](docs/field-guide/README.md) | 准备环境、理解工作树、核对基础篇验收记录。 |
-| [labs/](labs/README.md) | 按七个阶段查找每课操作与验收目标。 |
+| [labs/](labs/README.md) | 按八个阶段查找每课操作与验收目标。 |
 | [cases/](cases/README.md) | 对照真实 Issue、提交、审核与集成过程。 |
 | [prompts/](prompts/README.md) · [AGENTS.md](AGENTS.md) | 选择角色提示词，核对授权和文件归属。 |
 | [apps/](apps/README.md) · [library-demo/](apps/library-demo/README.md) | 启动静态应用，手工验证借还流程。 |

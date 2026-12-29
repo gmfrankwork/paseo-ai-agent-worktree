@@ -1,6 +1,6 @@
 # LAB-015｜建立父子Issue与交接表
 
-[全部 25 课](README.md) · 上一步：[LAB-014 · 把图书馆拆成可并行的任务](014-task-design.md)
+[全部 29 课](README.md) · 上一步：[LAB-014 · 把图书馆拆成可并行的任务](014-task-design.md)
 
 ## 1. 实验基本信息
 
