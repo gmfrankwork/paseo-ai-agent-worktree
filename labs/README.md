@@ -96,4 +96,17 @@
 | [LAB-028 · 三棵独立工作树](028-isolated.md) | 核对三个 Index、各自的父提交及集成后的文件树。 |
 | [LAB-029 · Paseo 原生建树与接入已有目录](029-native-worktree.md) | 能按 Git 清单说明哪一步新增了工作树。 |
 
-[对照实际提交与覆盖记录](../cases/agent-modes.md) · [返回首页](../README.md) · [编写新实验用的模板](LAB_TEMPLATE.md)
+[对照实际提交与覆盖记录](../cases/agent-modes.md) · ## 集成篇 · 冲突与依赖（030～033）
+
+### 第九阶段｜先看冲突，再验证能否一起工作
+
+使用 [配套脚本](integration-order.sh) 在无远端沙盒练习，再对照[真实 PR 记录](../cases/integration-order.md)和[角色提示词](../prompts/integration-order.md)。不要在长期分支练习冲突。
+
+| 点击进入实验 | 做完后检查什么？ |
+|---|---|
+| [LAB-030 · 两棵工作树改同一行](030-same-line.md) | 能从共同起点指出两方各改了什么，解释为何工作目录仍然干净。 |
+| [LAB-031 · 退出冲突并重新合并](031-resolve.md) | 能识别三阶段内容，退出后核实原状态，重试并保留两个需求。 |
+| [LAB-032 · 验证上下游依赖](032-dependency.md) | 能复现语法通过却缺少模块，并用边界值检查组合。 |
+| [LAB-033 · 对照两种集成顺序](033-order.md) | 能区分中间可用性、最后快照和提交历史。 |
+
+[返回首页](../README.md) · [编写新实验用的模板](LAB_TEMPLATE.md)
