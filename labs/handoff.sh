@@ -43,21 +43,26 @@ for name in dirty staged local pushed; do
 done
 test "$(git -C dirty status --porcelain)" = ' M note.txt'
 test "$(git -C staged status --porcelain)" = 'M  note.txt'
-test -z "$(git -C local ls-remote --heads origin refs/heads/test/local)"
+local_ref=$(git -C local ls-remote --heads origin refs/heads/test/local)
+test -z "$local_ref"
 tip=$(git -C pushed rev-parse HEAD)
 test "$tip" = "$(git -C local rev-parse HEAD)"
 test "$(git -C pushed remote get-url --push origin)" = "$root/remote.git"
-test "$(git -C pushed ls-remote --heads origin refs/heads/test/pushed | cut -f1)" = "$tip"
+published=$(git -C pushed ls-remote --exit-code --heads origin refs/heads/test/pushed)
+test "$published" = "$tip"$'\trefs/heads/test/pushed'
 test "$(git -C pushed rev-parse --show-toplevel)" = "$root/pushed"
-test -z "$(git -C pushed status --porcelain --ignored)"
+pushed_status=$(git -C pushed status --porcelain --ignored -uall)
+test -z "$pushed_status"
 git -C seed push -q origin --delete test/pushed
-test -z "$(git -C seed ls-remote --heads origin refs/heads/test/pushed)"
+remaining_ref=$(git -C seed ls-remote --heads origin refs/heads/test/pushed)
+test -z "$remaining_ref"
 test "$(git -C pushed rev-parse HEAD)" = "$tip"
 git -C seed worktree remove "$root/pushed"
 test ! -e "$root/pushed"
 test "$(git -C seed rev-parse refs/heads/test/pushed)" = "$tip"
 git -C seed worktree add -q "$root/recovered" test/pushed
 test "$(git -C recovered rev-parse HEAD)" = "$tip"
-test -z "$(git -C recovered status --porcelain)"
+recovered_status=$(git -C recovered status --porcelain -uall)
+test -z "$recovered_status"
 cmp "$root/local/note.txt" "$root/recovered/note.txt"
 echo 'PASS: 同名远端分支已删除，本地分支仍在，新工作树恢复了已提交的 v2。'
