@@ -1,6 +1,6 @@
 # LAB-030｜同一行、两个工作树
 
-[全部 35 课](README.md) · 上一步：[LAB-029](029-native-worktree.md)
+[全部 50 课](README.md) · 上一步：[LAB-029](029-native-worktree.md)
 
 ## 1. 实验基本信息
 

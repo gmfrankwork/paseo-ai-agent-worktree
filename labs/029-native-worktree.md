@@ -1,6 +1,6 @@
 # LAB-029｜Paseo 原生创建与接入已有工作树
 
-[全部 35 课](README.md) · 上一步：[LAB-028](028-isolated.md)
+[全部 50 课](README.md) · 上一步：[LAB-028](028-isolated.md)
 
 ## 1. 实验基本信息
 

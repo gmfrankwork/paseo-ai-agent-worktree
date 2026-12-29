@@ -1,6 +1,6 @@
 # LAB-004｜只克隆一次，读懂 origin
 
-[全部 35 课](README.md) · 上一步：[LAB-003 · 让 develop 收到 README](003-first-pr.md)
+[全部 50 课](README.md) · 上一步：[LAB-003 · 让 develop 收到 README](003-first-pr.md)
 
 ## 1. 实验基本信息
 
