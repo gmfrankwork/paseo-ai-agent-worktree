@@ -38,7 +38,9 @@ for x in a b; do
 done
 printf '%s\n' "$root"
 if [[ $1 == prepare ]]; then exit 0; fi
-cd base
+# 避免用户的 CDPATH 把相对目录解析到其他仓库。
+cd "$root/base"
+test "$(git rev-parse --show-toplevel)" = "$root/base"
 conflict() {
   local result=0
   git merge --no-ff --no-edit "task/$1" || result=$?
