@@ -1,6 +1,6 @@
 # LAB-026｜让一个智能体依次完成三个任务
 
-[全部 33 课](README.md) · 上一步：[LAB-025 · 用证据复盘并行交付](025-retrospective.md)
+[全部 35 课](README.md) · 上一步：[LAB-025 · 用证据复盘并行交付](025-retrospective.md)
 
 ## 1. 实验基本信息
 

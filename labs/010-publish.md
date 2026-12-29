@@ -1,6 +1,6 @@
 # LAB-010｜保护提交身份，创建并推送原子提交
 
-[全部 33 课](README.md) · 上一步：[LAB-009 · 用两份文件观察工作目录、Index 和 HEAD](009-index.md)
+[全部 35 课](README.md) · 上一步：[LAB-009 · 用两份文件观察工作目录、Index 和 HEAD](009-index.md)
 
 ## 1. 实验基本信息
 

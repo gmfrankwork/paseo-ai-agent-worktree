@@ -6,4 +6,4 @@
 
 **编写教程**：先读[写作规范](WRITING_GUIDE.md)，复制[实验模板](../labs/LAB_TEMPLATE.md)，再核对课程目录和前后课链接。
 
-[返回首页](../README.md) · [全部 33 课](../labs/README.md)
+[返回首页](../README.md) · [全部 35 课](../labs/README.md)
