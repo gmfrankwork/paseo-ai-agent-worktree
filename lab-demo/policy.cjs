@@ -1,1 +1,1 @@
-module.exports = { days: 14, limit: 5 };
+module.exports = { days: 21, limit: 5 };
