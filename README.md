@@ -2,7 +2,7 @@
 
 让四个 AI Agent 同时开发「书屿」的首页、图书、读者和借阅功能。**你来分配任务、检查各自的提交，再把四份代码放在一起，验证一本书能否借出、归还并留下记录。**
 
-[从第 1 课开始](labs/001-repository.md) · [直接学并行开发](labs/014-task-design.md) · [浏览 50 课](labs/README.md) · [看真实交付记录](cases/parallel-library.md) · [下载旧版 35 课](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v0.3.0)
+[从第 1 课开始](labs/001-repository.md) · [直接学并行开发](labs/014-task-design.md) · [浏览 50 课](labs/README.md) · [看真实交付记录](cases/parallel-library.md) · [下载 v1.0.0 手册与实验材料](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v1.0.0)
 
 ## 为什么要给 Agent 分开工作目录？
 
@@ -318,7 +318,7 @@ GitHub 上能核对任务、提交与审核，但仅凭多个 PR 不能证明用
 
 ## 运行四个 Agent 合作完成的「书屿」
 
-[下载 v0.2.0 应用 ZIP](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v0.2.0/shuyu-v0.2.0.zip)，解压后在 `shuyu-v0.2.0/apps/library-demo/` 打开终端，按[运行说明](apps/library-demo/README.md)启动。试着借出一本书，再回首页检查计数。数据只保存在本机浏览器，请使用虚构资料。
+[下载 v1.0.0 书屿 ZIP](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.0/shuyu-v1.0.0.zip)，解压后在 `shuyu-v1.0.0/apps/library-demo/` 打开终端，按[运行说明](apps/library-demo/README.md)启动。试着借出一本书，再回首页检查计数。数据只保存在本机浏览器，请使用虚构资料。
 
 ![书屿首页实测截图：侧栏可进入图书、读者和借阅管理，首页展示统计与最近借阅](assets/images/library-demo/01-dashboard.png)
 
@@ -346,6 +346,29 @@ GitHub 上能核对任务、提交与审核，但仅凭多个 PR 不能证明用
 - **单独打开功能页面报错？** 先确认公共脚本是否齐全，再按[第 24 课](labs/024-integration.md)临时组合四份代码。
 
 ## 版本与贡献
+
+### v1.0.0｜按用途下载 50 课
+
+| 想做什么 | 选哪份材料 |
+|---|---|
+| 离线阅读 | [单页 HTML 手册](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.0/Git-Paseo-v1.0.0.html)，下载后用浏览器打开。 |
+| 看源码、跑脚本 | [完整教材 ZIP](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.0/Paseo-Labs-v1.0.0.zip)，含书屿和工具，不含 Git 历史。 |
+| 断网练习 Git 和结业项目 | [脱敏练习库 Bundle](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.0/Paseo-Practice-v1.0.0.bundle)，含练习用 `v0.3.0` 和 `v1.0.0`。 |
+| 校验下载 | [SHA256SUMS.txt](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.0/SHA256SUMS.txt)；在下载目录用 `shasum -a 256 文件名`，与对应行逐字核对。 |
+
+离线练习库保留文件快照和提交关系，替换了历史中的非隐私保护邮箱，因此**提交号与正式仓库不同**。只在新目录练习，不要推送到正式仓库。需要核对真实 PR 或提交号时，请使用[正式仓库](https://github.com/gmfrankwork/paseo-ai-agent-worktree)的完整克隆。
+
+在保存 Bundle 的下载目录打开 Bash，确认 `paseo-practice` 尚不存在，执行以下命令。`-b main` 指定起始分支，`--tags` 读取本地文件中的练习标签，不需要网络：
+
+```bash
+git clone -b main Paseo-Practice-v1.0.0.bundle paseo-practice && cd paseo-practice
+git fetch origin --tags
+git rev-parse HEAD 'v1.0.0^{commit}' 'v0.3.0^{commit}'
+```
+
+第一行失败就停止。预期前两个编号相同，第三个是较早的起点。此处 `origin` 是下载文件，不是 GitHub 远端。
+
+### 历史版本
 
 [v0.1.0 基础篇](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v0.1.0) · [v0.2.0 并行篇与书屿](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v0.2.0) · [MIT License](LICENSE)
 
