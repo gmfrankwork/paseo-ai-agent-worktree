@@ -2,11 +2,13 @@
 
 ## 一、先看图，再核对证据
 
+　　首页的封面、规模徽章、学习入口、六步路线和八篇图标是为本教程绘制的原创插图，保存在 `assets/images/start/`，不代表工具界面或官方认证。图片不显示时，可直接从[新手指南](../START_HERE.md)开始，或用[完整课表](../labs/README.md)续学。书屿案例与本轮改版不是同一次实验。
+
 　　[协作总览](images/collaboration/overview.png)是本教程新绘的示意图，聚焦四位开发者的交付路径，省略了记录者和返工分支。它不是软件截图。图中的 PR 是合并请求，不是已经合并的标志。
 
 ## 二、v1.0.3 首页改版：目录、状态与分支
 
-　　以下三张图来自[本轮任务 #81](https://github.com/gmfrankwork/paseo-ai-agent-worktree/issues/81)的实际命令输出。采集时只选本轮任务，目录仅显示末段，省略主机、会话、绝对路径等字段。将筛选结果排成三列，在 xterm.js 终端中着色后截图。图上方为数据来源，不是未经处理的终端原文，也不是 Paseo 桌面截图。
+　　以下三张图来自[v1.0.3 任务 #81](https://github.com/gmfrankwork/paseo-ai-agent-worktree/issues/81)的实际命令输出。采集时只选本轮任务，目录仅显示末段，省略主机、会话、绝对路径等字段。将筛选结果排成三列，在 xterm.js 终端中着色后截图。图上方为数据来源，不是未经处理的终端原文，也不是 Paseo 桌面截图。
 
 1. [工作区清单](images/collaboration/01-workspaces.png)：Paseo CLI 0.23.2 的 `paseo workspace ls --json`，按工作目录筛选，显示目录末段、隔离类型、工作区名称。
 2. [并行状态](images/collaboration/02-parallel.png)：同一轮 `paseo ls -g --json` 按任务标签筛选，显示目录末段、状态和会话标题。图中配图与预审是本轮的两个真实任务，不是早期书屿开发的四个 Agent。预审针对改版前的阅读路径，不是对尚未完成的图做验收。

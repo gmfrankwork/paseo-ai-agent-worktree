@@ -1,8 +1,8 @@
-# 多 AI Agent 协同开发实战｜Paseo × Git Worktree
+# ![多 AI Agent 协同开发实战｜Git × Git Worktree × Paseo × GitHub](assets/images/start/cover.png)
 
-　　**从自己改一行 README，到带领多个 AI Agent 一起交付功能。** 四个 Agent 同时开发，怎样避免互相覆盖？四份代码各自通过检查，合在一起就一定能跑吗？
+<img src="assets/images/start/scale.png" width="186" align="middle" alt="8 篇 · 13 阶段 · 50 课"> [**v1.0.4**](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v1.0.4)
 
-**8 篇 · 13 阶段 · 50 课**　[作者 frank](LICENSE-DOCS.md)
+　　**从自己改一行 README，到带领多个 AI Agent 一起交付功能。** 四个 Agent 同时开发，怎样避免互相覆盖？四份代码各自通过检查，合在一起就一定能跑吗？ [作者：frank](LICENSE-DOCS.md)
 
 ### 第一次来？从这里开始
 
@@ -10,9 +10,9 @@
 
 [<img src="assets/images/start/guide.png" width="266" alt="新手指南：第一次来，先读这里">](START_HERE.md) [<img src="assets/images/start/lab.png" width="266" alt="进入第 1 课：创建自己的练习仓库">](labs/001-repository.md) [<img src="assets/images/start/catalog.png" width="266" alt="完整课表：按上次进度继续学习">](labs/README.md)
 
-[AI 助教](prompts/learning-assistant.md) · [进度表](LEARNING_CHECKLIST.md) · [环境准备](docs/getting-started/README.md) · [离线包](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/latest)
+[<img src="assets/images/start/tutor.png" width="120" alt="AI 助教（可选）">](prompts/learning-assistant.md) [<img src="assets/images/start/notes.png" width="120" alt="学习进度表">](LEARNING_CHECKLIST.md) [<img src="assets/images/start/setup.png" width="120" alt="环境准备">](docs/getting-started/README.md) [<img src="assets/images/start/download.png" width="120" alt="离线下载">](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/latest)
 
-　　**建议顺序：** [新手指南](START_HERE.md) → AI 助教（可选）→ 进度表 → 环境准备 → [第 1 课](labs/001-repository.md) → [完整课表](labs/README.md)。
+　　**建议顺序：** [新手指南](START_HERE.md) → [AI 助教](prompts/learning-assistant.md)（可选）→ [进度表](LEARNING_CHECKLIST.md) → [环境准备](docs/getting-started/README.md) → [第 1 课](labs/001-repository.md) → [完整课表](labs/README.md)。需要断网学习？[下载离线教材](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/latest)。
 
 ## 一、一个人怎样带好一支 AI 开发团队？
 
@@ -23,6 +23,8 @@
 　　图中的 PR 是合并请求：每位开发者把自己的改动单独交给别人检查。想核实真实分工？看[六棵工作树的交付记录](cases/parallel-library.md)。
 
 ## 二、第一次来，按这六步开始
+
+<img src="assets/images/start/steps-1.png" width="396" alt="第 1～3 步：读新手指南、选用 AI 助教、复制进度表"> <img src="assets/images/start/steps-2.png" width="396" alt="第 4～6 步：准备环境、做第 1 课、跟完整课表练习">
 
 　　**今天的目标：让你写的一句话，从 `main` 进入 `develop`。** 不用先下载教材，跟着下面的步骤在自己的练习库里完成第一次合并。
 
@@ -85,7 +87,7 @@
 
 ![书屿首页实测截图：侧栏可进入图书、读者和借阅管理，首页展示统计与最近借阅](assets/images/library-demo/01-dashboard.png)
 
-　　[下载 v1.0.3 书屿 ZIP](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.3/shuyu-v1.0.3.zip)，解压后在 `shuyu-v1.0.3/apps/library-demo/` 打开终端，按[运行说明](apps/library-demo/README.md)启动。数据只保存在本机浏览器，请使用虚构资料。也可以先读[真实交付记录](cases/parallel-library.md)，不用运行应用。
+　　[下载 v1.0.4 书屿 ZIP](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.4/shuyu-v1.0.4.zip)，解压后在 `shuyu-v1.0.4/apps/library-demo/` 打开终端，按[运行说明](apps/library-demo/README.md)启动。数据只保存在本机浏览器，请使用虚构资料。也可以先读[真实交付记录](cases/parallel-library.md)，不用运行应用。
 
 ## 五、为什么每个任务要有自己的工作树？
 
@@ -110,7 +112,7 @@
 
 ### 真实现场：两位 Agent 同时工作时，先查什么？
 
-　　先看目录，再看状态。这次改版时，配图与读者预审分别在 `docs-visual-103` 和 `review-reader-103` 里进行。同一次查询中，两位 Agent 都显示 `running`。这能说明当时都在运行，不能说明都已交付，更不能据此计算提速倍数。
+　　先看目录，再看状态。制作 v1.0.3 时，配图与读者预审分别在 `docs-visual-103` 和 `review-reader-103` 里进行。同一次查询中，两位 Agent 都显示 `running`。这能说明当时都在运行，不能说明都已交付，更不能据此计算提速倍数。
 
 ![Paseo 实测摘录：协作全景图与读者独立验收分别在两个目录，同次查询均为 running](assets/images/collaboration/02-parallel.png)
 
@@ -123,7 +125,7 @@
 
 ![Paseo 三个工作区：首页与发布、协作全景图、读者独立验收；类型均为 worktree](assets/images/collaboration/01-workspaces.png)
 
-　　**再核对 Git。** 在下图找到相同目录。创建时三棵树都指向 `822c7ac`，但右侧方括号里的分支各不相同。这个短编号属于本次改版，不要拿它当自己的练习结果。
+　　**再核对 Git。** 在下图找到相同目录。创建时三棵树都指向 `822c7ac`，但右侧方括号里的分支各不相同。这个短编号属于 v1.0.3 的准备阶段，不要拿它当自己的练习结果。
 
 ![Git 工作树实测摘录：三个平级目录的起点相同，分别检出首页、配图和试读分支](assets/images/collaboration/03-worktrees.png)
 
@@ -156,7 +158,7 @@ flowchart TD
 
 </details>
 
-### 01｜基础篇 · 自己先走完一次交付（第 1～13 课）
+### <img src="assets/images/start/part-1.png" width="30" align="middle" alt=""> 01｜基础篇 · 自己先走完一次交付（第 1～13 课）
 
 　　先用两份小文件练流程：`docs/book.md` 写书目字段，`examples/book.txt` 放一条示例。此时还不用写应用。
 
@@ -224,7 +226,7 @@ flowchart TD
 - 对照[基础篇验收表](docs/field-guide/verification.md)，确认两份文件已经进入 `develop`，而 `main` 没有这次任务的改动。
 - 保留平级的 `main/` 和 `develop/` 即可，不用恢复已清理的任务树。
 
-### 02｜并行篇 · 让六个 Agent 协作（第 14～25 课）
+### <img src="assets/images/start/part-2.png" width="30" align="middle" alt=""> 02｜并行篇 · 让六个 Agent 协作（第 14～25 课）
 
 　　四个 Agent 开发，一个独立审核，一个记录教程。先分配每个文件由谁修改，再让各自的工作树接入 Paseo。
 
@@ -267,7 +269,7 @@ flowchart TD
 - 选一次借出操作，说明它依赖哪几个 Agent 的代码、审核的是哪些提交、组合测试是否通过。
 - 对照[第 25 课复盘表](labs/025-retrospective.md)检查记录。临时联调通过不等于已经合并或发布。
 
-### 03｜对照篇 · 同样的文件，为什么提交结果不同？（第 26～29 课）
+### <img src="assets/images/start/part-3.png" width="30" align="middle" alt=""> 03｜对照篇 · 同样的文件，为什么提交结果不同？（第 26～29 课）
 
 　　[先看实测结果](cases/agent-modes.md)：七个 Agent 分三组完成同样的三份文件。请在新建的无远端沙盒里复现风险，不要在日常仓库尝试覆盖。
 
@@ -287,7 +289,7 @@ flowchart TD
 
 </blockquote>
 
-### 04｜集成篇 · Git 能合并，就能运行吗？（第 30～33 课）
+### <img src="assets/images/start/part-4.png" width="30" align="middle" alt=""> 04｜集成篇 · Git 能合并，就能运行吗？（第 30～33 课）
 
 　　两个 Agent 分别改借阅天数和借书上限，改动却落在同一行。用独立沙盒重现冲突，再对照[两份真实 PR](cases/integration-order.md)，检查为什么只看 GitHub 状态会漏掉接口依赖。
 
@@ -307,7 +309,7 @@ flowchart TD
 
 </blockquote>
 
-### 05｜接管篇 · 换一个 Agent，如何知道上次做到哪一步？（第 34～35 课）
+### <img src="assets/images/start/part-5.png" width="30" align="middle" alt=""> 05｜接管篇 · 换一个 Agent，如何知道上次做到哪一步？（第 34～35 课）
 
 　　从[交接现场](cases/handoff.md)区分“已提交”“已推送”和“已开 PR”。再用一次性工作树观察归档效果，避免拿日常项目试删除。
 
@@ -325,7 +327,7 @@ flowchart TD
 
 </blockquote>
 
-### 06｜管理篇 · 谁在等谁，下一步该派给谁？（第 36～40 课）
+### <img src="assets/images/start/part-6.png" width="30" align="middle" alt=""> 06｜管理篇 · 谁在等谁，下一步该派给谁？（第 36～40 课）
 
 　　先用纸笔画一张排期表。网页实操另用空白私有练习库，没有 Projects 权限也能用 Issues 和本地快照说明阻塞原因。
 
@@ -346,7 +348,7 @@ flowchart TD
 
 </blockquote>
 
-### 07｜验证篇 · 检查变绿，能直接上线吗？（第 41～45 课）
+### <img src="assets/images/start/part-7.png" width="30" align="middle" alt=""> 07｜验证篇 · 检查变绿，能直接上线吗？（第 41～45 课）
 
 　　先在临时克隆验证错误能被拦下，再用两个本机站点排练回退。不需要公开网站。
 
@@ -367,7 +369,7 @@ flowchart TD
 
 </blockquote>
 
-### 08｜结业篇 · 独立带队完成一次键盘改造（第 46～50 课）
+### <img src="assets/images/start/part-8.png" width="30" align="middle" alt=""> 08｜结业篇 · 独立带队完成一次键盘改造（第 46～50 课）
 
 　　从 `v0.3.0` 取未改的书屿，在独立练习库交付“跳到主要内容”。练习用新版工具，不在教材库里重做。
 
@@ -488,25 +490,25 @@ flowchart TD
 
 ## 九、学习资料与离线下载
 
-### v1.0.3｜按用途下载 50 课
+### v1.0.4｜按用途下载 50 课
 
-　　[v1.0.3 发布页](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v1.0.3)提供含协作总览和实测配图的自学手册、完整教材和[版权与转载说明](LICENSE-DOCS.md)。需要本地运行实验时，先看[教材获取与目录核对](docs/field-guide/materials.md)。
+　　[v1.0.4 发布页](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v1.0.4)提供带学习导航和章节图标的自学手册、完整教材和[版权与转载说明](LICENSE-DOCS.md)。需要本地运行实验时，先看[教材获取与目录核对](docs/field-guide/materials.md)。
 
 | 想做什么 | 选哪份材料 |
 |---|---|
-| 离线阅读 | [单页 HTML 手册](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.3/Git-Paseo-v1.0.3.html)，下载后用浏览器打开。 |
-| 看源码、跑脚本 | [完整教材 ZIP](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.3/Paseo-Labs-v1.0.3.zip)，含书屿和工具，不含 Git 历史。 |
-| 断网练习 Git 和结业项目 | [脱敏练习库 Bundle](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.3/Paseo-Practice-v1.0.3.bundle)，含练习用 `v0.3.0`、`v1.0.0`、`v1.0.1`、`v1.0.2` 和 `v1.0.3`。 |
-| 校验下载 | [SHA256SUMS.txt](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.3/SHA256SUMS.txt)；在下载目录用 `shasum -a 256 文件名`，与对应行逐字核对。 |
+| 离线阅读 | [单页 HTML 手册](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.4/Git-Paseo-v1.0.4.html)，下载后用浏览器打开。 |
+| 看源码、跑脚本 | [完整教材 ZIP](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.4/Paseo-Labs-v1.0.4.zip)，含书屿和工具，不含 Git 历史。 |
+| 断网练习 Git 和结业项目 | [脱敏练习库 Bundle](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.4/Paseo-Practice-v1.0.4.bundle)，含练习用 `v0.3.0`、`v1.0.0`、`v1.0.1`、`v1.0.2`、`v1.0.3` 和 `v1.0.4`。 |
+| 校验下载 | [SHA256SUMS.txt](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.4/SHA256SUMS.txt)；在下载目录用 `shasum -a 256 文件名`，与对应行逐字核对。 |
 
 　　离线练习库保留文件快照和提交关系，替换了历史中的非隐私保护邮箱，因此**提交号与正式仓库不同**。只在新目录练习，不要推送到正式仓库。需要核对真实 PR 或提交号时，请使用[正式仓库](https://github.com/gmfrankwork/paseo-ai-agent-worktree)的完整克隆。
 
 　　在保存 Bundle 的下载目录打开 Bash，确认 `paseo-practice` 尚不存在，执行以下命令。`-b main` 指定起始分支，`--tags` 读取本地文件中的练习标签，不需要网络：
 
 ```bash
-git clone -b main Paseo-Practice-v1.0.3.bundle paseo-practice && cd paseo-practice
+git clone -b main Paseo-Practice-v1.0.4.bundle paseo-practice && cd paseo-practice
 git fetch origin --tags
-git rev-parse HEAD 'v1.0.3^{commit}' 'v0.3.0^{commit}'
+git rev-parse HEAD 'v1.0.4^{commit}' 'v0.3.0^{commit}'
 ```
 
 　　第一行失败就停止。预期前两个编号相同，第三个是较早的起点。此处 `origin` 是下载文件，不是 GitHub 远端。
@@ -515,6 +517,8 @@ git rev-parse HEAD 'v1.0.3^{commit}' 'v0.3.0^{commit}'
 
 <details>
 <summary><strong>历史版本与下载｜按版本从新到旧</strong></summary>
+
+[v1.0.3 协作总览与实测图解](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v1.0.3) · [书屿](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.3/shuyu-v1.0.3.zip) · [手册](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.3/Git-Paseo-v1.0.3.html) · [教材](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.3/Paseo-Labs-v1.0.3.zip) · [练习库](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.3/Paseo-Practice-v1.0.3.bundle) · [校验清单](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.3/SHA256SUMS.txt)
 
 [v1.0.2 排版、署名与分项许可](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v1.0.2) · [书屿](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.2/shuyu-v1.0.2.zip) · [手册](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.2/Git-Paseo-v1.0.2.html) · [教材](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.2/Paseo-Labs-v1.0.2.zip) · [练习库](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.2/Paseo-Practice-v1.0.2.bundle) · [校验清单](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.2/SHA256SUMS.txt)
 
