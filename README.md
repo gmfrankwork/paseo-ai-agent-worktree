@@ -1,10 +1,16 @@
 # 用 Paseo 和 Git Worktree 并行开发｜多 AI Agent 实战
 
-让四个 AI Agent 同时开发「书屿」的首页、图书、读者和借阅功能。**你来分配任务、检查各自的提交，再把四份代码放在一起，验证一本书能否借出、归还并留下记录。**
+**从自己改一行 README，到带领多个 AI Agent 一起交付功能。** 你会在 GitHub 上拆任务，用 Git Worktree 给每个任务一个独立目录，在 Paseo 里分派工作，再根据提交和实测结果决定能不能合并。
 
-[从第 1 课开始](labs/001-repository.md) · [直接学并行开发](labs/014-task-design.md) · [浏览 50 课](labs/README.md) · [看真实交付记录](cases/parallel-library.md) · [下载 v1.0.0 手册与实验材料](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v1.0.0)
+**[第一次来：跟着新手指南做 →](START_HERE.md)**　·　[直接打开第 1 课](labs/001-repository.md)　·　[找回学习进度](LEARNING_CHECKLIST.md)　·　[请 AI 陪练](prompts/learning-assistant.md)
+
+前 3 课只需浏览器和自己的 GitHub 账号。**不用先下载这个仓库。** 先在你自己的练习库完成第一次合并，之后按需[准备工具](docs/getting-started/README.md)。
+
+[浏览 50 课](labs/README.md) · [直接学并行开发](labs/014-task-design.md) · [看真实交付记录](cases/parallel-library.md) · [下载 v1.0.0 手册与实验材料](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v1.0.0)
 
 ## 为什么要给 Agent 分开工作目录？
+
+用图书管理小应用[「书屿」](apps/library-demo/README.md)做实验：四个 Agent 分别开发首页、图书、读者和借阅。你负责审核四份改动，组合后验证一本书能否借出、归还并留下记录。
 
 假设图书 Agent 已经暂存了新页面，借阅 Agent 此时执行提交。如果两者共用同一棵工作树，提交就可能连图书页面一起带走，即使它们从没改过同一个文件。
 
@@ -20,7 +26,7 @@
 
 **[打开第 1 课：创建自己的练习仓库 →](labs/001-repository.md)**
 
-只需要浏览器和一个能创建仓库的 GitHub 账号。先不用安装 Paseo、启动 Agent 或下载示例代码。
+没有账号？先看[如何注册和保护账号](docs/getting-started/GitHub.md)。已有账号就打开第二个标签页，左边看教材，右边做实验。
 
 1. 在自己的 GitHub 账号下新建练习库 `book-flow-lab`，建议选私有，并勾选创建 README。不要在本教程仓库或工作项目里练习写入和清理。
 2. 确认分支是 `main`，能看到 `README.md`，并记下第一次提交的短编号。**看到这三项，第 1 课就完成了。**
@@ -30,10 +36,11 @@
 
 | 你现在能确认什么？ | 下一步 |
 |---|---|
-| GitHub 上已有 `main` 和 `develop`，还没克隆 | [准备本机 Git](docs/field-guide/README.md)，从 [第 4 课](labs/004-clone.md) 开始。 |
+| GitHub 上已有 `main` 和 `develop`，还没克隆 | [准备本机 Git](docs/getting-started/Git.md)，从 [第 4 课](labs/004-clone.md) 开始。 |
 | 电脑上已有两棵工作树，不确定是否共享仓库 | 先做 [第 6 课的只读检查](labs/006-isolation.md)，再用 [第 7 课](labs/007-paseo.md) 接入 Paseo。 |
 | 已经能独立提交并合并任务，`develop` 已同步 | 从 [第 14 课](labs/014-task-design.md) 开始，先把一次借还拆成六份职责，不急着启动 Agent。 |
 | 只想先看看四个 Agent 做出了什么 | [看书屿运行说明](apps/library-demo/README.md)，或读[六棵工作树的真实交付记录](cases/parallel-library.md)。 |
+| 在 026 或 041 找不到实验脚本 | [获取带历史的教材副本](docs/field-guide/materials.md)，不要重做第 4 课。 |
 | 已完成前 35 课 | 从 [第 36 课](labs/036-board.md) 管理依赖，或从 [第 41 课](labs/041-local-checks.md) 做自动检查。 |
 | 准备独立带队 | 看[结业任务](labs/050-capstone.md)，再按[实测案例](cases/graduation.md)核对证据。 |
 
@@ -55,7 +62,7 @@ flowchart TD
     L --> M["46–50　调度、独立交付与结业"]
 ```
 
-展开一个阶段，点课名进入实验。**每次停下时，记下最后一项已通过的检查和自己的提交号。** 下次直接从下一课继续。想一页浏览所有课程，可看[完整课表](labs/README.md)。
+展开一个阶段，点课名进入实验。**把[进度表](LEARNING_CHECKLIST.md)复制到自己的笔记里**，停下时记住本次证据和下次第一步。回来先核对现场，不要重复已完成的操作。想一页浏览所有课程，可看[完整课表](labs/README.md)。
 
 ### 基础篇 · 自己先走完一次交付（第 1～13 课）
 
@@ -348,6 +355,8 @@ GitHub 上能核对任务、提交与审核，但仅凭多个 PR 不能证明用
 ## 版本与贡献
 
 ### v1.0.0｜按用途下载 50 课
+
+以下附件固定在发布当时，不含之后的自学指南修订。需要本地运行实验时，先看[教材获取与目录核对](docs/field-guide/materials.md)。
 
 | 想做什么 | 选哪份材料 |
 |---|---|

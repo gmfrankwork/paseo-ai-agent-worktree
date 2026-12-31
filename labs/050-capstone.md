@@ -41,7 +41,9 @@ git diff --cached --name-only && git diff --cached --check
 
 仅应用文件且空白检查成功，才在 `practice/` 的 Bash 执行 `git -c user.name=Student -c user.email=student@example.invalid commit -m '练习：保存书屿原始应用'`。`-c` 仅为本次命令指定虚构身份，不改全局配置。
 
-**独立交付。** 按 LAB-048 第 4～6 节在同一 Bash 记录首次提交 S、建 `a/` 和 `b/`，核对起点。
+**到这里先停。** 保留同一个 Bash 窗口和 `root`，去 [048](048-parallel.md) 第 4～6 节记录首次提交 S、建 `a/` 和 `b/`，再去 [049](049-gates.md) 第 6.3 节做纸面判断。
+
+**独立交付。** 已从 049 回来？确认当前位置是这次的 `practice/`，核对 S 和两棵任务树。不重复前面的建库或建树命令。
 
 1. 写出负责人、文件、依赖、验收和停手条件。可一人分两轮完成；排班和换班记为模拟，两个目录和差异按实际记录。
 2. 编辑器 → 打开文件夹 → 本次 `a/` 或 `b/`，确认目录再保存，选错就取消。A 只动四页，在导航前加 `.skip-link` 指向唯一 `#main-content`，让正文可接收焦点。B 只改 `css/common.css`，平时不占布局，聚焦可见且不被挡住。菜单因编辑器版本而异，未实测。先自行设计，卡住再查 [LAB-046](046-contracts.md) 和[应用说明第 5 节的 CSS 参考](../apps/library-demo/README.md)。
