@@ -4,21 +4,15 @@
 
 **8 篇 · 13 阶段 · 50 课**　[作者 frank](LICENSE-DOCS.md)
 
-### 🎓 第一次来？从这里开始
+### 第一次来？从这里开始
 
-　　**零基础也可以学。** 前 3 课只需浏览器和一个能建仓库的 GitHub 账号，不用先安装 Git、Paseo 或购买 AI 服务。跟着[新手入门指南](START_HERE.md)在自己的仓库里练习，建库前先[检查邮箱隐私](docs/getting-started/GitHub.md)。
+　　**前 3 课只需浏览器和 GitHub 账号。** 在自己的仓库里练习，建库前先[检查邮箱隐私](docs/getting-started/GitHub.md)。不用先安装 Git、Paseo 或购买 AI 服务。
 
-| 我想做什么 | 点击进入 |
-|---|---|
-| 🔰 从零开始 | [新手入门指南](START_HERE.md) |
-| 🤖 让 AI 陪练 | [AI 私人助教](prompts/learning-assistant.md) |
-| 📝 记录进度 | [学习进度表](LEARNING_CHECKLIST.md) |
-| 🛠️ 准备工具 | [环境准备指南](docs/getting-started/README.md) |
-| 🚀 开始实操 | **[进入第 1 课](labs/001-repository.md)** |
-| 📚 继续学习 | [完整课表](labs/README.md) |
-| 📥 离线学习 | [下载离线教材](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/latest) |
+[<img src="assets/images/start/guide.png" width="266" alt="新手指南：第一次来，先读这里">](START_HERE.md) [<img src="assets/images/start/lab.png" width="266" alt="进入第 1 课：创建自己的练习仓库">](labs/001-repository.md) [<img src="assets/images/start/catalog.png" width="266" alt="完整课表：按上次进度继续学习">](labs/README.md)
 
-　　**建议学习顺序：** 新手指南 → AI 助教（可选）→ 进度表 → 环境准备 → 第 1 课 → 完整课表。
+[AI 助教](prompts/learning-assistant.md) · [进度表](LEARNING_CHECKLIST.md) · [环境准备](docs/getting-started/README.md) · [离线包](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/latest)
+
+　　**建议顺序：** [新手指南](START_HERE.md) → AI 助教（可选）→ 进度表 → 环境准备 → [第 1 课](labs/001-repository.md) → [完整课表](labs/README.md)。
 
 ## 一、一个人怎样带好一支 AI 开发团队？
 
