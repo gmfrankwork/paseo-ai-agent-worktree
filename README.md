@@ -67,7 +67,7 @@
 
 ![书屿首页实测截图：侧栏可进入图书、读者和借阅管理，首页展示统计与最近借阅](assets/images/library-demo/01-dashboard.png)
 
-　　[下载 v1.0.1 书屿 ZIP](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.1/shuyu-v1.0.1.zip)，解压后在 `shuyu-v1.0.1/apps/library-demo/` 打开终端，按[运行说明](apps/library-demo/README.md)启动。数据只保存在本机浏览器，请使用虚构资料。也可以先读[真实交付记录](cases/parallel-library.md)，不用运行应用。
+　　[下载 v1.0.2 书屿 ZIP](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.2/shuyu-v1.0.2.zip)，解压后在 `shuyu-v1.0.2/apps/library-demo/` 打开终端，按[运行说明](apps/library-demo/README.md)启动。数据只保存在本机浏览器，请使用虚构资料。也可以先读[真实交付记录](cases/parallel-library.md)，不用运行应用。
 
 ## 五、为什么要给 Agent 分开工作目录？
 
@@ -437,30 +437,32 @@ flowchart TD
 
 ## 十一、版本与贡献
 
-### v1.0.1｜按用途下载 50 课
+### v1.0.2｜按用途下载 50 课
 
-　　[v1.0.1 发布页](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v1.0.1)包含新手指南、个人进度表和 AI 助教卡。需要本地运行实验时，先看[教材获取与目录核对](docs/field-guide/materials.md)。
+　　[v1.0.2 发布页](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v1.0.2)提供重新排版的自学手册、完整教材和[版权与转载说明](LICENSE-DOCS.md)。需要本地运行实验时，先看[教材获取与目录核对](docs/field-guide/materials.md)。
 
 | 想做什么 | 选哪份材料 |
 |---|---|
-| 离线阅读 | [单页 HTML 手册](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.1/Git-Paseo-v1.0.1.html)，下载后用浏览器打开。 |
-| 看源码、跑脚本 | [完整教材 ZIP](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.1/Paseo-Labs-v1.0.1.zip)，含书屿和工具，不含 Git 历史。 |
-| 断网练习 Git 和结业项目 | [脱敏练习库 Bundle](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.1/Paseo-Practice-v1.0.1.bundle)，含练习用 `v0.3.0`、`v1.0.0` 和 `v1.0.1`。 |
-| 校验下载 | [SHA256SUMS.txt](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.1/SHA256SUMS.txt)；在下载目录用 `shasum -a 256 文件名`，与对应行逐字核对。 |
+| 离线阅读 | [单页 HTML 手册](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.2/Git-Paseo-v1.0.2.html)，下载后用浏览器打开。 |
+| 看源码、跑脚本 | [完整教材 ZIP](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.2/Paseo-Labs-v1.0.2.zip)，含书屿和工具，不含 Git 历史。 |
+| 断网练习 Git 和结业项目 | [脱敏练习库 Bundle](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.2/Paseo-Practice-v1.0.2.bundle)，含练习用 `v0.3.0`、`v1.0.0`、`v1.0.1` 和 `v1.0.2`。 |
+| 校验下载 | [SHA256SUMS.txt](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.2/SHA256SUMS.txt)；在下载目录用 `shasum -a 256 文件名`，与对应行逐字核对。 |
 
 　　离线练习库保留文件快照和提交关系，替换了历史中的非隐私保护邮箱，因此**提交号与正式仓库不同**。只在新目录练习，不要推送到正式仓库。需要核对真实 PR 或提交号时，请使用[正式仓库](https://github.com/gmfrankwork/paseo-ai-agent-worktree)的完整克隆。
 
 　　在保存 Bundle 的下载目录打开 Bash，确认 `paseo-practice` 尚不存在，执行以下命令。`-b main` 指定起始分支，`--tags` 读取本地文件中的练习标签，不需要网络：
 
 ```bash
-git clone -b main Paseo-Practice-v1.0.1.bundle paseo-practice && cd paseo-practice
+git clone -b main Paseo-Practice-v1.0.2.bundle paseo-practice && cd paseo-practice
 git fetch origin --tags
-git rev-parse HEAD 'v1.0.1^{commit}' 'v0.3.0^{commit}'
+git rev-parse HEAD 'v1.0.2^{commit}' 'v0.3.0^{commit}'
 ```
 
 　　第一行失败就停止。预期前两个编号相同，第三个是较早的起点。此处 `origin` 是下载文件，不是 GitHub 远端。
 
 ### 历史版本
+
+[v1.0.1 自学指南、进度表与 AI 助教卡](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v1.0.1)
 
 [v1.0.0 首个完整 50 课版本及原始附件](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v1.0.0)
 
@@ -469,6 +471,7 @@ git rev-parse HEAD 'v1.0.1^{commit}' 'v0.3.0^{commit}'
 [**v0.3.0 多 Agent 对照、冲突与接管**](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v0.3.0) · [下载 35 课离线手册](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v0.3.0/Git-Paseo-v0.3.0.html) · [含实验脚本的完整教材 ZIP](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v0.3.0/Paseo-Labs-v0.3.0.zip)
 
 [v0.2.1 学习路线与文档导航](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v0.2.1) · [下载 v0.2.1 离线手册（25 课）](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v0.2.1/Git-Paseo-v0.2.1.html) · [查看后续任务](https://github.com/gmfrankwork/paseo-ai-agent-worktree/issues/2)
+
 ### 版权与使用许可
 
 - **示例代码和脚本**：[MIT](LICENSE)。允许商用；分发副本或实质性部分时保留版权和许可声明。
