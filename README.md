@@ -66,7 +66,7 @@
 
 ![书屿首页实测截图：侧栏可进入图书、读者和借阅管理，首页展示统计与最近借阅](assets/images/library-demo/01-dashboard.png)
 
-[下载 v1.0.0 书屿 ZIP](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.0/shuyu-v1.0.0.zip)，解压后在 `shuyu-v1.0.0/apps/library-demo/` 打开终端，按[运行说明](apps/library-demo/README.md)启动。数据只保存在本机浏览器，请使用虚构资料。也可以先读[真实交付记录](cases/parallel-library.md)，不用运行应用。
+[下载 v1.0.1 书屿 ZIP](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.1/shuyu-v1.0.1.zip)，解压后在 `shuyu-v1.0.1/apps/library-demo/` 打开终端，按[运行说明](apps/library-demo/README.md)启动。数据只保存在本机浏览器，请使用虚构资料。也可以先读[真实交付记录](cases/parallel-library.md)，不用运行应用。
 
 ## 为什么要给 Agent 分开工作目录？
 
@@ -109,12 +109,16 @@ flowchart TD
 
 展开一个阶段，点课名进入实验。**把[进度表](LEARNING_CHECKLIST.md)复制到自己的笔记里**，停下时记住本次证据和下次第一步。回来先核对现场，不要重复已完成的操作。想一页浏览所有课程，可看[完整课表](labs/README.md)。
 
-### 基础篇 · 自己先走完一次交付（第 1～13 课）
+### 01｜基础篇 · 自己先走完一次交付（第 1～13 课）
 
-先用两份小文件练流程：`docs/book.md` 写书目字段，`examples/book.txt` 放一条示例。此时还不用写应用。前 3 课用 GitHub 网页，第 4 课开始用本机 Git，第 7 课接入 Paseo。没有 Paseo 也能练 Git 操作，但不能据此认定已验证工作区绑定。
+　　先用两份小文件练流程：`docs/book.md` 写书目字段，`examples/book.txt` 放一条示例。此时还不用写应用。
+
+　　前 3 课用 GitHub 网页，第 4 课开始用本机 Git，第 7 课接入 Paseo。没有 Paseo 也能练 Git 操作，但不能据此认定已验证工作区绑定。
+
+<blockquote>
 
 <details>
-<summary>阶段一 · 第 1～3 课｜建练习库，完成第一次合并</summary>
+<summary><strong>阶段一</strong> · 第 1～3 课｜建练习库，完成第一次合并</summary>
 
 | 点击进入实验 | 做完后检查什么？ |
 |---|---|
@@ -125,7 +129,7 @@ flowchart TD
 </details>
 
 <details>
-<summary>阶段二 · 第 4～6 课｜只克隆一次，打开两个分支</summary>
+<summary><strong>阶段二</strong> · 第 4～6 课｜只克隆一次，打开两个分支</summary>
 
 | 点击进入实验 | 做完后检查什么？ |
 |---|---|
@@ -136,7 +140,7 @@ flowchart TD
 </details>
 
 <details>
-<summary>阶段三 · 第 7～8 课｜接入 Paseo，创建独立任务树</summary>
+<summary><strong>阶段三</strong> · 第 7～8 课｜接入 Paseo，创建独立任务树</summary>
 
 | 点击进入实验 | 做完后检查什么？ |
 |---|---|
@@ -146,7 +150,7 @@ flowchart TD
 </details>
 
 <details>
-<summary>阶段四 · 第 9～11 课｜提交两份文件，发起并审核 PR</summary>
+<summary><strong>阶段四</strong> · 第 9～11 课｜提交两份文件，发起并审核 PR</summary>
 
 | 点击进入实验 | 做完后检查什么？ |
 |---|---|
@@ -157,7 +161,7 @@ flowchart TD
 </details>
 
 <details>
-<summary>阶段五 · 第 12～13 课｜同步 develop，验收并安全收尾</summary>
+<summary><strong>阶段五</strong> · 第 12～13 课｜同步 develop，验收并安全收尾</summary>
 
 | 点击进入实验 | 做完后检查什么？ |
 |---|---|
@@ -166,14 +170,23 @@ flowchart TD
 
 </details>
 
-**进入并行篇前**：对照[基础篇验收表](docs/field-guide/verification.md)，确认两份文件已经进入 `develop`，而 `main` 没有这次任务的改动。保留平级的 `main/` 和 `develop/` 即可，不用恢复已清理的任务树。
+</blockquote>
 
-### 并行篇 · 让六个 Agent 协作（第 14～25 课）
+**进入并行篇前，先核对两件事：**
 
-四个 Agent 开发，一个独立审核，一个记录教程。先分配每个文件由谁修改，再让各自的工作树接入 Paseo。只练调度可以从纸面分工开始；实际启动需要可用的 Agent，自己写页面需要 HTML、CSS 和 JavaScript 基础。
+- 对照[基础篇验收表](docs/field-guide/verification.md)，确认两份文件已经进入 `develop`，而 `main` 没有这次任务的改动。
+- 保留平级的 `main/` 和 `develop/` 即可，不用恢复已清理的任务树。
+
+### 02｜并行篇 · 让六个 Agent 协作（第 14～25 课）
+
+　　四个 Agent 开发，一个独立审核，一个记录教程。先分配每个文件由谁修改，再让各自的工作树接入 Paseo。
+
+　　只练调度可以从纸面分工开始；实际启动需要可用的 Agent，自己写页面需要 HTML、CSS 和 JavaScript 基础。
+
+<blockquote>
 
 <details>
-<summary>阶段六 · 第 14～18 课｜拆分六个角色，建立六棵工作树</summary>
+<summary><strong>阶段六</strong> · 第 14～18 课｜拆分六个角色，建立六棵工作树</summary>
 
 | 点击进入实验 | 做完后检查什么？ |
 |---|---|
@@ -186,7 +199,7 @@ flowchart TD
 </details>
 
 <details>
-<summary>阶段七 · 第 19～25 课｜并行开发、独立审核、联调与复盘</summary>
+<summary><strong>阶段七</strong> · 第 19～25 课｜并行开发、独立审核、联调与复盘</summary>
 
 | 点击进入实验 | 做完后检查什么？ |
 |---|---|
@@ -200,14 +213,21 @@ flowchart TD
 
 </details>
 
-**学完怎样判断自己会了？** 选一次借出操作，说明它依赖哪几个 Agent 的代码、审核的是哪些提交、组合测试是否通过。对照[第 25 课复盘表](labs/025-retrospective.md)检查记录。临时联调通过不等于已经合并或发布。
+</blockquote>
 
-### 对照篇 · 同样的文件，为什么提交结果不同？（第 26～29 课）
+**学完怎样判断自己会了？**
 
-[先看实测结果](cases/agent-modes.md)：七个 Agent 分三组完成同样的三份文件。请在新建的无远端沙盒里复现风险，不要在日常仓库尝试覆盖。
+- 选一次借出操作，说明它依赖哪几个 Agent 的代码、审核的是哪些提交、组合测试是否通过。
+- 对照[第 25 课复盘表](labs/025-retrospective.md)检查记录。临时联调通过不等于已经合并或发布。
+
+### 03｜对照篇 · 同样的文件，为什么提交结果不同？（第 26～29 课）
+
+　　[先看实测结果](cases/agent-modes.md)：七个 Agent 分三组完成同样的三份文件。请在新建的无远端沙盒里复现风险，不要在日常仓库尝试覆盖。
+
+<blockquote>
 
 <details>
-<summary>阶段八 · 第 26～29 课｜顺序提交、共享目录、独立工作树与原生建树</summary>
+<summary><strong>阶段八</strong> · 第 26～29 课｜顺序提交、共享目录、独立工作树与原生建树</summary>
 
 | 点击进入实验 | 做完后检查什么？ |
 |---|---|
@@ -218,12 +238,16 @@ flowchart TD
 
 </details>
 
-### 集成篇 · Git 能合并，就能运行吗？（第 30～33 课）
+</blockquote>
 
-两个 Agent 分别改借阅天数和借书上限，改动却落在同一行。用独立沙盒重现冲突，再对照[两份真实 PR](cases/integration-order.md)，检查为什么只看 GitHub 状态会漏掉接口依赖。
+### 04｜集成篇 · Git 能合并，就能运行吗？（第 30～33 课）
+
+　　两个 Agent 分别改借阅天数和借书上限，改动却落在同一行。用独立沙盒重现冲突，再对照[两份真实 PR](cases/integration-order.md)，检查为什么只看 GitHub 状态会漏掉接口依赖。
+
+<blockquote>
 
 <details>
-<summary>阶段九 · 第 30～33 课｜同一行冲突、退出重试、运行依赖与集成顺序</summary>
+<summary><strong>阶段九</strong> · 第 30～33 课｜同一行冲突、退出重试、运行依赖与集成顺序</summary>
 
 | 点击进入实验 | 做完后检查什么？ |
 |---|---|
@@ -234,12 +258,16 @@ flowchart TD
 
 </details>
 
-### 接管篇 · 换一个 Agent，如何知道上次做到哪一步？（第 34～35 课）
+</blockquote>
 
-从[交接现场](cases/handoff.md)区分“已提交”“已推送”和“已开 PR”。再用一次性工作树观察归档效果，避免拿日常项目试删除。
+### 05｜接管篇 · 换一个 Agent，如何知道上次做到哪一步？（第 34～35 课）
+
+　　从[交接现场](cases/handoff.md)区分“已提交”“已推送”和“已开 PR”。再用一次性工作树观察归档效果，避免拿日常项目试删除。
+
+<blockquote>
 
 <details>
-<summary>阶段十 · 第 34～35 课｜中断接管、归档与恢复</summary>
+<summary><strong>阶段十</strong> · 第 34～35 课｜中断接管、归档与恢复</summary>
 
 | 点击进入实验 | 做完后检查什么？ |
 |---|---|
@@ -248,12 +276,16 @@ flowchart TD
 
 </details>
 
-### 管理篇 · 谁在等谁，下一步该派给谁？（第 36～40 课）
+</blockquote>
 
-在自己的练习库画一张排期表。没有 Projects 权限也能用 Issues 和本地快照说明阻塞原因。
+### 06｜管理篇 · 谁在等谁，下一步该派给谁？（第 36～40 课）
+
+　　先用纸笔画一张排期表。网页实操另用空白私有练习库，没有 Projects 权限也能用 Issues 和本地快照说明阻塞原因。
+
+<blockquote>
 
 <details>
-<summary>阶段十一 · 第 36～40 课｜展开验收清单</summary>
+<summary><strong>阶段十一</strong> · 第 36～40 课｜任务分诊、里程碑、依赖与排期</summary>
 
 | 实验 | 做到什么算通过 |
 |---|---|
@@ -265,12 +297,16 @@ flowchart TD
 
 </details>
 
-### 验证篇 · 检查变绿，能直接上线吗？（第 41～45 课）
+</blockquote>
 
-先在临时克隆验证错误能被拦下，再用两个本机站点排练回退。不需要公开网站。
+### 07｜验证篇 · 检查变绿，能直接上线吗？（第 41～45 课）
+
+　　先在临时克隆验证错误能被拦下，再用两个本机站点排练回退。不需要公开网站。
+
+<blockquote>
 
 <details>
-<summary>阶段十二 · 第 41～45 课｜展开验收清单</summary>
+<summary><strong>阶段十二</strong> · 第 41～45 课｜自动检查、定位失败、本机预览与回退</summary>
 
 | 实验 | 做到什么算通过 |
 |---|---|
@@ -282,14 +318,16 @@ flowchart TD
 
 </details>
 
-### 结业篇 · 独立带队完成一次键盘改造（第 46～50 课）
+</blockquote>
 
-从 `v0.3.0` 取未改的书屿，在独立练习库交付“跳到主要内容”。练习用新版工具，不在教材库里重做。
+### 08｜结业篇 · 独立带队完成一次键盘改造（第 46～50 课）
 
-**最后三课共用一份现场，别重复建库。** 按 [048 的操作顺序](labs/048-parallel.md)：050 只建起点 → 048 建树 → 049 纸面判断 → 050 开发与集成 → 049 实测 → 050 评分。
+　　从 `v0.3.0` 取未改的书屿，在独立练习库交付“跳到主要内容”。练习用新版工具，不在教材库里重做。
+
+<blockquote>
 
 <details>
-<summary>阶段十三 · 第 46～50 课｜展开验收清单</summary>
+<summary><strong>阶段十三</strong> · 第 46～50 课｜任务契约、并行交接、独立验收与评分</summary>
 
 | 实验 | 做到什么算通过 |
 |---|---|
@@ -300,6 +338,14 @@ flowchart TD
 | [LAB-050 · 结业项目与评分](labs/050-capstone.md) | 交出可复现的交接单，满足三项必过条件且至少得 80 分。 |
 
 </details>
+
+</blockquote>
+
+**最后三课共用一份现场，别重复建库。** 按 [048 的操作顺序](labs/048-parallel.md)分三轮完成：
+
+1. 050 只建起点 → 048 建树。
+2. 049 纸面判断 → 050 开发与集成。
+3. 049 实测 → 050 评分。
 
 ## 真实案例｜一个 Agent 如何对应一棵工作树？
 
@@ -390,30 +436,32 @@ GitHub 上能核对任务、提交与审核，但仅凭多个 PR 不能证明用
 
 ## 版本与贡献
 
-### v1.0.0｜按用途下载 50 课
+### v1.0.1｜按用途下载 50 课
 
-[v1.0.0 发布页](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v1.0.0)的附件固定在发布当时，不含之后的自学指南修订。需要本地运行实验时，先看[教材获取与目录核对](docs/field-guide/materials.md)。
+[v1.0.1 发布页](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v1.0.1)包含新手指南、个人进度表和 AI 助教卡。需要本地运行实验时，先看[教材获取与目录核对](docs/field-guide/materials.md)。
 
 | 想做什么 | 选哪份材料 |
 |---|---|
-| 离线阅读 | [单页 HTML 手册](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.0/Git-Paseo-v1.0.0.html)，下载后用浏览器打开。 |
-| 看源码、跑脚本 | [完整教材 ZIP](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.0/Paseo-Labs-v1.0.0.zip)，含书屿和工具，不含 Git 历史。 |
-| 断网练习 Git 和结业项目 | [脱敏练习库 Bundle](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.0/Paseo-Practice-v1.0.0.bundle)，含练习用 `v0.3.0` 和 `v1.0.0`。 |
-| 校验下载 | [SHA256SUMS.txt](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.0/SHA256SUMS.txt)；在下载目录用 `shasum -a 256 文件名`，与对应行逐字核对。 |
+| 离线阅读 | [单页 HTML 手册](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.1/Git-Paseo-v1.0.1.html)，下载后用浏览器打开。 |
+| 看源码、跑脚本 | [完整教材 ZIP](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.1/Paseo-Labs-v1.0.1.zip)，含书屿和工具，不含 Git 历史。 |
+| 断网练习 Git 和结业项目 | [脱敏练习库 Bundle](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.1/Paseo-Practice-v1.0.1.bundle)，含练习用 `v0.3.0`、`v1.0.0` 和 `v1.0.1`。 |
+| 校验下载 | [SHA256SUMS.txt](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.1/SHA256SUMS.txt)；在下载目录用 `shasum -a 256 文件名`，与对应行逐字核对。 |
 
 离线练习库保留文件快照和提交关系，替换了历史中的非隐私保护邮箱，因此**提交号与正式仓库不同**。只在新目录练习，不要推送到正式仓库。需要核对真实 PR 或提交号时，请使用[正式仓库](https://github.com/gmfrankwork/paseo-ai-agent-worktree)的完整克隆。
 
 在保存 Bundle 的下载目录打开 Bash，确认 `paseo-practice` 尚不存在，执行以下命令。`-b main` 指定起始分支，`--tags` 读取本地文件中的练习标签，不需要网络：
 
 ```bash
-git clone -b main Paseo-Practice-v1.0.0.bundle paseo-practice && cd paseo-practice
+git clone -b main Paseo-Practice-v1.0.1.bundle paseo-practice && cd paseo-practice
 git fetch origin --tags
-git rev-parse HEAD 'v1.0.0^{commit}' 'v0.3.0^{commit}'
+git rev-parse HEAD 'v1.0.1^{commit}' 'v0.3.0^{commit}'
 ```
 
 第一行失败就停止。预期前两个编号相同，第三个是较早的起点。此处 `origin` 是下载文件，不是 GitHub 远端。
 
 ### 历史版本
+
+[v1.0.0 首个完整 50 课版本及原始附件](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v1.0.0)
 
 [v0.1.0 基础篇](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v0.1.0) · [v0.2.0 并行篇与书屿](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v0.2.0) · [MIT License](LICENSE)
 
