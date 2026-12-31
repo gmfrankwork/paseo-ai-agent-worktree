@@ -28,7 +28,7 @@
 
 没有账号？先看[如何注册和保护账号](docs/getting-started/GitHub.md)。已有账号就打开第二个标签页，左边看教材，右边做实验。
 
-1. 在自己的 GitHub 账号下新建练习库 `book-flow-lab`，建议选私有，并勾选创建 README。不要在本教程仓库或工作项目里练习写入和清理。
+1. 先在 GitHub 头像 → `Settings → Emails` [核对提交邮箱隐私](docs/getting-started/GitHub.md)，因为初始化 README 就会产生第一次提交。再在自己的账号下新建练习库 `book-flow-lab`，建议选私有，并勾选创建 README。不要在本教程仓库或工作项目里练习写入和清理。
 2. 确认分支是 `main`，能看到 `README.md`，并记下第一次提交的短编号。**看到这三项，第 1 课就完成了。**
 3. 接着做 [第 2 课：创建 develop](labs/002-branches.md) 和 [第 3 课：第一次合并](labs/003-first-pr.md)，通过 Pull Request（PR，拉取请求）把改动合入 `develop`。做完这三课就可以停下来，下一次从第 4 课开始在电脑上操作。
 

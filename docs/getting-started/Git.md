@@ -38,7 +38,7 @@ git -c credential.helper= ls-remote --heads https://github.com/你的用户名/b
 
 `ls-remote --heads` 列出分支及版本标识。应同时看到 `refs/heads/main` 与 `refs/heads/develop`。出现 `Repository not found`（找不到仓库或无权访问）或 `Authentication failed`（认证失败），先在网页核对账号、地址、令牌范围和有效期，修正后只重试查询。
 
-按 [LAB-004 第 6 节](../../labs/004-clone.md) 建立外层容器，**停在克隆之前**。已经建好就不要重建。在 Mac 终端 `~/project/book-flow-lab/` 用 `pwd` 核对路径、`ls -A` 确认空目录。已有 `main/` 或其他内容就停，不覆盖、不重试。
+按 [LAB-004 第 6 节](../../labs/004-clone.md) 建立外层容器，**停在克隆之前**。已经建好就不要重建。在 Mac 终端 `~/project/book-flow-lab/` 用 `pwd` 核对路径、`ls -A` 确认空目录。已有 `main/` 或其他内容就停，不覆盖、不重试。仍在空容器执行 `git rev-parse --show-toplevel`，必须明确报 `not a git repository`，不能打印上级项目路径。否则停下，按 004 第 6 节重新选址。
 
 在 Mac 终端的上述空容器中，用下面这行**代替**该课的 `git clone`，两处只做一次：
 

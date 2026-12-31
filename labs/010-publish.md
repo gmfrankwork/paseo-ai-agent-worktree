@@ -120,6 +120,8 @@ git rev-list --left-right --count 'HEAD...@{upstream}'
 
 ## 10. 异常恢复方法
 
+遇到 `Authentication failed` 或 `403`，保留本地提交，不要重新提交或反复推送。先核对第 6 节的推送地址、账号、凭据期限和本库写权限。按[私库认证指南](../docs/getting-started/Git.md)切换为本次获准的凭据后，在 `docs-book/` 重做第 6 节远端查询；临时令牌路线执行 `git -c credential.helper= ls-remote --heads origin refs/heads/docs/book`。查询失败不能当作没有分支。若已是自己的提交，跳到远端核验；若是不同提交就停。只有查询成功且没有该分支，才回到推送预演，再决定是否实际推送。
+
 配置误改时在原作用域恢复记录值，原本不存在才移除新项；遇到远端分叉请维护者审核，不强推。
 
 ## 11. 实验验收清单

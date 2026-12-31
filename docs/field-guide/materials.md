@@ -16,13 +16,13 @@
 
 ## A. 有网络：只需克隆教材一次
 
-在 macOS 终端的 Bash 中，从任意目录开始。确认 `~/project` 是你打算存放练习资料的普通目录，不在任何现有仓库内。没有 Git？先看 [Git 准备](../getting-started/Git.md)。下面 `-p` 只补齐缺失的上层目录，`&&` 表示前一步成功才继续。每一步遇到失败都停下。
+在 macOS 终端的 Bash 中，从任意目录开始。先按 [004 第 6 节](../../labs/004-clone.md) 检查或准备普通目录 `~/project`，到检查上级路径为止，不创建个人练习库。`git -C "$HOME/project" rev-parse --show-toplevel` 必须明确报 `not a git repository`，不能输出上级工作项目路径。没有 Git？先看 [Git 准备](../getting-started/Git.md)。下面 `-p` 只补齐缺失的上层目录，`&&` 表示前一步成功才继续。每一步遇到失败都停下。
 
 ```bash
 mkdir -p "$HOME/project/course-materials" && cd "$HOME/project/course-materials"
 ```
 
-在刚进入的 `~/project/course-materials/` 中，先用 `pwd` 和 `ls -a` 确认位置。**若已有 `paseo-ai-agent-worktree`，不要覆盖或重新克隆**，先核实来源，再做 C 节。首次获取时才执行：
+在刚进入的 `~/project/course-materials/` 中，先用 `pwd -P` 和 `ls -a` 确认位置，再用 `git rev-parse --show-toplevel` 复查此处仍不属于仓库。路径异常、有不明链接或出现 Git 根路径都应停止。**若已有 `paseo-ai-agent-worktree`，不要覆盖或重新克隆**，先核实来源，再做 C 节。首次获取时才执行：
 
 ```bash
 git clone -b main https://github.com/gmfrankwork/paseo-ai-agent-worktree.git paseo-ai-agent-worktree

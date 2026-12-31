@@ -30,14 +30,23 @@
 git --version
 ```
 
-应显示 `git version` 和不低于 2.31 的版本号。若提示安装工具或找不到命令，返回 [Git 准备](../docs/getting-started/Git.md)。达标后，在同一窗口建立容器：
+应显示 `git version` 和不低于 2.31 的版本号。若提示安装工具或找不到命令，返回 [Git 准备](../docs/getting-started/Git.md)。达标后，在同一 Mac 终端、任意目录检查上级路径：
 
 ```bash
-mkdir -p ~/project
-mkdir ~/project/book-flow-lab
+ls -ld "$HOME/project"
 ```
 
-`mkdir` 建目录，第一条的 `-p` 允许复用上级；第二条故意不加。若第二条提示已存在，先查是不是上次的容器；有内容则不要覆盖、删除或重复克隆。两条成功才在原窗口进入新目录：
+已有普通目录就直接检查它；若明确报不存在，先用 `git -C "$HOME" rev-parse --show-toplevel` 检查主目录。**这里预期 Git 报 `not a git repository`（不是 Git 仓库）**。输出仓库路径、遇到权限错误、符号链接或不确定的结果就停，改选独立的普通目录并在后文统一替换。只有确认主目录不是仓库且 `project/` 不存在，才在原窗口执行 `mkdir "$HOME/project"` 创建它。
+
+在 Mac 终端、任意目录，检查已经存在的上层目录是否属于某个 Git 工作树：
+
+```bash
+git -C "$HOME/project" rev-parse --show-toplevel
+```
+
+`-C` 指定检查位置，不改变终端目录；`--show-toplevel` 查该位置所属的工作树根路径。仍然**只接受 `not a git repository`**。如果输出路径，继续建树会让其他仓库看到你的练习文件，不能靠子目录为空来判断安全。
+
+确认安全后，在同一窗口执行 `mkdir ~/project/book-flow-lab` 建容器。若提示已存在，先查是不是上次的容器；有内容则不要覆盖、删除或重复克隆。只有成功才在原窗口进入新目录：
 
 ```bash
 cd ~/project/book-flow-lab
@@ -46,11 +55,12 @@ cd ~/project/book-flow-lab
 `cd` 只改变当前窗口的位置。成功通常没有输出。现在应在 `~/project/book-flow-lab/`，检查位置和隐藏项：
 
 ```bash
-pwd
+pwd -P
 ls -A
+git rev-parse --show-toplevel
 ```
 
-`pwd` 打印完整路径，末尾必须是 `/project/book-flow-lab`；`ls -A` 应成功且没有条目。目录不对或有内容就停。
+`pwd -P` 打印物理路径，末尾必须是 `/project/book-flow-lab`；`ls -A` 应成功且没有条目。最后一项仍应明确报 `not a git repository`。三项任一不符就停，别把其他错误也当作通过。
 
 **位置：`~/project/book-flow-lab/`，确认是空目录。** 不要在这里执行 `git init`。打开 003 那个个人练习库网页 → `Code` 文件列表 → `Code → Local → HTTPS` 复制克隆地址，用它替换下面的完整示例 URL。核对域名、所有者和库名后再执行，不输入网页密码，不在地址里嵌入令牌。
 
