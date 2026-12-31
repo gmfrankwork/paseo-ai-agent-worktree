@@ -24,13 +24,25 @@
 
 ## 6. 实验操作步骤
 
-**从容器目录进入 `main/`：**
+**Mac 终端，从任意目录进入练习库主树。**
 
 ```bash
 cd ~/project/book-flow-lab/main
-pwd
-git worktree list
 ```
+
+成功后在 `main/` 只读查目录、登记、分支和起点：
+
+```bash
+pwd
+git rev-parse --show-toplevel
+git status -sb
+git worktree list
+git branch -avv
+ls -A ..
+git rev-parse HEAD refs/remotes/origin/develop
+```
+
+前两行应是同一练习目录；`status -sb` 以短格式显示分支和变更，预期只有 `## main...origin/main`。工作树列表仅有 `main/ [main]`；分支列表有 `remotes/origin/develop` 而非本地 `develop`。`ls -A ..` 检查上一级，不能有 `develop` 条目。最后两行分别是当前提交和远端跟踪提交，与 004 的两个 ID 核对。
 
 **位置：`~/project/book-flow-lab/main/`。** 仅在本地 `develop` 分支和目标目录都尚不存在时执行：
 
@@ -47,9 +59,11 @@ git worktree add -b develop ../develop origin/develop
 ```bash
 git -C ../develop branch -vv
 git -C ../develop status -sb
+git -C ../develop rev-parse HEAD origin/develop
+git worktree list
 ```
 
-若确认目标正确但没有上游，在同一目录执行 `git -C ../develop branch --set-upstream-to=origin/develop develop`，只配置跟踪关系，不推送。
+上游是本地分支默认对照的远程跟踪分支。应看到 `develop...origin/develop`，没有文件行，两个完整 ID 相等，登记恰好多了平级 `develop/ [develop]`。若确认目标和提交都正确但没有上游，在同一目录执行 `git -C ../develop branch --set-upstream-to=origin/develop develop`，只配置跟踪关系，不推送；重做上方检查。上游指错则先停下。
 
 ## 7. 真实项目案例
 
@@ -57,7 +71,7 @@ git -C ../develop status -sb
 
 ## 8. 不同方案对比
 
-若已有未检出的本地 develop，改在 main/ 执行 `git worktree add ../develop develop`，不要再带 -b。
+若已有未检出的本地 develop，确认它就是获批的 origin/develop 提交、目标路径未占用且允许复用后，改在 main/ 执行 `git worktree add ../develop develop`，不要再带 -b。
 
 ## 9. 常见问题与解决方法
 

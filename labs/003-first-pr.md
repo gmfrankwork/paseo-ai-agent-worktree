@@ -24,7 +24,13 @@ Pull Request（PR）是请他人检查并集成差异的请求。创建并不改
 
 ## 6. 实验操作步骤
 
-**位置：GitHub → Pull requests → New pull request**。选择 **base: develop ← compare: main**。base 接收修改，compare 提供修改。先确认差异只有刚才加的那一行，再 Create pull request，标题填「同步项目说明到 develop」。选择 Create a merge commit → Confirm merge。不要删除长期分支。
+1. 在个人练习库 → `Pull requests`，先查开放和已关闭列表；已有本次请求就打开核对，不重复创建。否则点 `New pull request`，选 **base: develop ← compare: main**。base 接收修改，compare 提供修改。
+2. 对照 002，只有 `README.md` 末尾新增的那行才继续。点 `Create pull request` 进入表单，标题填「同步项目说明到 develop」，确认方向并提交。记下 PR 链接，状态应为 `Open`；在 `Files changed` 复查差异。
+
+> [!WARNING]
+> 下一步会改变练习库的 `develop`。只有本人已确认目标、内容、权限和所需检查均通过才合并；没有相应权限、选项或已有新提交就停下。
+
+3. 在 PR 的 `Conversation` 合并区下拉选择 `Create a merge commit` → `Merge pull request` → `Confirm merge`。刷新找 `Merged`。不要删除长期分支。
 
 验收：两边 README 一致。`develop` 多一条合并提交是正常的，不用反向再合一次。若没有差异，检查是否先建分支再改 `main`；若组织禁止合并，不要绕过规则，请有权限的维护者审核。
 
@@ -71,4 +77,4 @@ PR 方向决定谁接收修改。
 
 ## 16. 下一节学习内容
 
-[LAB-004 · 只克隆一次，读懂 origin](004-clone.md)
+在笔记保存 `main` 的 README 提交和 `develop` 的合并提交；下一课会与本机副本比对。第一次用终端，先做[终端入门](../docs/getting-started/Terminal.md)和 [Git 准备](../docs/getting-started/Git.md)，再进 [LAB-004 · 只克隆一次，读懂 origin](004-clone.md)

@@ -13,7 +13,7 @@
 
 ## 3. 实验前置条件
 
-读过 [LAB-016](016-contract.md) 的任务契约。准备 macOS 或 Linux、Bash、Git 2.31+、含 `v0.3.0` 标签的教程库。只需本地读取权，不用登录或安装智能体。
+读过 [LAB-016](016-contract.md) 的任务契约。准备 macOS 或 Linux、Bash、Git 2.31+、[含 `v0.3.0` 标签的完整教材库](../docs/field-guide/materials.md)。只需本地读取权，不用登录或安装智能体。
 
 ## 4. 实验开始前的状态
 
@@ -74,7 +74,7 @@ git grep -nE 'id="shell"|<main|skip-link|main-content' v0.3.0 -- 'apps/library-d
 
 ## 9. 常见问题与解决方法
 
-搜不到标签时，在同一教程库根目录的 Bash 用 `git tag --list v0.3.0` 查本地名。空结果可能是下载包没有历史；改用带标签的可信副本重查第 4 节，不能拿当前页面补数。
+搜不到标签时，在同一教程库根目录的 Bash 用 `git tag --list v0.3.0` 查本地名。空结果可能是下载包没有历史；改用[带标签的可信副本](../docs/field-guide/materials.md)重查第 4 节，不能拿当前页面补数。
 
 ## 10. 异常恢复方法
 

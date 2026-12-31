@@ -26,26 +26,29 @@ LAB-022 · 为每个功能单独发起PR｜进阶：需同时核对多个角色�
 
 ## 5. 相关概念与工作原理
 
-拉取请求（Pull Request，PR）提议把来源分支的变化纳入目标。独立 PR 可以单独审核和退回，但 B/C/D 运行时仍依赖 A。下面只示范 B；其余作者在自己的树内逐项替换，不能借此提交 E 或 F 的文件。
+拉取请求（Pull Request，PR）提议把来源分支的变化纳入目标。独立 PR 可以单独审核和退回，但 B/C/D 运行时仍依赖 A。下面只示范 B；其余作者在自己的树内逐项替换，不能借此提交 E 或 F 的文件。只有笔记或教材成品时不执行本课命令。
+
+若你亲自操作，一次只做一个阶段。若交给 AI，**不要再手工执行同一写入**：总控在 019 原开发会话按[提示词第 4 节](../prompts/parallel.md)依次单发「暂存 → 提交 → 推送 → 开 PR」，每次重附共用头、本人行、016 练习版全文和上一步人工核准的证据。暂存前和提交前的期望 HEAD 都是 017 起点，状态分别是 021 未跟踪清单与 6.2 已暂存清单；之后改成 6.3 完整提交号和干净状态。每一步按下文独立核验后再授权，不能一次发送四张卡。
 
 ## 6. 实验操作步骤
 
 ### 6.1 步骤 1：最后核对身份与去向
 
-macOS 终端，B 的 `feature-books/` 根目录，先重做 [LAB-021](021-isolation-check.md)，再只读检查：
+macOS 终端，B 的 `feature-books/` 根目录，先重做 [LAB-021](021-isolation-check.md) 中**自己这一棵树**的检查（别人的交付阶段可能已经不同），再只读检查：
 
 ```bash
-git remote get-url --push origin
+git remote get-url origin
+git remote get-url --push --all origin
 git var GIT_AUTHOR_IDENT
 git var GIT_COMMITTER_IDENT
 git rev-parse HEAD
 ```
 
-`get-url --push` 查实际推送目标；`var` 分别显示作者和提交者身份，不公开原始输出。两者均应是自己的 GitHub noreply 身份；`rev-parse HEAD` 应与起点一致。浏览器检查练习库分支和现有 PR；地址、账号或范围有疑问就停。
+`get-url` 查读取地址，`--push --all` 列出所有推送目标，必须都只指向同一个个人练习库；`var` 分别显示作者和提交者身份，不公开原始输出。两者均应是自己的 GitHub noreply 身份；`rev-parse HEAD` 应与起点一致。浏览器检查练习库分支和现有 PR；地址、账号或范围有疑问就停。
 
 ### 6.2 步骤 2：仅暂存获批文件
 
-获暂存授权后，在 macOS 终端 `feature-books/` 根执行。其他开发者用[各自清单](../AGENTS.md)逐项加 `apps/library-demo/` 前缀替换三条路径。
+获暂存授权后，在 macOS 终端 `feature-books/` 根执行。其他开发者按 016 核准清单替换整组路径，逐项加 `apps/library-demo/` 前缀（[教材路径表](../AGENTS.md)供对照）；A 是四条，不是三条。
 
 ```bash
 git add -- apps/library-demo/books.html apps/library-demo/css/books.css apps/library-demo/js/books.js
@@ -55,11 +58,12 @@ git add -- apps/library-demo/books.html apps/library-demo/css/books.css apps/lib
 
 ```bash
 git diff --cached --check
+git diff --cached --summary
 git diff --cached
 git status -sb -uall
 ```
 
-`--cached` 查准备提交的内容，`--check` 检查空白错误，必须成功且无诊断。逐行审完整差异；短状态应只含对应分支与三个已暂存文件，无残余未跟踪项。交人复核，未获提交许可就停。
+`--cached` 查准备提交的内容，`--check` 检查空白错误，必须成功且无诊断。`--summary` 应只列 `create mode 100644` 的普通文件。逐行审完整差异；短状态应只含对应分支与 B 的三个已暂存新增（A 四个，C/D 各三个），无残余未跟踪或未暂存项。交人复核，未获提交许可就停。
 
 ### 6.3 步骤 3：保存版本
 
@@ -73,30 +77,40 @@ git commit -m 'feat: 增加图书管理页面' -m 'Refs #N'
 
 ```bash
 git show --format=fuller --name-status HEAD
+git rev-parse HEAD 'HEAD^1'
 git status -sb
 ```
 
-`show` 查看最新提交，`fuller` 含两种身份，`--name-status` 列文件及变更类型。记完整提交号，确认状态只有分支行，交人批准推送。
+`show` 查看最新提交，`fuller` 含两种身份，`--name-status` 列文件及变更类型。记完整提交号，`HEAD^1` 是第一父提交，首次交付必须是 017 起点。复核实际作者与提交者、正文和路径，状态只有分支行，交人批准推送。
 
 ### 6.4 步骤 4：仅推自己的分支
 
-远端写入会公开已提交内容。确认不含隐私且获准后，在 macOS 终端 `feature-books/` 根执行；其他人换成自己的确切分支。
+远端写入会把提交历史交给服务器。确认不含隐私、获准联网后，在 macOS 终端 `feature-books/` 根复查；其他人要把下文**每处** `feature/books` 换成自己的确切分支。
 
 ```bash
-git push -u origin feature/books
+git branch --show-current
+git rev-parse HEAD refs/heads/feature/books
+git ls-remote --heads origin refs/heads/develop refs/heads/feature/books
+```
+
+当前分支必须是 `feature/books`，本地两行都等于 6.3 核准 ID，远端查询成功且只返回 `develop` 一行，仍是 017 起点。已存在同名分支或目标漂移则停。获准推送后才在同一终端执行，冒号两边指定来源和目标：
+
+```bash
+git push -u origin refs/heads/feature/books:refs/heads/feature/books
 ```
 
 `-u` 建立上游跟踪关系，`origin` 为已核对的练习库，末项指定分支。仍在 macOS 终端 `feature-books/` 根只读查远端：
 
 ```bash
+git rev-parse HEAD '@{upstream}'
 git ls-remote --heads origin refs/heads/feature/books
 ```
 
-`ls-remote` 查远端引用，`--heads` 限定分支，完整引用名须同步替换。仅一行且标识等于 6.3 才继续；没有输出不是成功证据。
+前两行 ID（本地、上游）都应等于 6.3 完整 ID。`ls-remote` 查远端引用，`--heads` 限定分支，完整引用名须同步替换。仅一行且标识等于 6.3 才继续；没有输出不是成功证据。
 
 ### 6.5 步骤 5：创建，不合并
 
-获开 PR 授权后，浏览器 → GitHub 网页练习库 → `Pull requests` → `New pull request` → `base: develop`、`compare: feature/books`。按 [LAB-011](011-review.md) 查看差异；不符则退出。选择 `Create pull request`，标题用提交主题，正文写实际子编号、公共依赖、已测环境和结果、未测联调及风险，确认后提交一次。回到 `Files changed` 数路径，再到 `Commits` 对照提交。四人各交一个链接，不能点合并。
+获开 PR 授权后，浏览器 → GitHub 网页练习库 → `Pull requests` → `New pull request` → `base: develop`、`compare: feature/books`。按 [LAB-011](011-review.md) 查看差异；不符则退出。选择 `Create pull request`，标题用提交主题，正文写 `Refs #N`（N 换成该角色实际子编号）、公共依赖、已测环境和结果、未测联调及风险，确认后提交一次。回到 `Files changed` 数路径，再到 `Commits` 对照提交。四人各交一个链接，不能点合并。
 
 逐步记下实际观察；以下项目记录不能代替个人实测。任一步不符，保留该步输入与脱敏结果，转第 9、10 章。
 
@@ -129,7 +143,7 @@ git ls-remote --heads origin refs/heads/feature/books
 
 ## 12. AI 辅助操作提示词
 
-先手工完成第 6 章。可把脱敏结果附在下列提示词之后，请 AI 做第二次检查：
+第 5 节是分阶段执行的发卡方法。以下只用于事后核对：附四行脱敏交付表，不要重做推送或创建。
 
 ```text
 你是 LAB-022 只读助教。仅在对话中阅读我附的练习库记录，不进入任何目录、工作区或分支。
@@ -154,4 +168,4 @@ git ls-remote --heads origin refs/heads/feature/books
 
 ## 16. 下一节学习内容
 
-[LAB-023 · 让独立AI审核固定版本](023-ai-review.md)
+总控把基线、契约版号和「角色 → 子任务 → 功能分支 → PR 链接 → 完整提交 → 文件清单」四行交给 E；缺行先补，不用分支名代替 ID。继续 [LAB-023 · 让独立AI审核固定版本](023-ai-review.md)

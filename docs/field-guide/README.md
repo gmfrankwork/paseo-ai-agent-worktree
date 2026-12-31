@@ -1,6 +1,6 @@
 # 开始练习｜环境与学习路线
 
-[返回项目首页](../../README.md) · [全部 50 课及验收目标](../../labs/README.md)
+[返回项目首页](../../README.md) · [第一次学习](../../START_HERE.md) · [安装与配置](../getting-started/README.md) · [取得教材克隆](materials.md) · [全部 50 课及验收目标](../../labs/README.md)
 
 **基础篇 LAB-001～013**：在自己的 GitHub 练习库创建父子任务，交付 `docs/book.md` 和 `examples/book.txt`，通过 PR 集成到 develop，证明 main 未改动。本次练习不实现借阅接口，不需要运行数据库。正式项目的两份文件是教程规范与模板，练习故意换成更小的书目示例。
 
