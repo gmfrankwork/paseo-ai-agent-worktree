@@ -2,11 +2,23 @@
 
 　　**从自己改一行 README，到带领多个 AI Agent 一起交付功能。** 四个 Agent 同时开发，怎样避免互相覆盖？四份代码各自通过检查，合在一起就一定能跑吗？
 
-**[开始学习](START_HERE.md)**　[继续学习](labs/README.md)　[离线下载](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v1.0.3)
-
 **8 篇 · 13 阶段 · 50 课**　[作者 frank](LICENSE-DOCS.md)
 
-[学习进度表](LEARNING_CHECKLIST.md) · [AI 助教](prompts/learning-assistant.md) · [环境准备](docs/getting-started/README.md)
+### 🎓 第一次来？从这里开始学习
+
+　　**零基础也可以学。** 前 3 课只需浏览器和一个能建仓库的 GitHub 账号，不用先安装 Git、Paseo 或购买 AI 服务。跟着[新手入门指南](START_HERE.md)在自己的仓库里练习，建库前先[检查邮箱隐私](docs/getting-started/GitHub.md)。
+
+| 我想做什么 | 点击进入 |
+|---|---|
+| 🔰 从零开始 | [新手入门指南](START_HERE.md) |
+| 🤖 让 AI 陪练 | [AI 私人助教](prompts/learning-assistant.md) |
+| 📝 记录进度 | [学习进度表](LEARNING_CHECKLIST.md) |
+| 🛠️ 准备工具 | [环境准备指南](docs/getting-started/README.md) |
+| 🚀 开始实操 | **[进入第 1 课](labs/001-repository.md)** |
+| 📚 继续学习 | [完整课表](labs/README.md) |
+| 📥 离线学习 | [下载离线教材](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/latest) |
+
+　　**建议学习顺序：** 新手指南 → AI 助教（可选）→ 进度表 → 环境准备 → 第 1 课 → 完整课表。
 
 ## 一、一个人怎样带好一支 AI 开发团队？
 
@@ -18,7 +30,7 @@
 
 ## 二、第一次来，按这六步开始
 
-　　**今天的目标：让你写的一句话，从 `main` 进入 `develop`。** 在自己的练习库操作。前 3 课只需浏览器和一个能建仓库的 GitHub 账号，不用先下载教材、安装 Paseo 或购买 AI 服务。
+　　**今天的目标：让你写的一句话，从 `main` 进入 `develop`。** 不用先下载教材，跟着下面的步骤在自己的练习库里完成第一次合并。
 
 1. **[读新手指南](START_HERE.md)**。打开两个标签页，一个读教材，一个操作自己的 GitHub 仓库。
 2. **[请 AI 陪练](prompts/learning-assistant.md)**（可选）。把助教卡复制到你自己的 AI 会话。想自己练，直接到下一步。
