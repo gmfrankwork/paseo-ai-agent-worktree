@@ -13,7 +13,7 @@ LAB-024 · 在临时目录集成四个功能｜进阶：需同时核对多个角
 
 ## 3. 实验前置条件
 
-先核对上一步的产物。总控需 Git 2.31+、Python 3.9+、现代浏览器及系统临时目录写权限。已人工审查四个本地提交，允许在隔离浏览器运行其静态代码。缺版本只设计用例。 使用自己的 `book-flow-lab`，不操作案例仓库。基础环境见[准备指南](../docs/field-guide/README.md)，不需要自定义角色或插件。
+总控需 Git 2.31+、Python 3.9+、现代浏览器及系统临时目录写权限。先按[准备临时浏览器](../docs/field-guide/browser.md)建立独立于日常数据的新配置，再确认已人工审查个人 `book-flow-lab` 的四个本地提交，且获准在该配置运行其静态代码。缺版本或无法隔离时只设计用例。基础环境见[准备指南](../docs/field-guide/README.md)，不需要自定义角色或插件。
 
 ## 4. 实验开始前的状态
 
@@ -40,7 +40,7 @@ git status -sb
 python3 --version
 ```
 
-`pwd` 核对主树，短状态应只有 `main` 分支行，`--version` 查解释器。记录结果；四个提交如已更新先返回审核。
+`pwd` 应是个人练习库 `book-flow-lab/main/`，短状态应只有 `main` 分支行，`--version` 查解释器。**基线取 017 记录的 develop 完整 ID，不是当前 main 的 HEAD**。对照 023 报告和 022 的四个 PR，缺审核、存在未解决阻断项或版本已更新就停止。没有 AI 不影响人工联调；没有实际版本只能写用例。
 
 ### 6.2 步骤 2：先确认没有交叉，再一次性导出
 
@@ -48,7 +48,7 @@ python3 --version
 
 ```bash
 python3 - '基线' '首页提交' '图书提交' '读者提交' '借阅提交' <<'PYTHON'
-import pathlib, subprocess, sys, tempfile
+import pathlib, re, subprocess, sys, tempfile
 if len(sys.argv) != 6:
     raise SystemExit('需要基线和四个开发提交')
 base, *tips = sys.argv[1:]
@@ -60,6 +60,8 @@ def git(*args):
     return subprocess.check_output(['git', *args])
 files = {}
 for rev in [base, *tips]:
+    if not re.fullmatch(r'[0-9a-f]{40}|[0-9a-f]{64}', rev):
+        raise SystemExit('只接受完整十六进制提交号')
     if git('rev-parse', '--verify', rev+'^{commit}').decode().strip() != rev:
         raise SystemExit('请传入完整提交号')
 for tip, paths in zip(tips, sets):
@@ -74,7 +76,7 @@ for tip, paths in zip(tips, sets):
         files[p] = git('show', tip+':'+root+p)
 if len(files) != 13:
     raise SystemExit('文件数错误')
-out = pathlib.Path(tempfile.mkdtemp(prefix='shuyu-')) / root
+out = pathlib.Path(tempfile.mkdtemp(prefix='shuyu-', dir='/tmp')) / root
 for name, data in files.items():
     target = out / name
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -84,21 +86,36 @@ print(out, len(files))
 PYTHON
 ```
 
-`python3 -` 从标记间读脚本，后五个值依序传入。`rev-parse` 与 `merge-base` 校验版本和祖先；`diff --name-status --no-renames` 逐项要求状态为新增 `A`，`ls-tree` 排除链接等非普通文件，`show` 读取指定版本的原始内容。`mkdtemp` 产生唯一目录，`xb` 只新建不覆盖。预期输出本机临时应用目录和 `13`；不公开绝对路径。失败保留诊断，不服务残缺副本。
+`python3 -` 从标记间读脚本，后五个值依序传入。`rev-parse` 与 `merge-base` 校验版本和祖先；`diff --name-status --no-renames` 逐项要求状态为新增 `A`，`ls-tree` 排除链接等非普通文件，`show` 读取指定版本的原始内容。`mkdtemp` 在 macOS 系统临时区 `/tmp` 产生唯一目录，不让它退回当前工作树，`xb` 只新建不覆盖。预期输出本机临时应用目录和 `13`；不公开绝对路径。失败保留诊断，不服务残缺副本。
 
 ### 6.3 步骤 3：把四页放在同一来源
 
-在文件管理器打开上步打印的 `apps/library-demo/` 并在此新开 macOS 终端。按[启动说明](../apps/library-demo/README.md)先递归数文件，再绑定 `127.0.0.1:8765`。浏览器用全新临时配置，从 `books.html` 开始，逐行记录实际结果：
+从上一步输出只取目录，**不含末尾的 `13`**。在 Mac 访达按 `Command+Shift+G` 输入这个目录，打开后在此新开终端。不要在 `main/`、教材库或临时目录的上级启动服务。先在导出的 `apps/library-demo/` 核对：
+
+```bash
+pwd
+ls -laR
+```
+
+`/tmp` 在 Mac 上也可能显示为 `/private/tmp`。`ls -laR` 递归查看隐藏内容、类型和文件名，除目录条目外只能有已审的四页、四份 CSS、五份 JS；发现链接、陌生文件或路径不符就停止。这里没有 README，[启动说明](../apps/library-demo/README.md)在教材库。
+
+确认后在同一临时应用目录运行 Python 标准库的静态服务器，只允许本机访问：
+
+```bash
+python3 -I -m http.server 8765 --bind 127.0.0.1
+```
+
+`-I` 隔离 Python 的模块搜索路径，不会隔离网页代码。保持终端打开，确认服务启动成功；端口被占用就另选空闲端口，同步修改网址，不杀其他进程。用全新临时浏览器配置打开 `http://127.0.0.1:8765/books.html`，每页保持协议、主机、端口相同，只用虚构数据。不要双击 HTML 或清空日常浏览器。逐行记录实际结果：
 
 | 操作 | 预期 | 失败时先查 |
 |---|---|---|
-| 直达图书页，再进首页 | 初始数据可见，导航选中正确 | 公共脚本与加载顺序 |
-| 新增书、人，打开两个标签借同一本，依次提交 | 只产生一条未还记录，另一页更新或拒绝 | 最新状态内的检查 |
+| 直达图书页，查读者页，再进首页 | 至少六本书、四位读者，导航选中正确，记初始统计 | 公共脚本与加载顺序 |
+| 新增虚构的《潮声练习》和「小岚」，两个标签都准备借同一本，先后提交，再刷新 | 只产生一条未还记录，另一页更新或拒绝 | 最新状态内的检查 |
 | 尝试删书、删人；归还再试重复归还 | 未还不能删，只归还一次 | 回调与提示 |
-| 仅删除本轮已还的虚构对象，再刷新 | 记录仍有姓名书名，统计与列表一致 | 历史快照 |
+| 仅删除本轮已还的虚构对象，再刷新 | 记录仍有姓名书名，图书和读者总数回到初始值 | 历史快照 |
 | 搜索不存在的词，缩到手机宽度，返回前一页 | 有空态，能操作导航、表格和弹窗，数据刷新 | 响应式样式和 pageshow |
 
-停止时在服务窗口按 `Control+C`，回到原 `main/` 终端重复 6.1，状态应不变。保留四个版本、浏览器版本、用例与失败现场。临时文件按负责人另行批准的保留策略处理。
+若另一标签自动刷新、没有第二次提交入口，记录实际界面，不据此断言已触发底层拒绝逻辑。失败也要停服：在服务窗口按 `Control+C`，回到原 `main/` 终端重复 6.1，状态应不变。保留四个版本、浏览器版本、用例与失败现场。临时文件按负责人另行批准的保留策略处理。
 
 逐步记下实际观察；以下项目记录不能代替个人实测。任一步不符，保留该步输入与脱敏结果，转第 9、10 章。
 
@@ -158,4 +175,4 @@ PYTHON
 
 ## 16. 下一节学习内容
 
-[LAB-025 · 用证据复盘并行交付](025-retrospective.md)
+把同一轮的五个完整 ID、导出清单、逐项观察与未测项交给总控，不把临时副本提交回个人库。继续 [LAB-025 · 用证据复盘并行交付](025-retrospective.md)
