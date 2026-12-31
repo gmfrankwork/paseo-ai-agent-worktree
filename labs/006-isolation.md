@@ -24,10 +24,16 @@ HEAD 表示当前检出的提交或分支；Index 是下一次提交的候选快
 
 ## 6. 实验操作步骤
 
-**从任意目录进入容器，以下均为只读检查：**
+**Mac 终端从任意目录进入容器**（005 最后在 `main/`，本课要同时看到两个平级目录）：
 
 ```bash
 cd ~/project/book-flow-lab
+```
+
+成功后在容器核对 `pwd`，末尾应为 `/project/book-flow-lab`；以下只读。`ls -ld` 看条目自身的类型，`-C` 分别让 Git 到两棵树查询。
+
+```bash
+pwd
 ls -ld main/.git develop/.git
 git -C main worktree list
 git -C main status -sb
@@ -50,7 +56,7 @@ git -C main symbolic-ref --short HEAD
 git -C develop symbolic-ref --short HEAD
 ```
 
-`--git-path index` 解析实际路径，不假定元数据目录与分支同名；`--short` 去掉引用前缀。后面的 LAB-009 再用一次真实暂存验证。
+`symbolic-ref` 读取 HEAD 所指分支，依次应为 `main`、`develop`。`--git-path index` 解析实际路径，不假定元数据目录与分支同名；`--short` 去掉引用前缀。后面的 LAB-009 再用一次真实暂存验证。
 
 ## 7. 真实项目案例
 
@@ -91,4 +97,4 @@ git -C develop symbolic-ref --short HEAD
 
 ## 16. 下一节学习内容
 
-[LAB-007 · 在 Paseo 接入已有工作树](007-paseo.md)
+把两组「路径 → 分支 → 公共目录」留在本机，作为下一课的对照。使用桌面端先看 [Paseo 准备](../docs/getting-started/Paseo.md)；不用 AI 也可按 [LAB-007 · 在 Paseo 接入已有工作树](007-paseo.md) 的终端路线核对。

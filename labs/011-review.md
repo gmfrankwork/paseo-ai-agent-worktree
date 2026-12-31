@@ -16,7 +16,7 @@ docs/book 已推送，子任务尚未关闭。
 
 ## 4. 实验开始前的状态
 
-先记录来源分支的短 ID。
+对照 010 的完整 ID 核实 `Code → docs/book` 的最新提交；在 `Pull requests` 开放和已关闭列表查同一对分支，已有请求先打开判断进度，不重复建。
 
 ## 5. 相关概念与工作原理
 
@@ -25,13 +25,13 @@ Review 是对一批差异的反馈；Viewed 是个人阅读进度；合并才改
 ## 6. 实验操作步骤
 
 1. `Pull requests → New pull request`，方向选 **base: develop ← compare: docs/book**。预期一个提交、两文件、+2/−0。`Able to merge` 只说明当前可合并，不是内容已经通过审核。
-2. `Create pull request` → 标题「记录书目字段与示例」；正文写 `Refs #N`、文件范围、验证结果和待验收项。创建正式 PR，分配自己与 documentation；子任务界面若有 `In review` 则此时切换。
+2. `Create pull request` → 标题「记录书目字段与示例」；正文写 `Refs #N`（N 换成 008 子编号）、文件范围、验证结果，并另起一行写 `- [ ] 合并后核对本地 develop 的两份文件`，留给 012。创建正式 PR，记下链接，按可用项分配自己与 documentation 标签；子任务界面若有 `In review` 则此时切换。
 3. `Files changed` 点左侧路径逐份核对。设置中若能切换 `Unified / Split`，前者上下显示，后者左右对照；新文件主要只有新增侧。把鼠标放到示例行号 → `+`，写“示例按书号、书名排列，与说明一致”。`Add single comment` 立即单发；本次选 `Start a review`。
 4. 出现 `Pending` 说明还没发布。读完文件再勾 `Viewed`，观察 `2 / 2`。右上 `Finish your review`、`Review changes` 或 `Submit review` 打开面板 → `Comment` → 填写总结 → 在面板内提交。回 `Conversation` 确认总结和逐行意见均可见，Pending 消失。不要因按钮同名重复发评论。
 5. 若发现错误，回原任务树改正、精确暂存并追加提交、推送同一分支，PR 自动纳入新提交。重新检查差异再处理讨论。`Resolve conversation` 只标记讨论处理完，不会修文件。作者不能正式批准自己的 PR，仓库要求他人批准时必须等待。
 
 > [!WARNING]
-> 下一步改变共享 develop。仅在自己的练习库、已获批准且无阻塞检查时继续。不能用管理员绕过规则。为观察清理，若仓库会自动删除分支，记录现象即可。
+> 下一步改变共享 develop。仅在自己的练习库、已获合并授权、满足仓库审批要求且无阻塞检查时继续。单人库若不要求他人批准，由你逐行核对后决定；`Comment` 不算批准。合并前回 `Commits` 对照最新完整 ID 和刚审的版本，变化就重审。不能用管理员绕过规则。为观察清理，若仓库会自动删除分支，记录现象即可。
 
 6. `Conversation → 合并按钮旁的下拉菜单 → Create a merge commit → Merge pull request → Confirm merge`。看到紫色 `Merged` 后，进入 `Code → develop → Commits` 记下新提交，打开两个文件核对内容。不要把 develop 再发布到 main。
 
@@ -74,4 +74,4 @@ Checks 0 说明通过几项自动化检查？
 
 ## 16. 下一节学习内容
 
-[LAB-012 · 从远端合并到本地快进](012-sync.md)
+分别记下来源提交和 `develop` 的合并提交（不是同一个 ID）。本地文件还没更新，转到 `develop/` 做 [LAB-012 · 从远端合并到本地快进](012-sync.md)

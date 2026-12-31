@@ -16,11 +16,11 @@
 
 ## 4. 实验开始前的状态
 
-先确认父任务、子任务和 docs/book 均未重复创建。
+打开自己的 `book-flow-lab → Issues`，按下文两个标题分别查开放及已关闭记录。已创建就核实关系并记下编号，不重复提交。看不到 Issues 时先确认账号、仓库和权限；未启用请所有者处理。只做草案不能当作已有真实编号。
 
 ## 5. 相关概念与工作原理
 
-父任务描述结果，子任务分配独立交付物。负责人和标签用来分工与检索，Type 是分类，Milestone 是阶段目标，Project 是跨任务视图。它们都不是 Git 分支。
+任务（Issue）是 GitHub 上带编号的问题或需求。父任务描述结果，子任务分配独立交付物。负责人和标签用来分工与检索，Type 是分类，Milestone 是阶段目标，Project 是跨任务视图。它们都不是 Git 分支。
 
 ## 6. 实验操作步骤
 
@@ -36,25 +36,49 @@
 ```
 
 3. 子任务右栏 `Assignees → assign yourself`、`Labels → documentation`，可用时选 `Type → Task`。不要默认继承父属性。若可用，按 `Todo → In progress` 标记开工。没有这些状态的界面用普通评论记录进度即可。记下实际子编号，后文的 `#N` 一律换成它。
-4. 执行目录：`~/project/book-flow-lab/main/`。确认没有同名目录、分支，且下方计数为 `0 0`，两处 status 均无变更行。Fetch 会更新共享远程跟踪引用，不会更新 develop 工作文件。
+4. 回到 007 核验过的 `main/` 终端（不用 Paseo 就在 `~/project/book-flow-lab/main/` 开系统终端）。先查位置、远端、两棵树和容器目录：
 
 ```bash
+pwd
+git remote -v
 git worktree list
-git fetch origin
 git status -sb
 git -C ../develop status -sb
-git rev-list --left-right --count develop...origin/develop
+ls -A ..
 ```
+
+只在 `origin` 属于本人练习库、分支分别是 `main`、`develop`，无文件变更行，且没有 `docs-book/` 条目或登记时继续。仍在 `main/`，取回远端记录（Fetch 更新共享跟踪引用，不改 `develop` 工作文件）：
+
+```bash
+git fetch origin
+```
+
+成功后在 `main/` 检查本地和跟踪分支、起点及服务器当前指向：
+
+```bash
+git branch -a
+git rev-list --left-right --count develop...origin/develop
+git rev-parse develop
+git ls-remote --heads origin refs/heads/develop refs/heads/docs/book
+```
+
+`...` 选出仅一边有的提交，`--left-right --count` 分别数左边、右边，须为 `0 0`。本地和远端都不能已有 `docs/book`；最后应只返回 `develop` 一行，完整 ID 与上一条相同。记下这个起点，任一不符就停。
 
 5. 执行目录仍为 `~/project/book-flow-lab/main/`，检查都通过才创建。即使人在 main，也要显式指定起点 develop。
 
 ```bash
 git worktree add -b docs/book ../docs-book develop
+```
+
+成功后在 `main/` 复查；应只有 `docs/book` 分支标题，完整 ID 等于刚才的起点，计数 `0 0`。
+
+```bash
 git -C ../docs-book status -sb
+git -C ../docs-book rev-parse HEAD
 git rev-list --left-right --count develop...docs/book
 ```
 
-6. Paseo → 同一项目 → 新建工作区 → 已有 worktree → `docs/book` → 无配置。按上一节核验启动路径 `docs-book/`。先让 Agent [只读分析](../prompts/handbook.md)，再决定是否让它写文件。
+6. 用 Paseo 时选同一项目 → 新建工作区 → 已有 worktree → `docs/book`，按 [007](007-paseo.md) 核验启动路径 `docs-book/`、分支 `docs/book` 和公共目录，提示词也换成这对。否则直接在 `docs-book/` 开系统终端检查。此时不发建树或写文件指令；[指令集](../prompts/handbook.md)第 1、2 节针对建树前的 `main/`，不要在新树重做。
 
 ## 7. 真实项目案例
 
@@ -74,7 +98,7 @@ git rev-list --left-right --count develop...docs/book
 
 ## 11. 实验验收清单
 
-- [ ] 子任务出现在父列表，docs/book 起点与 develop 相同，工作区绑定 docs-book/。
+- [ ] 子任务出现在父列表，打开子页能回到父任务；普通引用单列为替代。`docs/book` 起点与 `develop` 相同，记录终端入口；使用 Paseo 时另验工作区绑定。
 - [ ] 记录实际证据与偏差，分享前遮盖私人路径和账号信息。
 
 ## 12. AI 辅助操作提示词
@@ -95,4 +119,4 @@ git rev-list --left-right --count develop...docs/book
 
 ## 16. 下一节学习内容
 
-[LAB-009 · 用两份文件观察工作目录、Index 和 HEAD](009-index.md)
+把子编号、正文、起点和 `docs-book/` 终端交给唯一写入者：[LAB-009 · 用两份文件观察工作目录、Index 和 HEAD](009-index.md)

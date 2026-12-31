@@ -28,17 +28,35 @@
 
 ```bash
 cd ~/project/book-flow-lab/develop
+```
+
+进入成功后，先在 `develop/` 查位置、状态和远端地址。`--ignored` 连被忽略的文件也查，以免快进覆盖本地资料。
+
+```bash
 pwd
-git status -sb
+git remote -v
+git status -sb --ignored -uall
+ls -la
+```
+
+只在 `develop` 树、`origin` 为本人练习库、无文件变更或忽略行时继续。快进前若发现尚不属于当前提交的同名目标条目、目录链接或未保存的编辑，先停下核实和保护本地内容。若已快进则不重复操作。仍在 `develop/` 查询版本：
+
+```bash
 git rev-parse HEAD origin/develop
-git ls-remote --heads origin develop
+git ls-remote --heads origin refs/heads/develop
 git reflog show -5 refs/remotes/origin/develop
 ```
 
-先记录三列 ID。`-5` 只显示最近五次引用更新，日志可能未启用或已过期。若两处本地 ID 已不相同，先检查是否有后台获取，不要为重现实验重置。当前分支不是 develop 或有改动行就停。
+先记录三列 ID。`-5` 只显示最近五次引用更新，日志可能未启用或已过期。若两处本地 ID 已不相同，先检查是否有后台获取，不要为重现实验重置。当前分支不是 develop、有改动行或服务器 ID 不是 011 合并 ID 就停。确认后才在 `develop/` 获取远端更新：
 
 ```bash
 git fetch origin
+```
+
+获取成功只更新了本地记录。在同一 `develop/` 终端重新读跟踪 ID 和本地来源提交（分别须等于 011 合并 ID、已审来源 ID），再比较：
+
+```bash
+git rev-parse origin/develop docs/book
 git rev-list --left-right --count HEAD...origin/develop
 git log --oneline HEAD..origin/develop
 git diff --name-status HEAD..origin/develop
@@ -46,20 +64,28 @@ git ls-tree -r --name-only origin/develop
 git ls-tree -r --name-only HEAD
 ```
 
-`...` 配合 rev-list 统计双方独有提交，先左后右；log 的 `..` 取右边可达、左边不可达的提交。这里 diff 比较两个端点的文件内容。默认实验预期 `0 2`、两个 A。只在远端树里看到新文件是正常的。
+`...` 配合 rev-list 统计双方独有提交，先左后右；log 的 `..` 取右边可达、左边不可达的提交。这里 diff 比较两个端点的文件内容。按 011 一次开发提交、一次合并提交且无人追加时，预期 `0 2` 和两个新增 `A`（`docs/book.md`、`examples/book.txt`）。若有返工提交，逐一与 PR 核对，不为凑数字调整历史。只在远端树里看到新文件是正常的。
 
 > [!IMPORTANT]
-> 左侧不为 0、远端 ID 与审核目标不同、文件范围意外时停止。若已是 `0 0`，跳过合并，直接验收。
+> 左侧不为 0、远端或跟踪 ID 与审核目标不同、文件范围意外时停止。若已是 `0 0`，跳过合并，直接验收。否则仅在确认可快进时，在 `develop/` 合入刚审过的固定版本：将下方中文替换成 011 的完整合并 ID，避免后台获取改变目标。
 
 ```bash
-git merge --ff-only origin/develop
+git merge --ff-only --no-overwrite-ignore '完整合并ID'
+```
+
+验收：仍在 `develop/`，重新读取本地、跟踪和服务器三处完整 ID，不用快进前的旧输出。
+
+```bash
 git status -sb
+git rev-parse HEAD origin/develop
+git ls-remote --heads origin refs/heads/develop
 git rev-list --left-right --count HEAD...origin/develop
 git diff --exit-code docs/book HEAD -- docs/book.md examples/book.txt
+echo $?
 git log --graph --decorate --oneline --all
 ```
 
-快进仅前移本地分支，不再创建第三个提交。`--exit-code` 无差异返回 0；这里第一个 `docs/book` 是分支名，`--` 后才是路径。检查两个物理文件，网页 PR 正文勾选合并后验收。
+`--no-overwrite-ignore` 遇到可能覆盖忽略文件的情况就中止。快进仅前移本地分支，不再创建第三个提交。`--exit-code` 无差异返回 0；这里第一个 `docs/book` 是分支名，`--` 后才是路径。紧接的 `echo $?` 要看到 0，`--graph` 展示合并关系。三处均为 011 合并 ID 且无变更行，再在编辑器打开 `develop/docs/book.md` 与 `develop/examples/book.txt`，逐行对照 009；通过后才回练习库网页 PR 正文勾选合并后验收。
 
 ## 7. 真实项目案例
 

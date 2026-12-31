@@ -13,7 +13,7 @@ LAB-017 · 从同一提交批量建立工作树｜进阶：需同时核对多个
 
 ## 3. 实验前置条件
 
-先核对上一步的产物。Git 2.31+，有本地仓库与外层容器写权限，已按 [LAB-012](012-sync.md) 同步并获准冻结本地 develop，后续离线。 使用自己的 `book-flow-lab`，不操作案例仓库。基础环境见[准备指南](../docs/field-guide/README.md)，不需要自定义角色或插件。
+取出 016 的私人契约与 013 记下的个人库 `develop` 完整 ID。用 [Git 2.31+](../docs/getting-started/Git.md)，有本地仓库和外层容器写权限。先重做 [013 交接查询](013-cleanup.md)，获准冻结这个起点后可离线建树。手里只有教材或纸上任务时不要在教材库试命令。
 
 ## 4. 实验开始前的状态
 
@@ -36,16 +36,19 @@ macOS 终端，在 `book-flow-lab/main/` 查询，`..` 指外层容器；自定�
 
 ```bash
 pwd
+git rev-parse --show-toplevel
+git remote -v
 git --version
 git status -sb
 git -C ../develop status -sb
 git worktree list
 git branch -a
 ls -A ..
+git ls-tree -r --name-only refs/heads/develop
 git rev-parse --verify refs/heads/develop
 ```
 
-`pwd` 显示目录，`--version` 查版本。`status -sb` 用短格式显示分支，两处分别应为 `main`、`develop` 且无文件行，`-C` 只让这条 Git 命令在指定目录运行。`worktree list` 查登记，`branch -a` 含本地和远程跟踪分支，`ls -A` 还列出隐藏项；逐一排除下节六组重名。`rev-parse --verify` 把本地完整引用解析为提交号，与获批版本逐字比对；不是远端实时查询。
+`pwd` 和 `--show-toplevel` 必须都是 `~/project/book-flow-lab/main/` 展开后的真实位置，`origin` 必须是个人练习库。`--version` 查版本。`status -sb` 用短格式显示分支，两处分别应为 `main`、`develop` 且无文件行，`-C` 只让这条 Git 命令在指定目录运行。`worktree list` 查登记，`branch -a` 含本地和远程跟踪分支，`ls -A` 还列出隐藏项；逐一排除 6.2、6.3 六组重名。`ls-tree` 应与 013 同一清单，不应有 `apps/library-demo/`、教材契约或课程文件。`rev-parse --verify` 把本地完整引用解析为提交号，与获批版本逐字比对；不是远端实时查询。
 
 ### 6.2 步骤 2：先试一棵
 
@@ -53,6 +56,12 @@ git rev-parse --verify refs/heads/develop
 
 ```bash
 base='完整提交号'
+git rev-parse --verify "${base}^{commit}"
+```
+
+`^{commit}` 要求能解析为提交，返回值、变量和 6.1 末行应完整相同。确认后在同一 `main/` 终端只建 A：
+
+```bash
 git worktree add -b feature/home ../feature-home "$base"
 ```
 
@@ -138,4 +147,4 @@ git -C ../feature-home status --short --branch --untracked-files=all
 
 ## 16. 下一节学习内容
 
-[LAB-018 · 在Paseo接入六棵已有工作树](018-existing-worktrees.md)
+保留 `main/` 和 `develop/`，把新增的六行登记和完整起点交给负责接入的人。此时六棵树里没有 `AGENTS.md`，不要复制契约进去。继续 [LAB-018 · 在Paseo接入六棵已有工作树](018-existing-worktrees.md)

@@ -12,11 +12,11 @@
 
 ## 3. 实验前置条件
 
-已完成 LAB-003；Git 2.31+，私有库须已配置有权访问的 Git 凭据。
+已完成 LAB-003。先按[终端入门](../docs/getting-started/Terminal.md)打开 macOS 终端（输入命令、查看输出的窗口），按 [Git 准备](../docs/getting-started/Git.md)确认 Git 2.31+，按 [GitHub 认证](../docs/getting-started/GitHub.md)准备终端访问个人库。网页已登录不等于终端已认证。
 
 ## 4. 实验开始前的状态
 
-本地还没有这个练习库的副本。
+本地还没有这个练习库的副本。若已按[教材获取说明](../docs/field-guide/materials.md)下载教材，保留在另一处。下面的 `main/` 是**个人练习库**的主工作树，不是教材目录，也不要建在教材目录里面。
 
 ## 5. 相关概念与工作原理
 
@@ -24,18 +24,35 @@
 
 ## 6. 实验操作步骤
 
-**位置：Mac 终端，任意目录。** 先检查 Git，再建立容器。若 Git 不可用先安装 Git；若第二个 mkdir 提示目录已存在，先检查内容，不要覆盖或删除已有项目。
+**位置：Mac 终端，任意目录。** 逐行输入，按回车执行。看到错误就停，不要一次粘贴整页。先查版本：
 
 ```bash
 git --version
+```
+
+应显示 `git version` 和不低于 2.31 的版本号。若提示安装工具或找不到命令，返回 [Git 准备](../docs/getting-started/Git.md)。达标后，在同一窗口建立容器：
+
+```bash
 mkdir -p ~/project
 mkdir ~/project/book-flow-lab
+```
+
+`mkdir` 建目录，第一条的 `-p` 允许复用上级；第二条故意不加。若第二条提示已存在，先查是不是上次的容器；有内容则不要覆盖、删除或重复克隆。两条成功才在原窗口进入新目录：
+
+```bash
 cd ~/project/book-flow-lab
+```
+
+`cd` 只改变当前窗口的位置。成功通常没有输出。现在应在 `~/project/book-flow-lab/`，检查位置和隐藏项：
+
+```bash
 pwd
 ls -A
 ```
 
-**位置：`~/project/book-flow-lab/`，确认是空目录。** 不要在这里执行 `git init`。在自己仓库 Code → HTTPS 复制地址，用它替换下面的完整示例 URL。
+`pwd` 打印完整路径，末尾必须是 `/project/book-flow-lab`；`ls -A` 应成功且没有条目。目录不对或有内容就停。
+
+**位置：`~/project/book-flow-lab/`，确认是空目录。** 不要在这里执行 `git init`。打开 003 那个个人练习库网页 → `Code` 文件列表 → `Code → Local → HTTPS` 复制克隆地址，用它替换下面的完整示例 URL。核对域名、所有者和库名后再执行，不输入网页密码，不在地址里嵌入令牌。
 
 ```bash
 git clone -b main https://github.com/你的用户名/book-flow-lab.git main
@@ -47,16 +64,17 @@ git clone -b main https://github.com/你的用户名/book-flow-lab.git main
 
 ```bash
 git -C main remote -v
+git -C main remote get-url --push --all origin
 git -C main branch -avv
 ```
 
-确认 `origin` 指向自己的仓库。GitHub 的 `develop` 是远程分支；`origin/develop` 是本地上次获取的远程状态；本地可提交的 `develop` 还没创建。`origin/HEAD` 表示本地记录的远程默认分支指向。若缺少 `origin/develop`，先确认远程已建分支，再从容器目录执行 `git -C main fetch origin` 并复查。
+`remote -v` 显示获取、推送地址；`--push --all` 列出所有推送目标。两种用途都只能指向同一个自己的练习库，否则停止，不改配置。GitHub 的 `develop` 是远程分支；`origin/develop` 是本地上次获取的远程状态；本地可提交的 `develop` 还没创建。`origin/HEAD` 表示本地记录的远程默认分支指向。若缺少 `origin/develop`，先确认远程已建分支，再从容器目录执行 `git -C main fetch origin` 并复查。
 
 执行目录：`~/project/book-flow-lab/`。以下只查询，不更新本地引用。不要公开带凭据的远端地址。
 
 ```bash
 git -C main branch --show-current
-git -C main ls-remote --heads origin
+git -C main ls-remote --heads origin refs/heads/main refs/heads/develop
 ```
 
 `branch -avv` 的 `-a` 包含远程跟踪引用，`-vv` 补充上游和工作树信息。`ls-remote --heads` 联网查询服务器分支，不下载文件。
@@ -79,7 +97,7 @@ Repository not found 也可能是私有库无权限。
 
 ## 11. 实验验收清单
 
-- [ ] main 是当前分支；远端和本地跟踪列表均出现 develop。
+- [ ] `main` 是当前分支；远端和本地跟踪列表均出现 `develop`。逐行对照 003，`refs/heads/main` 与 `refs/heads/develop` 两行 ID 分别与两次记录吻合。
 - [ ] 记录实际证据与偏差，分享前遮盖私人路径和账号信息。
 
 ## 12. AI 辅助操作提示词
@@ -100,4 +118,4 @@ origin/HEAD 是另一个业务分支吗？
 
 ## 16. 下一节学习内容
 
-[LAB-005 · 从 main 建立平级 develop](005-add-worktree.md)
+保留容器和其中唯一的 `main/`，不要再克隆 `develop`。继续 [LAB-005 · 从 main 建立平级 develop](005-add-worktree.md)

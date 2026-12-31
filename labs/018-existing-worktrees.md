@@ -13,7 +13,7 @@ LAB-018 · 在Paseo接入六棵已有工作树｜进阶：需同时核对多个�
 
 ## 3. 实验前置条件
 
-先核对上一步的产物。按 [LAB-007](007-paseo.md) 确认桌面客户端可连对应主机、项目入口为 main/，有创建工作区和打开终端权限。界面以该课中文记录为参照，具体版本待核；无客户端仅做本地目录对照。 使用自己的 `book-flow-lab`，不操作案例仓库。基础环境见[准备指南](../docs/field-guide/README.md)，不需要自定义角色或插件。
+用 017 六行 Git 登记表，不是教材项目的工作区列表。按 [Paseo 准备](../docs/getting-started/Paseo.md)和 [007](007-paseo.md) 核对主机、`book-flow-lab/main/` 项目入口及终端权限。没有客户端，或界面要求发消息但你不用 AI，就跳过 6.1，在六个目录分别打开系统终端做 6.2～6.3，保留 Git 对照表，不勾选工作区验收。
 
 ## 4. 实验开始前的状态
 
@@ -33,7 +33,7 @@ LAB-018 · 在Paseo接入六棵已有工作树｜进阶：需同时核对多个�
 ### 6.1 步骤 1：手工接入第一棵树
 
 1. Paseo 桌面端 → 已连接的练习主机 → `New workspace` → 已登记的 `book-flow-lab/main/` 项目 → 「已有 worktree」（Existing worktree）→ `feature/home`。不要选「项目目录」或「新建 worktree」。
-2. 核对项目和分支，保留「无配置」。不符就退出，不发送消息。若必须发首条消息才进入工作区，用 [LAB-007](007-paseo.md) 的只读检查，不授权开发。若已登记相同路径，直接打开现有工作区。
+2. 核对项目和分支，保留「无配置」。不符就退出，不发送消息。若必须发首条消息才进入工作区，且已按 [AI 提供方准备](../docs/getting-started/AI-Provider.md)确认可用，给该工作区发 [007](007-paseo.md) 的只读检查，目标替换为 `feature-home/ → feature/home`；其余五棵逐行换目标。这不是 019 的契约回读，不授权开发。若已登记相同路径，直接打开现有工作区。
 3. 记下实际显示名；04～09 是案例中的工作区编号范围，练习可另编，不凭编号推断绑定。
 
 ### 6.2 步骤 2：不要先切换目录
@@ -43,15 +43,17 @@ Paseo → 对应工作区 → `New terminal`，macOS 终端应自动位于 `feat
 ```bash
 pwd
 git branch --show-current
+git rev-parse HEAD
+git status --short -uall
 git rev-parse --path-format=absolute --git-common-dir
 git worktree list
 ```
 
-`pwd` 输出实际路径，`--show-current` 只显示当前分支，`--git-common-dir` 查公共仓库目录，`--path-format=absolute` 要求绝对路径。预期依次对应 `feature-home/`、`feature/home` 和主树 `main/.git`。`worktree list` 与接入前逐行比，不应新增路径。完整路径仅本机核对。
+`pwd` 输出实际路径，`--show-current` 只显示当前分支，`--git-common-dir` 查公共仓库目录，`--path-format=absolute` 要求绝对路径。预期依次对应 `feature-home/`、`feature/home`、017 完整起点、空的文件状态、主树 `main/.git`。`worktree list` 与接入前逐行比，不应新增路径。完整路径仅本机核对。
 
 ### 6.3 步骤 3：复制核验方法，不复制会话
 
-按 [六树清单](../AGENTS.md)逐行重复 6.1～6.2，换成目标分支；每次使用新打开的对应终端。最终应有六个不同启动路径、六个匹配分支和一个相同公共目录。无 Paseo 时在六个本地目录分别开终端，结果只能证明 Git 关系。
+按 017 实际登记表（[教材清单](../AGENTS.md)只供对照）逐行重复 6.1～6.2，换成目标分支；每次使用新打开的对应终端。最终应有六个不同启动路径、六个匹配分支和一个相同公共目录。无 Paseo 时在六个本地目录分别开终端，结果只能证明 Git 关系。
 
 工具方式是另一条入口，不要再执行一次：本次总控用 `create_workspace`，以 `isolation: local` 和 `path` 指定主机上已有树的绝对路径，按所属项目核对返回描述。`worktree` 是这次返回的类型，不能据此认定又新建了一棵树。
 
@@ -111,4 +113,4 @@ git worktree list
 
 ## 16. 下一节学习内容
 
-[LAB-019 · 分两轮启动并行开发](019-parallel-start.md)
+在登记表每行补上「实际工作区或终端、接收人、是否已核验」。把表和 016 仓库外契约交给总控，不先发开发指令：[LAB-019 · 分两轮启动并行开发](019-parallel-start.md)
