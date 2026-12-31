@@ -2,35 +2,38 @@
 
 **从自己改一行 README，到带领多个 AI Agent 一起交付功能。** 你会在 GitHub 上拆任务，用 Git Worktree 给每个任务一个独立目录，在 Paseo 里分派工作，再根据提交和实测结果决定能不能合并。
 
-**[第一次来：跟着新手指南做 →](START_HERE.md)**　·　[直接打开第 1 课](labs/001-repository.md)　·　[复制个人进度表](LEARNING_CHECKLIST.md)　·　[请 AI 陪练](prompts/learning-assistant.md)
+**[第一次学习](START_HERE.md)** · [继续学习：打开课表](labs/README.md) · [AI 私人助教](prompts/learning-assistant.md) · [学习进度表](LEARNING_CHECKLIST.md) · [环境准备](docs/getting-started/README.md)
 
-前 3 课只需浏览器和自己的 GitHub 账号。**不用先下载这个仓库。** 先在你自己的练习库完成第一次合并，之后按需[准备工具](docs/getting-started/README.md)。
+## 第一次来？按这六步开始
 
-[浏览 50 课](labs/README.md) · [直接学并行开发](labs/014-task-design.md) · [看真实交付记录](cases/parallel-library.md) · [下载 v1.0.0 手册与实验材料](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v1.0.0)
+**今天的目标：让你写的一句话，从 `main` 进入 `develop`。** 前 3 课只需浏览器和一个能建仓库的 GitHub 账号。不用先下载本仓库、安装 Paseo 或购买 AI 服务。
 
-## 为什么要给 Agent 分开工作目录？
+| 步骤与入口 | 你要做的事 |
+|---|---|
+| 1. [读新手指南](START_HERE.md) | 开两个标签页，左边读教材，右边操作自己的练习库。 |
+| 2. [请 AI 陪练](prompts/learning-assistant.md) | 可选。把提示词复制到自己的 AI 会话，独立学习可跳过。 |
+| 3. [复制进度表](LEARNING_CHECKLIST.md) | 存在仓库外的私人笔记里，记下今天从哪一课开始。 |
+| 4. [准备环境](docs/getting-started/README.md) | 先准备 [GitHub 账号](docs/getting-started/GitHub.md)。第 4 课再装 Git，第 7 课再接入 Paseo。 |
+| 5. [做第 1 课](labs/001-repository.md) | 先检查提交邮箱隐私，再创建 `book-flow-lab`，找到第一次提交。 |
+| 6. [跟课表练习](labs/README.md) | [第 2 课](labs/002-branches.md)先建 `develop`，再改 `main`；[第 3 课](labs/003-first-pr.md)用 Pull Request（PR，合并请求）把改动合入 `develop`。 |
 
-用图书管理小应用[「书屿」](apps/library-demo/README.md)做实验：四个 Agent 分别开发首页、图书、读者和借阅。你负责审核四份改动，组合后验证一本书能否借出、归还并留下记录。
+**只有几分钟？[直接做第 1 课 →](labs/001-repository.md)** 初始化 README 就会产生提交。建库前，先在 GitHub 头像 → `Settings → Emails` [核对邮箱隐私](docs/getting-started/GitHub.md)。在自己账号下建库，建议选 `Private` 并开启 README。看到 `main`、`README.md` 并记下第一次提交的短编号，今天就可以先停在这里。
 
-假设图书 Agent 已经暂存了新页面，借阅 Agent 此时执行提交。如果两者共用同一棵工作树，提交就可能连图书页面一起带走，即使它们从没改过同一个文件。
+**回来继续？** 打开自己的进度笔记，按课号进入[课表](labs/README.md)。例如上次停在第 3 课，先查 PR：已显示 `Merged` 且两个分支都有那句话，就从[第 4 课](labs/004-clone.md)开始，不要再建一个 PR。
 
-| 开发方式 | 适合什么情况 | 你要留意什么 |
-|---|---|---|
-| 一个 Agent 顺序做 | 先走通一个小任务 | 下一项要等前一项做完。 |
-| 多个 Agent 共用一个目录 | 共同阅读，由一方写入 | 工作文件和 Git 暂存区都共享，需要协调写入和提交。 |
-| 每个任务一棵 Worktree | 多个功能同时开发、分别审核 | 工作文件和暂存区分开了，接口仍需事先约定，合并前还要联调。 |
+## 选一种学习方式
 
-**学完后，试着交出三份结果**：一张 Agent、目录与分支的对应表，一组能单独审核的 PR（拉取请求），一份写明测试了哪些提交、哪些场景通过的借还记录。下方的真实案例可以用来对照。
+### 让 AI 陪练（推荐给初学者）
 
-## 第一次来，先做这一件事
+1. 在你常用的 AI 工具里新建一个学习会话，选只读模式或关闭工具执行权限。
+2. 复制[助教卡](prompts/learning-assistant.md)中的整段提示词，填好末尾的课号、环境、上次成果和当前问题。如果 AI 读不到教材，就把当前课的相关段落贴给它。
+3. **你来操作，AI 帮你解释和核对结果。** 试着问：“我在第 2 课，两个分支都看见了新句子。先告诉我去哪里查原因，不要替我修改。”只提供脱敏结果，不发送密码、令牌或私人资料。
 
-**[打开第 1 课：创建自己的练习仓库 →](labs/001-repository.md)**
+### 自己读、自己做
 
-没有账号？先看[如何注册和保护账号](docs/getting-started/GitHub.md)。已有账号就打开第二个标签页，左边看教材，右边做实验。
+每课有 16 节，不必从头读到答案才动手。先看第 1～5 节，确认目标、起点和原理，再按第 6 节操作。卡住就查第 9～10 节或 [FAQ](faq/README.md)。
 
-1. 先在 GitHub 头像 → `Settings → Emails` [核对提交邮箱隐私](docs/getting-started/GitHub.md)，因为初始化 README 就会产生第一次提交。再在自己的账号下新建练习库 `book-flow-lab`，建议选私有，并勾选创建 README。不要在本教程仓库或工作项目里练习写入和清理。
-2. 确认分支是 `main`，能看到 `README.md`，并记下第一次提交的短编号。**看到这三项，第 1 课就完成了。**
-3. 接着做 [第 2 课：创建 develop](labs/002-branches.md) 和 [第 3 课：第一次合并](labs/003-first-pr.md)，通过 Pull Request（PR，拉取请求）把改动合入 `develop`。做完这三课就可以停下来，下一次从第 4 课开始在电脑上操作。
+**做完实验 → 按第 11 节核对证据 → 先做第 13 节独立练习 → 再看第 14 节答案 → 记录下次第一步。** 两种学法都用这套过关标准。没有实际操作的部分，写明“只读”或“模拟”，留到有条件时补做。
 
 ### 已经有基础？按手上的成果接着做
 
@@ -43,6 +46,48 @@
 | 在 026 或 041 找不到实验脚本 | [获取带历史的教材副本](docs/field-guide/materials.md)，不要重做第 4 课。 |
 | 已完成前 35 课 | 从 [第 36 课](labs/036-board.md) 管理依赖，或从 [第 41 课](labs/041-local-checks.md) 做自动检查。 |
 | 准备独立带队 | 看[结业任务](labs/050-capstone.md)，再按[实测案例](cases/graduation.md)核对证据。 |
+
+## 学完这八篇，你能做什么？
+
+| 篇章与起点 | 用自己的成果检查是否学会 |
+|---|---|
+| [基础 · 001～013](labs/001-repository.md) | 从一条需求出发，提交两份书目文件，审核、合并并同步到本机。 |
+| [并行 · 014～025](labs/014-task-design.md) | 给六个角色分工，分别审核四份开发 PR，把四个页面放在一起验证借还。 |
+| [对照 · 026～029](labs/026-solo.md) | 找出一次提交为什么会带上别人的文件，证明独立工作树隔离了什么。 |
+| [集成 · 030～033](labs/030-same-line.md) | 解决同一行冲突，找出能合并却不能运行的原因。 |
+| [接管 · 034～035](labs/034-handoff.md) | 从现场判断前任做到了哪一步，验证恢复后的文件和提交。 |
+| [管理 · 036～040](labs/036-board.md) | 列出任务依赖，排出只有两个执行名额时的一周计划。 |
+| [验证 · 041～045](labs/041-local-checks.md) | 用反例检查自动化是否有效，在本机预览并练习回退。 |
+| [结业 · 046～050](labs/046-contracts.md) | 交付键盘跳转功能，留下别人能照着复测的交接单。 |
+
+## 看看四个 Agent 合作完成的「书屿」
+
+「书屿」是练习协作的图书管理小应用。四个 Agent 分别开发首页、图书、读者和借阅。你可以先试一个跨页面的动作：借出一本书，回首页检查计数，再归还并查看记录。
+
+![书屿首页实测截图：侧栏可进入图书、读者和借阅管理，首页展示统计与最近借阅](assets/images/library-demo/01-dashboard.png)
+
+[下载 v1.0.0 书屿 ZIP](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.0/shuyu-v1.0.0.zip)，解压后在 `shuyu-v1.0.0/apps/library-demo/` 打开终端，按[运行说明](apps/library-demo/README.md)启动。数据只保存在本机浏览器，请使用虚构资料。也可以先读[真实交付记录](cases/parallel-library.md)，不用运行应用。
+
+## 为什么要给 Agent 分开工作目录？
+
+假设图书 Agent 已经暂存了新页面，借阅 Agent 此时执行提交。如果两者共用同一棵工作树，提交就可能连图书页面一起带走，即使它们从没改过同一个文件。
+
+| 开发方式 | 适合什么情况 | 你要留意什么 |
+|---|---|---|
+| 一个 Agent 顺序做 | 先走通一个小任务 | 下一项要等前一项做完。 |
+| 多个 Agent 共用一个目录 | 共同阅读，由一方写入 | 工作文件和 Git 暂存区都共享，需要协调写入和提交。 |
+| 每个任务一棵 Worktree | 多个功能同时开发、分别审核 | 工作文件和暂存区分开了，接口仍需事先约定，合并前还要联调。 |
+
+## Git、Worktree、Paseo 和 GitHub 怎么配合？
+
+| 你要做的事 | 用什么 | 怎么确认做对了 |
+|---|---|---|
+| 说明谁做什么 | GitHub Issue | 每个子任务都有交付范围和验收条件。 |
+| 给任务分配开发位置 | Git 分支与 Worktree | 分支记录独立的提交进度，工作树提供实际目录和暂存区。 |
+| 把工作交给 AI | Paseo 工作区与 Agent | Agent 报告的目录、分支和起始提交与任务一致。 |
+| 核对改动、交付版本 | GitHub PR 与 Release | PR 能查看具体提交和差异，Release 能找到获准发布的版本及附件。 |
+
+**并行篇结束时，试着交出三份结果**：一张 Agent、目录与分支的对应表，一组能单独审核的 PR，一份写明测试了哪些提交、哪些场景通过的借还记录。下方的真实案例可以用来对照。
 
 ## 学习路线｜八篇，十三个阶段，50 课
 
@@ -239,7 +284,9 @@ flowchart TD
 
 ### 结业篇 · 独立带队完成一次键盘改造（第 46～50 课）
 
-从 v0.3.0 取未改的书屿，在独立练习库交付“跳到主要内容”。练习用新版工具，不在教材库里重做。
+从 `v0.3.0` 取未改的书屿，在独立练习库交付“跳到主要内容”。练习用新版工具，不在教材库里重做。
+
+**最后三课共用一份现场，别重复建库。** 按 [048 的操作顺序](labs/048-parallel.md)：050 只建起点 → 048 建树 → 049 纸面判断 → 050 开发与集成 → 049 实测 → 050 评分。
 
 <details>
 <summary>阶段十三 · 第 46～50 课｜展开验收清单</summary>
@@ -254,14 +301,7 @@ flowchart TD
 
 </details>
 
-## 一个 Agent 如何对应一棵工作树？
-
-| 你要做的事 | 用什么 | 怎么确认做对了 |
-|---|---|---|
-| 说明谁做什么 | GitHub Issue | 每个子任务都有交付范围和验收条件。 |
-| 给任务分配开发位置 | Git 分支与 Worktree | 分支记录独立的提交进度，工作树提供实际目录和暂存区。 |
-| 把工作交给 AI | Paseo 工作区与 Agent | Agent 报告的目录、分支和起始提交与任务一致。 |
-| 核对改动、交付版本 | GitHub PR 与 Release | PR 能查看具体提交和差异，Release 能找到获准发布的版本及附件。 |
+## 真实案例｜一个 Agent 如何对应一棵工作树？
 
 以图书管理为例：总控从 `develop` 建立 `feature/books` 分支和 `feature-books/` 工作树，在 Paseo 选择**已有 Worktree**，把 Agent B 放进这个工作区。B 的提交进入 [PR #21](https://github.com/gmfrankwork/paseo-ai-agent-worktree/pull/21)，不需要等首页完成才开始写代码。
 
@@ -325,11 +365,12 @@ flowchart TD
 
 GitHub 上能核对任务、提交与审核，但仅凭多个 PR 不能证明用了多棵工作树。自己复现时，请在每个 Paseo 工作区留下[路径和分支核对结果](labs/018-existing-worktrees.md)，再[比较各自的暂存区](labs/021-isolation-check.md)。
 
-## 运行四个 Agent 合作完成的「书屿」
+## 卡住了，先查哪一步？
 
-[下载 v1.0.0 书屿 ZIP](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.0/shuyu-v1.0.0.zip)，解压后在 `shuyu-v1.0.0/apps/library-demo/` 打开终端，按[运行说明](apps/library-demo/README.md)启动。试着借出一本书，再回首页检查计数。数据只保存在本机浏览器，请使用虚构资料。
-
-![书屿首页实测截图：侧栏可进入图书、读者和借阅管理，首页展示统计与最近借阅](assets/images/library-demo/01-dashboard.png)
+- **两个目录的文件一样，怎么确认隔离了？** [比较公共 Git 目录和各自的暂存区](docs/field-guide/worktrees.md)。
+- **GitHub 已合并，为什么本机没有变化？** [看一次真实同步的三个时间点](cases/issue-3.md)。
+- **不知道如何给 Agent 下任务？** 先看[单任务授权示例](prompts/handbook.md)，再按[并行角色模板](prompts/parallel.md)逐个核对回执。
+- **单独打开功能页面报错？** 先确认公共脚本是否齐全，再按[第 24 课](labs/024-integration.md)临时组合四份代码。
 
 ## 在仓库里找资料
 
@@ -347,18 +388,11 @@ GitHub 上能核对任务、提交与审核，但仅凭多个 PR 不能证明用
 | [assets/](assets/README.md) | 查看教程配图的来源与用途。 |
 | [faq/](faq/README.md) | 排查目录、暂存、同步和审核状态问题。 |
 
-## 卡住了，先查哪一步？
-
-- **两个目录的文件一样，怎么确认隔离了？** [比较公共 Git 目录和各自的暂存区](docs/field-guide/worktrees.md)。
-- **GitHub 已合并，为什么本机没有变化？** [看一次真实同步的三个时间点](cases/issue-3.md)。
-- **不知道如何给 Agent 下任务？** 先看[单任务授权示例](prompts/handbook.md)，再按[并行角色模板](prompts/parallel.md)逐个核对回执。
-- **单独打开功能页面报错？** 先确认公共脚本是否齐全，再按[第 24 课](labs/024-integration.md)临时组合四份代码。
-
 ## 版本与贡献
 
 ### v1.0.0｜按用途下载 50 课
 
-以下附件固定在发布当时，不含之后的自学指南修订。需要本地运行实验时，先看[教材获取与目录核对](docs/field-guide/materials.md)。
+[v1.0.0 发布页](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v1.0.0)的附件固定在发布当时，不含之后的自学指南修订。需要本地运行实验时，先看[教材获取与目录核对](docs/field-guide/materials.md)。
 
 | 想做什么 | 选哪份材料 |
 |---|---|
