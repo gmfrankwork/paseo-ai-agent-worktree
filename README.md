@@ -2,11 +2,11 @@
 
 　　**从自己改一行 README，到带领多个 AI Agent 一起交付功能。** 四个 Agent 同时开发，怎样避免互相覆盖？四份代码各自通过检查，合在一起就一定能跑吗？
 
-**[第一次学习 →](START_HERE.md)**　[继续学习](labs/README.md)　[离线下载](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v1.0.3)
+**[开始学习](START_HERE.md)**　[继续学习](labs/README.md)　[离线下载](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v1.0.3)
 
-**8 篇 · 13 个阶段 · 50 课**　[作者：frank](LICENSE-DOCS.md)
+**8 篇 · 13 阶段 · 50 课**　[作者 frank](LICENSE-DOCS.md)
 
-[学习进度表](LEARNING_CHECKLIST.md) · [AI 私人助教](prompts/learning-assistant.md) · [环境准备](docs/getting-started/README.md)
+[学习进度表](LEARNING_CHECKLIST.md) · [AI 助教](prompts/learning-assistant.md) · [环境准备](docs/getting-started/README.md)
 
 ## 一、一个人怎样带好一支 AI 开发团队？
 
@@ -14,11 +14,11 @@
 
 ![协作示意：拆分任务，四个 Agent 分别在独立工作树开发，提交后独立审核、组合测试，由人决定是否发布](assets/images/collaboration/overview.png)
 
-　　这是开发主线示意图。想核实真实分工？看[六棵工作树的交付记录](cases/parallel-library.md)。第一次学 Git？**前 3 课只需浏览器和一个能建仓库的 GitHub 账号**，不用先下载教材、安装 Paseo 或购买 AI 服务。
+　　图中的 PR 是合并请求：每位开发者把自己的改动单独交给别人检查。想核实真实分工？看[六棵工作树的交付记录](cases/parallel-library.md)。
 
 ## 二、第一次来，按这六步开始
 
-　　**今天的目标：让你写的一句话，从 `main` 进入 `develop`。** 在自己的练习库操作，不用向本教材提交任何改动。
+　　**今天的目标：让你写的一句话，从 `main` 进入 `develop`。** 在自己的练习库操作。前 3 课只需浏览器和一个能建仓库的 GitHub 账号，不用先下载教材、安装 Paseo 或购买 AI 服务。
 
 1. **[读新手指南](START_HERE.md)**。打开两个标签页，一个读教材，一个操作自己的 GitHub 仓库。
 2. **[请 AI 陪练](prompts/learning-assistant.md)**（可选）。把助教卡复制到你自己的 AI 会话。想自己练，直接到下一步。
