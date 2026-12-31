@@ -1,28 +1,37 @@
-# 用 Paseo 和 Git Worktree 并行开发｜多 AI Agent 实战
+# 多 AI Agent 协同开发实战｜Paseo × Git Worktree
 
-　　**从自己改一行 README，到带领多个 AI Agent 一起交付功能。** 你会在 GitHub 上拆任务，用 Git Worktree 给每个任务一个独立目录，在 Paseo 里分派工作，再根据提交和实测结果决定能不能合并。
+　　**从自己改一行 README，到带领多个 AI Agent 一起交付功能。** 四个 Agent 同时开发，怎样避免互相覆盖？四份代码各自通过检查，合在一起就一定能跑吗？
 
-**[第一次学习](START_HERE.md)** · [继续学习：打开课表](labs/README.md) · [AI 私人助教](prompts/learning-assistant.md) · [学习进度表](LEARNING_CHECKLIST.md) · [环境准备](docs/getting-started/README.md)<br>
-课程作者与维护者：[frank（@gmfrankwork）](https://github.com/gmfrankwork) · [原始仓库](https://github.com/gmfrankwork/paseo-ai-agent-worktree) · [版权与转载说明](LICENSE-DOCS.md)
+**[第一次学习 →](START_HERE.md)**　[继续学习](labs/README.md)　[离线下载](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v1.0.3)
 
-## 一、第一次来？按这六步开始
+**8 篇 · 13 个阶段 · 50 课**　[作者：frank](LICENSE-DOCS.md)
 
-　　**今天的目标：让你写的一句话，从 `main` 进入 `develop`。** 前 3 课只需浏览器和一个能建仓库的 GitHub 账号。不用先下载本仓库、安装 Paseo 或购买 AI 服务。
+[学习进度表](LEARNING_CHECKLIST.md) · [AI 私人助教](prompts/learning-assistant.md) · [环境准备](docs/getting-started/README.md)
 
-| 步骤与入口 | 你要做的事 |
-|---|---|
-| 1. [读新手指南](START_HERE.md) | 开两个标签页，左边读教材，右边操作自己的练习库。 |
-| 2. [请 AI 陪练](prompts/learning-assistant.md) | 可选。把提示词复制到自己的 AI 会话，独立学习可跳过。 |
-| 3. [复制进度表](LEARNING_CHECKLIST.md) | 存在仓库外的私人笔记里，记下今天从哪一课开始。 |
-| 4. [准备环境](docs/getting-started/README.md) | 先准备 [GitHub 账号](docs/getting-started/GitHub.md)。第 4 课再装 Git，第 7 课再接入 Paseo。 |
-| 5. [做第 1 课](labs/001-repository.md) | 先检查提交邮箱隐私，再创建 `book-flow-lab`，找到第一次提交。 |
-| 6. [跟课表练习](labs/README.md) | [第 2 课](labs/002-branches.md)先建 `develop`，再改 `main`；[第 3 课](labs/003-first-pr.md)用 Pull Request（PR，合并请求）把改动合入 `develop`。 |
+## 一、一个人怎样带好一支 AI 开发团队？
 
-　　**只有几分钟？[直接做第 1 课 →](labs/001-repository.md)** 初始化 README 就会产生提交。建库前，先在 GitHub 头像 → `Settings → Emails` [核对邮箱隐私](docs/getting-started/GitHub.md)。在自己账号下建库，建议选 `Private` 并开启 README。看到 `main`、`README.md` 并记下第一次提交的短编号，今天就可以先停在这里。
+　　你负责定目标、查结果、决定是否合并。以图书管理应用「书屿」为例：在 GitHub 拆出四个任务，用 Git Worktree 给每个任务独立的目录和暂存区，再在 Paseo 里分派给不同的 Agent。请另一位 Agent 审核后，把四份改动放到一起，亲手试一遍借书和还书。
+
+![协作示意：拆分任务，四个 Agent 分别在独立工作树开发，提交后独立审核、组合测试，由人决定是否发布](assets/images/collaboration/overview.png)
+
+　　这是开发主线示意图。想核实真实分工？看[六棵工作树的交付记录](cases/parallel-library.md)。第一次学 Git？**前 3 课只需浏览器和一个能建仓库的 GitHub 账号**，不用先下载教材、安装 Paseo 或购买 AI 服务。
+
+## 二、第一次来，按这六步开始
+
+　　**今天的目标：让你写的一句话，从 `main` 进入 `develop`。** 在自己的练习库操作，不用向本教材提交任何改动。
+
+1. **[读新手指南](START_HERE.md)**。打开两个标签页，一个读教材，一个操作自己的 GitHub 仓库。
+2. **[请 AI 陪练](prompts/learning-assistant.md)**（可选）。把助教卡复制到你自己的 AI 会话。想自己练，直接到下一步。
+3. **[复制进度表](LEARNING_CHECKLIST.md)**。保存到仓库外的私人笔记里，记下今天从哪一课开始。
+4. **[准备环境](docs/getting-started/README.md)**。先准备 [GitHub 账号](docs/getting-started/GitHub.md)。第 4 课再装 Git，第 7 课再接入 Paseo。
+5. **[做第 1 课](labs/001-repository.md)**。先到 GitHub 头像 → `Settings → Emails` [核对邮箱隐私](docs/getting-started/GitHub.md)，再创建自己的 `book-flow-lab`，建议选 `Private` 并开启 README。初始化 README 就会产生第一次提交。
+6. **[跟课表练习](labs/README.md)**。[第 2 课](labs/002-branches.md)先建 `develop`，再回到 `main` 改一句话。[第 3 课](labs/003-first-pr.md)用 Pull Request（PR，合并请求）把这句话合入 `develop`。
+
+　　**只有几分钟？[先做第 1 课 →](labs/001-repository.md)** 建库前别跳过邮箱隐私检查。看到 `main`、`README.md`，记下第一次提交的短编号，就可以停在这里。
 
 　　**回来继续？** 打开自己的进度笔记，按课号进入[课表](labs/README.md)。例如上次停在第 3 课，先查 PR：已显示 `Merged` 且两个分支都有那句话，就从[第 4 课](labs/004-clone.md)开始，不要再建一个 PR。
 
-## 二、选一种学习方式
+## 三、选一种学习方式
 
 ### 让 AI 陪练（推荐给初学者）
 
@@ -36,7 +45,8 @@
 
 　　**做完实验 → 按第 11 节核对证据 → 先做第 13 节独立练习 → 再看第 14 节答案 → 记录下次第一步。** 两种学法都用这套过关标准。没有实际操作的部分，写明“只读”或“模拟”，留到有条件时补做。
 
-### 已经有基础？按手上的成果接着做
+<details>
+<summary><strong>已经有基础？按手上的成果选择起点</strong></summary>
 
 | 你现在能确认什么？ | 下一步 |
 |---|---|
@@ -48,7 +58,9 @@
 | 已完成前 35 课 | 从 [第 36 课](labs/036-board.md) 管理依赖，或从 [第 41 课](labs/041-local-checks.md) 做自动检查。 |
 | 准备独立带队 | 看[结业任务](labs/050-capstone.md)，再按[实测案例](cases/graduation.md)核对证据。 |
 
-## 三、学完这八篇，你能做什么？
+</details>
+
+## 四、学完这八篇，你能做什么？
 
 | 篇章与起点 | 用自己的成果检查是否学会 |
 |---|---|
@@ -61,15 +73,15 @@
 | [验证 · 041～045](labs/041-local-checks.md) | 用反例检查自动化是否有效，在本机预览并练习回退。 |
 | [结业 · 046～050](labs/046-contracts.md) | 交付键盘跳转功能，留下别人能照着复测的交接单。 |
 
-## 四、看看四个 Agent 合作完成的「书屿」
+### 看看四个 Agent 合作完成的「书屿」
 
 　　「书屿」是练习协作的图书管理小应用。四个 Agent 分别开发首页、图书、读者和借阅。你可以先试一个跨页面的动作：借出一本书，回首页检查计数，再归还并查看记录。
 
 ![书屿首页实测截图：侧栏可进入图书、读者和借阅管理，首页展示统计与最近借阅](assets/images/library-demo/01-dashboard.png)
 
-　　[下载 v1.0.2 书屿 ZIP](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.2/shuyu-v1.0.2.zip)，解压后在 `shuyu-v1.0.2/apps/library-demo/` 打开终端，按[运行说明](apps/library-demo/README.md)启动。数据只保存在本机浏览器，请使用虚构资料。也可以先读[真实交付记录](cases/parallel-library.md)，不用运行应用。
+　　[下载 v1.0.3 书屿 ZIP](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.3/shuyu-v1.0.3.zip)，解压后在 `shuyu-v1.0.3/apps/library-demo/` 打开终端，按[运行说明](apps/library-demo/README.md)启动。数据只保存在本机浏览器，请使用虚构资料。也可以先读[真实交付记录](cases/parallel-library.md)，不用运行应用。
 
-## 五、为什么要给 Agent 分开工作目录？
+## 五、为什么每个任务要有自己的工作树？
 
 　　假设图书 Agent 已经暂存了新页面，借阅 Agent 此时执行提交。如果两者共用同一棵工作树，提交就可能连图书页面一起带走，即使它们从没改过同一个文件。
 
@@ -79,7 +91,7 @@
 | 多个 Agent 共用一个目录 | 共同阅读，由一方写入 | 工作文件和 Git 暂存区都共享，需要协调写入和提交。 |
 | 每个任务一棵 Worktree | 多个功能同时开发、分别审核 | 工作文件和暂存区分开了，接口仍需事先约定，合并前还要联调。 |
 
-## 六、Git、Worktree、Paseo 和 GitHub 怎么配合？
+### Git、Worktree、Paseo 和 GitHub 怎么配合？
 
 | 你要做的事 | 用什么 | 怎么确认做对了 |
 |---|---|---|
@@ -90,7 +102,35 @@
 
 　　**并行篇结束时，试着交出三份结果**：一张 Agent、目录与分支的对应表，一组能单独审核的 PR，一份写明测试了哪些提交、哪些场景通过的借还记录。下方的真实案例可以用来对照。
 
-## 七、学习路线｜八篇，十三个阶段，50 课
+### 真实现场：两位 Agent 同时工作时，先查什么？
+
+　　先看目录，再看状态。这次改版时，配图与读者预审分别在 `docs-visual-103` 和 `review-reader-103` 里进行。同一次查询中，两位 Agent 都显示 `running`。这能说明当时都在运行，不能说明都已交付，更不能据此计算提速倍数。
+
+![Paseo 实测摘录：协作全景图与读者独立验收分别在两个目录，同次查询均为 running](assets/images/collaboration/02-parallel.png)
+
+　　上图是 **Paseo 命令行实测结果的脱敏摘录**，不是桌面界面。对照[图片来源与核对方法](assets/README.md)，试着找出同名目录在 Git 和 Paseo 中分别对应哪一行。
+
+<details>
+<summary><strong>展开对照｜三个 Paseo 工作区与三棵 Git 工作树</strong></summary>
+
+　　**先找工作区。** 左列是目录末段，中间是隔离类型，右列是工作区名称。工作区名称可以自定义，不能单凭名字判定分支。
+
+![Paseo 三个工作区：首页与发布、协作全景图、读者独立验收；类型均为 worktree](assets/images/collaboration/01-workspaces.png)
+
+　　**再核对 Git。** 在下图找到相同目录。创建时三棵树都指向 `822c7ac`，但右侧方括号里的分支各不相同。这个短编号属于本次改版，不要拿它当自己的练习结果。
+
+![Git 工作树实测摘录：三个平级目录的起点相同，分别检出首页、配图和试读分支](assets/images/collaboration/03-worktrees.png)
+
+　　换到自己的项目，按[第 7 课](labs/007-paseo.md)查实际启动目录、当前分支和公共 Git 目录，再按[第 21 课](labs/021-isolation-check.md)验证暂存区隔离。
+
+</details>
+
+## 六、学习路线｜八篇，十三个阶段，50 课
+
+　　展开一个阶段，点课名进入实验。**把[进度表](LEARNING_CHECKLIST.md)复制到自己的笔记里**，停下时记住本次证据和下次第一步。回来先核对现场，不要重复已完成的操作。想一页浏览所有课程，可看[完整课表](labs/README.md)。
+
+<details>
+<summary><strong>展开学习路线图｜从建库到独立交付</strong></summary>
 
 ```mermaid
 flowchart TD
@@ -108,7 +148,7 @@ flowchart TD
     L --> M["46–50　调度、独立交付与结业"]
 ```
 
-　　展开一个阶段，点课名进入实验。**把[进度表](LEARNING_CHECKLIST.md)复制到自己的笔记里**，停下时记住本次证据和下次第一步。回来先核对现场，不要重复已完成的操作。想一页浏览所有课程，可看[完整课表](labs/README.md)。
+</details>
 
 ### 01｜基础篇 · 自己先走完一次交付（第 1～13 课）
 
@@ -348,9 +388,14 @@ flowchart TD
 2. 049 纸面判断 → 050 开发与集成。
 3. 049 实测 → 050 评分。
 
-## 八、真实案例｜一个 Agent 如何对应一棵工作树？
+## 七、真实案例｜一个 Agent 如何对应一棵工作树？
 
 　　以图书管理为例：总控从 `develop` 建立 `feature/books` 分支和 `feature-books/` 工作树，在 Paseo 选择**已有 Worktree**，把 Agent B 放进这个工作区。B 的提交进入 [PR #21](https://github.com/gmfrankwork/paseo-ai-agent-worktree/pull/21)，不需要等首页完成才开始写代码。
+
+　　**Git Worktree 分开工作文件和暂存区，Paseo 管理工作区和会话。** 工作树并不限制 Agent 访问其他目录，也不隔离端口和浏览器数据。亲手验证：[建树](labs/017-batch-worktrees.md) → [接入](labs/018-existing-worktrees.md) → [启动](labs/019-parallel-start.md) → [检查隔离](labs/021-isolation-check.md)。
+
+<details>
+<summary><strong>展开协作流程图｜开发、审核、编写教程和发布</strong></summary>
 
 ```mermaid
 flowchart TD
@@ -366,11 +411,16 @@ flowchart TD
     H --> I["发布 PR：develop → main"]
 ```
 
-　　**Git Worktree 分开工作文件和暂存区，Paseo 管理工作区和会话。** 工作树并不限制 Agent 访问其他目录，也不隔离端口和浏览器数据。亲手验证：[建树](labs/017-batch-worktrees.md) → [接入](labs/018-existing-worktrees.md) → [启动](labs/019-parallel-start.md) → [检查隔离](labs/021-isolation-check.md)。
+</details>
 
 ### 真实分工：六棵任务树，五份 PR
 
-　　这是本项目当时的交付记录。**自己跟做时只开四份开发 PR**：审核者 E 和记录者 F 均不写入练习库。F 按 [第 25 课](labs/025-retrospective.md) 整理证据，不需要再编一套教材。
+　　下图是书屿四份开发 PR 的合并记录。第五份是记录者 F 当时单独提交的教程。**自己跟做时只开四份开发 PR**：审核者 E 和记录者 F 均不写入练习库。F 按 [第 25 课](labs/025-retrospective.md) 整理证据，不需要再编一套教材。
+
+![GitHub 实际 PR 列表：书屿首页、图书、借阅和读者四项功能分别合并，编号为 22、21、20、19](assets/images/collaboration/04-pull-requests.png)
+
+<details>
+<summary><strong>展开六个角色的工作区、分支与 PR 对照表</strong></summary>
 
 　　以下是 [v0.2.0 实验](cases/parallel-library.md)的本地平级目录。`main/` 和 `develop/` 分别用于总控和集成，不计入六棵任务树。远端任务分支已清理，仍可从 PR 查看交付记录。
 
@@ -382,6 +432,8 @@ flowchart TD
 | 07 · D 借阅管理 | `feature-loans/` | `feature/loans` | [#20](https://github.com/gmfrankwork/paseo-ai-agent-worktree/pull/20) |
 | 08 · E 独立审核 | `review-library/` | `review/library` | [只读审核 #17](https://github.com/gmfrankwork/paseo-ai-agent-worktree/issues/17) |
 | 09 · F 并行实验教程 | `docs-parallel-labs/` | `docs/parallel-labs` | [#23](https://github.com/gmfrankwork/paseo-ai-agent-worktree/pull/23) |
+
+</details>
 
 <details>
 <summary>展开对照：电脑上的工作树 vs. GitHub 仓库里的文件</summary>
@@ -410,16 +462,72 @@ flowchart TD
 2. **再看谁改了代码。** [审核 Agent E 的记录](https://github.com/gmfrankwork/paseo-ai-agent-worktree/issues/17#issuecomment-8135896304)指出同名对象不易区分。D 在原 PR 内[补上图书和读者编号](https://github.com/gmfrankwork/paseo-ai-agent-worktree/commit/d148cf78c0cfe40700a723d3714f0769fa437bb7)，E 复核原问题。
 3. **最后比对版本。** 打开 [PR #20 的提交列表](https://github.com/gmfrankwork/paseo-ai-agent-worktree/pull/20/commits)。D 后来又修了同名不同作者的情况。你能解释为什么 E 的复核不能自动覆盖最后这次提交吗？[对照复盘](cases/parallel-library.md)。
 
+<details>
+<summary><strong>查看审核记录截图｜还有哪一个问题被交回开发者？</strong></summary>
+
+![GitHub 独立审核记录：同名读者问题已经复核，但同名不同作者仍需交回借阅模块开发者](assets/images/collaboration/05-review.png)
+
+　　[打开原始记录](https://github.com/gmfrankwork/paseo-ai-agent-worktree/issues/17#issuecomment-8135896304)。复核覆盖当时提交，后续修改要重新检查。
+
+</details>
+
 　　GitHub 上能核对任务、提交与审核，但仅凭多个 PR 不能证明用了多棵工作树。自己复现时，请在每个 Paseo 工作区留下[路径和分支核对结果](labs/018-existing-worktrees.md)，再[比较各自的暂存区](labs/021-isolation-check.md)。
 
-## 九、卡住了，先查哪一步？
+## 八、卡住了，先查哪一步？
 
 - **两个目录的文件一样，怎么确认隔离了？** [比较公共 Git 目录和各自的暂存区](docs/field-guide/worktrees.md)。
 - **GitHub 已合并，为什么本机没有变化？** [看一次真实同步的三个时间点](cases/issue-3.md)。
 - **不知道如何给 Agent 下任务？** 先看[单任务授权示例](prompts/handbook.md)，再按[并行角色模板](prompts/parallel.md)逐个核对回执。
 - **单独打开功能页面报错？** 先确认公共脚本是否齐全，再按[第 24 课](labs/024-integration.md)临时组合四份代码。
 
-## 十、在仓库里找资料
+## 九、学习资料与离线下载
+
+### v1.0.3｜按用途下载 50 课
+
+　　[v1.0.3 发布页](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v1.0.3)提供含协作总览和实测配图的自学手册、完整教材和[版权与转载说明](LICENSE-DOCS.md)。需要本地运行实验时，先看[教材获取与目录核对](docs/field-guide/materials.md)。
+
+| 想做什么 | 选哪份材料 |
+|---|---|
+| 离线阅读 | [单页 HTML 手册](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.3/Git-Paseo-v1.0.3.html)，下载后用浏览器打开。 |
+| 看源码、跑脚本 | [完整教材 ZIP](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.3/Paseo-Labs-v1.0.3.zip)，含书屿和工具，不含 Git 历史。 |
+| 断网练习 Git 和结业项目 | [脱敏练习库 Bundle](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.3/Paseo-Practice-v1.0.3.bundle)，含练习用 `v0.3.0`、`v1.0.0`、`v1.0.1`、`v1.0.2` 和 `v1.0.3`。 |
+| 校验下载 | [SHA256SUMS.txt](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.3/SHA256SUMS.txt)；在下载目录用 `shasum -a 256 文件名`，与对应行逐字核对。 |
+
+　　离线练习库保留文件快照和提交关系，替换了历史中的非隐私保护邮箱，因此**提交号与正式仓库不同**。只在新目录练习，不要推送到正式仓库。需要核对真实 PR 或提交号时，请使用[正式仓库](https://github.com/gmfrankwork/paseo-ai-agent-worktree)的完整克隆。
+
+　　在保存 Bundle 的下载目录打开 Bash，确认 `paseo-practice` 尚不存在，执行以下命令。`-b main` 指定起始分支，`--tags` 读取本地文件中的练习标签，不需要网络：
+
+```bash
+git clone -b main Paseo-Practice-v1.0.3.bundle paseo-practice && cd paseo-practice
+git fetch origin --tags
+git rev-parse HEAD 'v1.0.3^{commit}' 'v0.3.0^{commit}'
+```
+
+　　第一行失败就停止。预期前两个编号相同，第三个是较早的起点。此处 `origin` 是下载文件，不是 GitHub 远端。
+
+　　第 36～50 课请使用含这些课程的源码和配套工具，不能用 v0.3.0 附件代替。Projects、公开部署均为选学；本次没有启用 Pages，也不把 AI 复核当作陌生初学者实测。
+
+<details>
+<summary><strong>历史版本与下载｜按版本从新到旧</strong></summary>
+
+[v1.0.2 排版、署名与分项许可](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v1.0.2) · [书屿](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.2/shuyu-v1.0.2.zip) · [手册](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.2/Git-Paseo-v1.0.2.html) · [教材](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.2/Paseo-Labs-v1.0.2.zip) · [练习库](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.2/Paseo-Practice-v1.0.2.bundle) · [校验清单](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.2/SHA256SUMS.txt)
+
+[v1.0.1 自学指南、进度表与 AI 助教卡](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v1.0.1)
+
+[v1.0.0 首个完整 50 课版本及原始附件](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v1.0.0)
+
+[**v0.3.0 多 Agent 对照、冲突与接管**](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v0.3.0) · [下载 35 课离线手册](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v0.3.0/Git-Paseo-v0.3.0.html) · [含实验脚本的完整教材 ZIP](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v0.3.0/Paseo-Labs-v0.3.0.zip)
+
+[v0.2.1 学习路线与文档导航](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v0.2.1) · [下载 v0.2.1 离线手册（25 课）](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v0.2.1/Git-Paseo-v0.2.1.html) · [查看后续任务](https://github.com/gmfrankwork/paseo-ai-agent-worktree/issues/2)
+
+[v0.2.0 并行篇与书屿](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v0.2.0) · [v0.1.0 基础篇](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v0.1.0)
+
+</details>
+
+## 十、项目结构与贡献指南
+
+<details>
+<summary><strong>展开仓库目录｜查找教材、实验、工具和案例</strong></summary>
 
 　　这些是**每份仓库快照中的内容**，不同于上面的本地工作树。可对照[单任务练习目录](docs/field-guide/worktrees.md)理解两者的区别。
 
@@ -435,53 +543,16 @@ flowchart TD
 | [assets/](assets/README.md) | 查看教程配图的来源与用途。 |
 | [faq/](faq/README.md) | 排查目录、暂存、同步和审核状态问题。 |
 
-## 十一、版本与贡献
+</details>
 
-### v1.0.2｜按用途下载 50 课
+　　没有写权限也能贡献：先 Fork 到自己的账号，在副本的任务分支上修改，再向本项目 `develop` 提交 PR。请在 PR 中注明素材来源与许可，确认你有权按对应条款提交。PR 不会自动改变正式内容。
 
-　　[v1.0.2 发布页](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v1.0.2)提供重新排版的自学手册、完整教材和[版权与转载说明](LICENSE-DOCS.md)。需要本地运行实验时，先看[教材获取与目录核对](docs/field-guide/materials.md)。
+　　遇到卡点，请在 [Issues](https://github.com/gmfrankwork/paseo-ai-agent-worktree/issues) 提供实验编号、步骤、预期和脱敏后的实际结果。贡献教程请看[编写规范](docs/WRITING_GUIDE.md)，从 `develop` 建任务树并向 `develop` 提 PR；合并和发布需人工批准。
 
-| 想做什么 | 选哪份材料 |
-|---|---|
-| 离线阅读 | [单页 HTML 手册](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.2/Git-Paseo-v1.0.2.html)，下载后用浏览器打开。 |
-| 看源码、跑脚本 | [完整教材 ZIP](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.2/Paseo-Labs-v1.0.2.zip)，含书屿和工具，不含 Git 历史。 |
-| 断网练习 Git 和结业项目 | [脱敏练习库 Bundle](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.2/Paseo-Practice-v1.0.2.bundle)，含练习用 `v0.3.0`、`v1.0.0`、`v1.0.1` 和 `v1.0.2`。 |
-| 校验下载 | [SHA256SUMS.txt](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.2/SHA256SUMS.txt)；在下载目录用 `shasum -a 256 文件名`，与对应行逐字核对。 |
+## 十一、作者与版权声明
 
-　　离线练习库保留文件快照和提交关系，替换了历史中的非隐私保护邮箱，因此**提交号与正式仓库不同**。只在新目录练习，不要推送到正式仓库。需要核对真实 PR 或提交号时，请使用[正式仓库](https://github.com/gmfrankwork/paseo-ai-agent-worktree)的完整克隆。
-
-　　在保存 Bundle 的下载目录打开 Bash，确认 `paseo-practice` 尚不存在，执行以下命令。`-b main` 指定起始分支，`--tags` 读取本地文件中的练习标签，不需要网络：
-
-```bash
-git clone -b main Paseo-Practice-v1.0.2.bundle paseo-practice && cd paseo-practice
-git fetch origin --tags
-git rev-parse HEAD 'v1.0.2^{commit}' 'v0.3.0^{commit}'
-```
-
-　　第一行失败就停止。预期前两个编号相同，第三个是较早的起点。此处 `origin` 是下载文件，不是 GitHub 远端。
-
-### 历史版本
-
-[v1.0.1 自学指南、进度表与 AI 助教卡](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v1.0.1)
-
-[v1.0.0 首个完整 50 课版本及原始附件](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v1.0.0)
-
-[v0.1.0 基础篇](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v0.1.0) · [v0.2.0 并行篇与书屿](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v0.2.0)
-
-[**v0.3.0 多 Agent 对照、冲突与接管**](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v0.3.0) · [下载 35 课离线手册](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v0.3.0/Git-Paseo-v0.3.0.html) · [含实验脚本的完整教材 ZIP](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v0.3.0/Paseo-Labs-v0.3.0.zip)
-
-[v0.2.1 学习路线与文档导航](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v0.2.1) · [下载 v0.2.1 离线手册（25 课）](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v0.2.1/Git-Paseo-v0.2.1.html) · [查看后续任务](https://github.com/gmfrankwork/paseo-ai-agent-worktree/issues/2)
-
-### 版权与使用许可
+课程作者与维护者：[frank（@gmfrankwork）](https://github.com/gmfrankwork) · [原始仓库](https://github.com/gmfrankwork/paseo-ai-agent-worktree) · [版权与转载说明](LICENSE-DOCS.md)
 
 - **示例代码和脚本**：[MIT](LICENSE)。允许商用；分发副本或实质性部分时保留版权和许可声明。
 - **新增原创教程**：自[分项许可说明](LICENSE-DOCS.md)生效起，有权授权的新增原创教学内容采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)（署名、非商业性使用、相同方式共享）。
 - **既有内容**：包括 `v1.0.1` 在内，已经按 MIT 提供的内容仍可按 MIT 使用。第三方材料依原条款。转载示例与授权范围见[版权说明](LICENSE-DOCS.md)。
-
-### 学习与贡献提示
-
-　　没有写权限也能贡献：先 Fork 到自己的账号，在副本的任务分支上修改，再向本项目 `develop` 提交 PR。请在 PR 中注明素材来源与许可，确认你有权按对应条款提交。PR 不会自动改变正式内容。
-
-　　第 36～50 课请使用含这些课程的源码和配套工具，不能用 v0.3.0 附件代替。Projects、公开部署均为选学；本次没有启用 Pages，也不把 AI 复核当作陌生初学者实测。
-
-　　遇到卡点，请在 [Issues](https://github.com/gmfrankwork/paseo-ai-agent-worktree/issues) 提供实验编号、步骤、预期和脱敏后的实际结果。贡献教程请看[编写规范](docs/WRITING_GUIDE.md)，从 `develop` 建任务树并向 `develop` 提 PR；合并和发布需人工批准。

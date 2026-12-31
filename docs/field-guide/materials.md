@@ -33,12 +33,12 @@ git clone -b main https://github.com/gmfrankwork/paseo-ai-agent-worktree.git pas
 ## B. 已有离线材料：只选一条路
 
 - **HTML** 用于读课文。**ZIP** 可看源码、在解压根目录跑独立重放脚本，但没有 Git 历史；要求 `git rev-parse`、`git archive` 的操作不能用 ZIP 代替，也不要用 `git init` 伪造历史。
-- **Git Bundle**：从 [v1.0.2 发布页](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v1.0.2) 取得 `Paseo-Practice-v1.0.2.bundle` 与 `SHA256SUMS.txt`，转到离线机器。**按你手上的同一版课文做完一轮**。若保留了旧版附件，用旧版对应的校验清单，不要混用不同版本的步骤号。
+- **Git Bundle**：从 [v1.0.3 发布页](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v1.0.3) 取得 `Paseo-Practice-v1.0.3.bundle` 与 `SHA256SUMS.txt`，转到离线机器。**按你手上的同一版课文做完一轮**。若保留了旧版附件，用旧版对应的校验清单，不要混用不同版本的步骤号。
 
-在保存 Bundle 的下载目录打开 Bash，用 `pwd` 确认入口。在 macOS 运行 `shasum -a 256 Paseo-Practice-v1.0.2.bundle`，与清单同名行核对，完全一致且 `paseo-practice` 不存在才继续：
+在保存 Bundle 的下载目录打开 Bash，用 `pwd` 确认入口。在 macOS 运行 `shasum -a 256 Paseo-Practice-v1.0.3.bundle`，与清单同名行核对，完全一致且 `paseo-practice` 不存在才继续：
 
 ```bash
-git clone -b main Paseo-Practice-v1.0.2.bundle paseo-practice && cd paseo-practice
+git clone -b main Paseo-Practice-v1.0.3.bundle paseo-practice && cd paseo-practice
 ```
 
 在刚进入的 `paseo-practice/` 根执行 `git fetch origin --tags` 读取下载文件的标签。这个 `origin` 是本地文件，历史已脱敏，提交号不能与 GitHub 的正式 PR 硬比。以下把此目录当作教材根。
