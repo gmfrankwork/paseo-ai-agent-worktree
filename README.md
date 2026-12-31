@@ -4,7 +4,7 @@
 
 **8 篇 · 13 阶段 · 50 课**　[作者 frank](LICENSE-DOCS.md)
 
-### 🎓 第一次来？从这里开始学习
+### 🎓 第一次来？从这里开始
 
 　　**零基础也可以学。** 前 3 课只需浏览器和一个能建仓库的 GitHub 账号，不用先安装 Git、Paseo 或购买 AI 服务。跟着[新手入门指南](START_HERE.md)在自己的仓库里练习，建库前先[检查邮箱隐私](docs/getting-started/GitHub.md)。
 
