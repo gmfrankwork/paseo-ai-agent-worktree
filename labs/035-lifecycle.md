@@ -100,6 +100,19 @@ bash labs/handoff.sh replay
 2. 非强制移除干净的 `pushed/` 工作树。此时目录和登记可以消失，保留的本地分支仍指向该轮的 `v2` 提交。
 3. 从这条已有分支重建工作树，检查分支、提交和 `note.txt` 是否恢复。比较的是同一轮移除前后的 ID，不要求等于第 6.3 节的 B。重建目录不会自动推回远端分支。
 
+**亲自复核第二套现场**：在同一 Bash、教程库根目录，把下面的 `/第二套根目录` 替换为刚才 `replay` 输出首行的绝对路径（不要填 `prepare` 的路径）。先单独执行第一行，确认是新临时目录且不等于 `$root`，再逐行查询：
+
+```bash
+second='/第二套根目录'; printf '%s\n' "$second" "$root"
+git -C "$second/seed" worktree list
+git -C "$second/seed" rev-parse refs/heads/test/pushed
+git -C "$second/recovered" rev-parse HEAD
+git -C "$second/recovered" status --porcelain -uall
+cmp "$second/local/note.txt" "$second/recovered/note.txt" && echo '文件相同'
+```
+
+登记表应有 `recovered/` 而无旧 `pushed/`，两个完整 ID 应与这轮输出中删除前的 `test/pushed` 远端记录一致；状态为空，按字节比较的 `cmp` 应触发“文件相同”。若没有保留删除前记录，只能证明当前一致，不补猜历史。
+
 这不是 Paseo 归档测试。原变量仍指向第一套沙盒；重做第 6.2、6.3 节只能证明第一套未变，不能拿它给第二套作恢复证明。最后在同一 Bash、教程库根目录重查第 4 节的 Git 状态，与起点对照。
 
 ## 7. 真实项目案例

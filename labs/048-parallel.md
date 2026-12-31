@@ -32,7 +32,7 @@ git branch --list
 ls -a "$root"
 ```
 
-逐行确认：当前物理路径为该根下的 `practice/`，只有干净的 `develop`，记完整提交为 S。仅有一棵工作树，父目录没有 `a/` 或 `b/`。变量丢失、已有任务分支或其他资料就停；不要猜路径。
+逐行确认：当前物理路径为该根下的 `practice/`，只有干净的 `develop`，记完整提交为 S。仅有一棵工作树，父目录没有 `a/` 或 `b/`。变量丢失、已有任务分支或其他资料就停；不要猜路径。先在仓库外记下 `pwd -P` 的实际路径和 S。若中途关闭窗口，去第 10 节核实现场。
 
 ## 5. 相关概念与工作原理
 
@@ -86,6 +86,23 @@ git -C ../b rev-parse HEAD
 若第二次提示 `already exists`（已经存在），先看第 4 节的目录、分支与登记三份清单。可能第一次尝试已部分生效。保留成功的一棵，不加强制选项，不把现有目录交给乙。
 
 ## 10. 异常恢复方法
+
+**只建了 A 就关掉终端怎么办？** 先停下所有写入。只有记下本轮 `practice/` 的物理路径和首次提交 S，且尚未开始开发，才按下列步骤继续。没有记录或目录已消失，不猜临时路径；保留已有资料，按 [050 第 10 节](050-capstone.md)处理。
+
+1. 在新 Bash、任意目录，把 `/本轮绝对路径/practice` 整段换成笔记里的实际地址，执行 `cd "/本轮绝对路径/practice"`。成功后才在该 `practice/` 里只读核实：
+
+```bash
+pwd -P
+git rev-parse --show-toplevel HEAD
+git status -sb -uall --ignored
+git remote -v
+git branch --list
+git worktree list
+ls -la ..
+```
+
+2. 实际目录与仓库根都应是记录的 `practice/`，干净的 `develop` 仍指向 S，没有远端。只建了 A 时，应只有 `develop` 和 `feature/demo-links`，仅登记 `practice/`、`a/`。在同一 `practice/` 用 `git -C ../a status -sb -uall --ignored` 和 `git -C ../a rev-parse HEAD` 确认 A 的分支、干净状态及完整 S。若只是两个目录都到位了，直接核对第 6.2 节两棵树，不执行创建命令。
+3. 确认路径、记录和实际树一一对应，在同一个 `practice/` 执行 `root=$(cd .. && pwd -P) && printf '%s\n' "$root"`，把核实过的父目录重新记入当前 Bash。再次核对输出。**只有 A 已核实、B 的目录、分支和登记均不存在，且父目录没有其他资料时**，才按原授权补做第 6.1 节第二行 `git worktree add -b feature/demo-access ../b HEAD`，再完整重做第 6.2 节。任何部分不一致都保留现场，不强制移除或重建。
 
 若交接中断，先暂停两人，分别查编辑器未保存内容和第 6.2 节状态。补记暂存、未暂存、未跟踪文件及各自提交。独有资料先独立备份并验读；原作者确认停写、负责人重新指定唯一写入者后才续工。缺回执就保留现场。
 
