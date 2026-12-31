@@ -2,7 +2,8 @@
 
 **从自己改一行 README，到带领多个 AI Agent 一起交付功能。** 你会在 GitHub 上拆任务，用 Git Worktree 给每个任务一个独立目录，在 Paseo 里分派工作，再根据提交和实测结果决定能不能合并。
 
-**[第一次学习](START_HERE.md)** · [继续学习：打开课表](labs/README.md) · [AI 私人助教](prompts/learning-assistant.md) · [学习进度表](LEARNING_CHECKLIST.md) · [环境准备](docs/getting-started/README.md)
+**[第一次学习](START_HERE.md)** · [继续学习：打开课表](labs/README.md) · [AI 私人助教](prompts/learning-assistant.md) · [学习进度表](LEARNING_CHECKLIST.md) · [环境准备](docs/getting-started/README.md)<br>
+课程作者与维护者：[frank（@gmfrankwork）](https://github.com/gmfrankwork) · [原始仓库](https://github.com/gmfrankwork/paseo-ai-agent-worktree) · [版权与转载说明](LICENSE-DOCS.md)
 
 ## 第一次来？按这六步开始
 
@@ -463,11 +464,20 @@ git rev-parse HEAD 'v1.0.1^{commit}' 'v0.3.0^{commit}'
 
 [v1.0.0 首个完整 50 课版本及原始附件](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v1.0.0)
 
-[v0.1.0 基础篇](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v0.1.0) · [v0.2.0 并行篇与书屿](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v0.2.0) · [MIT License](LICENSE)
+[v0.1.0 基础篇](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v0.1.0) · [v0.2.0 并行篇与书屿](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v0.2.0)
 
 [**v0.3.0 多 Agent 对照、冲突与接管**](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v0.3.0) · [下载 35 课离线手册](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v0.3.0/Git-Paseo-v0.3.0.html) · [含实验脚本的完整教材 ZIP](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v0.3.0/Paseo-Labs-v0.3.0.zip)
 
 [v0.2.1 学习路线与文档导航](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v0.2.1) · [下载 v0.2.1 离线手册（25 课）](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v0.2.1/Git-Paseo-v0.2.1.html) · [查看后续任务](https://github.com/gmfrankwork/paseo-ai-agent-worktree/issues/2)
+### 版权与使用许可
+
+- **示例代码和脚本**：[MIT](LICENSE)。允许商用；分发副本或实质性部分时保留版权和许可声明。
+- **新增原创教程**：自[分项许可说明](LICENSE-DOCS.md)生效起，有权授权的新增原创教学内容采用 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans)（署名、非商业性使用、相同方式共享）。
+- **既有内容**：包括 `v1.0.1` 在内，已经按 MIT 提供的内容仍可按 MIT 使用。第三方材料依原条款。转载示例与授权范围见[版权说明](LICENSE-DOCS.md)。
+
+### 学习与贡献提示
+
+　　没有写权限也能贡献：先 Fork 到自己的账号，在副本的任务分支上修改，再向本项目 `develop` 提交 PR。请在 PR 中注明素材来源与许可，确认你有权按对应条款提交。PR 不会自动改变正式内容。
 
 第 36～50 课请使用含这些课程的源码和配套工具，不能用 v0.3.0 附件代替。Projects、公开部署均为选学；本次没有启用 Pages，也不把 AI 复核当作陌生初学者实测。
 
