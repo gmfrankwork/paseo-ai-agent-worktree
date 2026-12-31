@@ -2,7 +2,7 @@
 
 **从自己改一行 README，到带领多个 AI Agent 一起交付功能。** 你会在 GitHub 上拆任务，用 Git Worktree 给每个任务一个独立目录，在 Paseo 里分派工作，再根据提交和实测结果决定能不能合并。
 
-**[第一次来：跟着新手指南做 →](START_HERE.md)**　·　[直接打开第 1 课](labs/001-repository.md)　·　[找回学习进度](LEARNING_CHECKLIST.md)　·　[请 AI 陪练](prompts/learning-assistant.md)
+**[第一次来：跟着新手指南做 →](START_HERE.md)**　·　[直接打开第 1 课](labs/001-repository.md)　·　[复制个人进度表](LEARNING_CHECKLIST.md)　·　[请 AI 陪练](prompts/learning-assistant.md)
 
 前 3 课只需浏览器和自己的 GitHub 账号。**不用先下载这个仓库。** 先在你自己的练习库完成第一次合并，之后按需[准备工具](docs/getting-started/README.md)。
 
@@ -282,6 +282,8 @@ flowchart TD
 **Git Worktree 分开工作文件和暂存区，Paseo 管理工作区和会话。** 工作树并不限制 Agent 访问其他目录，也不隔离端口和浏览器数据。亲手验证：[建树](labs/017-batch-worktrees.md) → [接入](labs/018-existing-worktrees.md) → [启动](labs/019-parallel-start.md) → [检查隔离](labs/021-isolation-check.md)。
 
 ### 真实分工：六棵任务树，五份 PR
+
+这是本项目当时的交付记录。**自己跟做时只开四份开发 PR**：审核者 E 和记录者 F 均不写入练习库。F 按 [第 25 课](labs/025-retrospective.md) 整理证据，不需要再编一套教材。
 
 以下是 [v0.2.0 实验](cases/parallel-library.md)的本地平级目录。`main/` 和 `develop/` 分别用于总控和集成，不计入六棵任务树。远端任务分支已清理，仍可从 PR 查看交付记录。
 

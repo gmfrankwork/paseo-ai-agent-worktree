@@ -12,11 +12,11 @@
 
 ## 3. 实验前置条件
 
-已完成 LAB-003。先按[终端入门](../docs/getting-started/Terminal.md)打开 macOS 终端（输入命令、查看输出的窗口），按 [Git 准备](../docs/getting-started/Git.md)确认 Git 2.31+，按 [GitHub 认证](../docs/getting-started/GitHub.md)准备终端访问个人库。网页已登录不等于终端已认证。
+已完成 LAB-003。先按[终端入门](../docs/getting-started/Terminal.md)打开 macOS 终端（输入命令、查看输出的窗口），按 [Git 安装与私库认证](../docs/getting-started/Git.md)第 1～3 节确认 Git 2.31+ 和终端访问权限。网页已登录不等于终端已认证。用临时令牌时，先按本课第 6 节建容器，再按指南克隆一次，直接回到本课的克隆后检查。
 
 ## 4. 实验开始前的状态
 
-本地还没有这个练习库的副本。若已按[教材获取说明](../docs/field-guide/materials.md)下载教材，保留在另一处。下面的 `main/` 是**个人练习库**的主工作树，不是教材目录，也不要建在教材目录里面。
+首次克隆前本地还没有这个练习库的副本。已完成克隆就跳过创建目录和克隆步骤，不要在原位置重复操作。若已按[教材获取说明](../docs/field-guide/materials.md)下载教材，保留在另一处。下面的 `main/` 是**个人练习库**的主工作树，不是教材目录，也不要建在教材目录里面。
 
 ## 5. 相关概念与工作原理
 

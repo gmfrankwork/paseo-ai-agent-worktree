@@ -13,7 +13,7 @@ LAB-029 · Paseo 原生创建与接入已有工作树｜进阶：交叉核对 Gi
 
 ## 3. 实验前置条件
 
-使用自己的独立练习库 `book-flow-lab`，已将主工作树 `main/` 接入本机 Paseo，且有本地 `develop`。准备 macOS 终端、Git 和能直接调用 Paseo 工具的模型上下文协议（MCP）客户端。需能连接本机服务、创建工作区并写入练习库及工作树所在目录；无需推送权限。基础环境见[准备指南](../docs/field-guide/README.md)。没有 MCP 时可手工建树并读案例，不能把接入和原生创建记为通过。
+使用自己的独立练习库 `book-flow-lab`，已将主工作树 `main/` 接入本机 Paseo，且有本地 `develop`。准备 macOS 终端、Git 和能调用所需内置工具的 Paseo 会话，或已接入本机服务的模型上下文协议（MCP）客户端。需能连接本机服务、创建工作区并写入练习库及工作树所在目录；无需推送权限。基础环境见[准备指南](../docs/field-guide/README.md)。没有可用工具时可手工建树并读案例，不能把接入和原生创建记为通过。
 
 **先确认你能调工具。** 按 [Paseo 官方工具说明](https://paseo.sh/docs/mcp)，在已连本机的 Paseo 中，可用内置工具完成同样的工作区操作，不必为此另开外部 MCP 服务。检查 `Settings → Host → Tools & prompts → Enable tools` 的工具与编排组是否可用。菜单按官方文档整理，不保证所有版本同名；不要擅自扩大权限。使用本人练习项目的新会话，先只发：
 
@@ -29,7 +29,7 @@ LAB-029 · Paseo 原生创建与接入已有工作树｜进阶：交叉核对 Gi
 
 | 检查对象 | 只读核对与通过条件 | 不符时 |
 |---|---|---|
-| 项目 | 在本机 MCP 客户端用 `list_workspaces`，按 `cwd` 填练习库主树绝对路径；用返回的 `workspaceId` 调 `inspect_workspace`，核对目录与所属 `projectId` | 找不到唯一对应项就停，不按显示名猜 |
+| 项目 | 在上述会话或 MCP 客户端用 `list_workspaces`，按 `cwd` 填练习库主树绝对路径；用返回的 `workspaceId` 调 `inspect_workspace`，核对目录与所属 `projectId` | 找不到唯一对应项就停，不按显示名猜 |
 | 起点 | 第 6.1 节确认主树干净、基线存在、名称空闲；实验期间无人移动基线或增减工作树 | 协调后重新记录 |
 | 授权 | 只在练习库新增两条分支、两棵树和两个工作区 | 不碰正式项目或「书屿」，不编辑、提交、归档或删树 |
 
@@ -71,7 +71,7 @@ git worktree add -b lab/manual-k7m2 "../manual-k7m2" refs/heads/develop
 
 ### 6.3 步骤 3：接入已有目录
 
-回到本机 MCP 客户端，选择 `create_workspace`。以下是工具字段，不是终端命令。先逐项核对，不符就取消调用。
+回到上述会话或 MCP 客户端。接下来是写入操作，先由人解除本轮只读限制，仅授权按下表调用一次 `create_workspace`。以下是工具字段，不是终端命令。先逐项核对，不符就取消调用。
 
 | 字段 | 本次值 |
 |---|---|
@@ -83,7 +83,7 @@ git worktree add -b lab/manual-k7m2 "../manual-k7m2" refs/heads/develop
 
 ### 6.4 步骤 4：让 Paseo 原生创建第二棵树
 
-在同一本机 MCP 客户端重新填写 `create_workspace`，不要沿用上一步的 `path`。先在练习库 `main/` 的 macOS 终端复查 6.1 的基线仍为 B、原生分支仍不存在，确认目录短名未占用后才调用一次。
+在同一会话或 MCP 客户端另行授权并重新填写 `create_workspace`，不要沿用上一步的 `path`。先在练习库 `main/` 的 macOS 终端复查 6.1 的基线仍为 B、原生分支仍不存在，确认目录短名未占用后才调用一次。
 
 | 字段 | 本次值 |
 |---|---|

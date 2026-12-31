@@ -13,7 +13,7 @@
 | [007](../../labs/007-paseo.md) 以及后续智能体练习 | [Paseo 桌面版](Paseo.md)；要发消息再配 [AI 提供方](AI-Provider.md) | 本机路径正确，首个只读回复能由人复核；无权限可手查 |
 | [008～023](../../labs/008-issue.md) 开发与审核 | 前面的工具、纯文本编辑器；[010](../../labs/010-publish.md) 前复核提交署名及写权限 | 署名不含私人邮箱；只读凭据不能推送 |
 | [024～025](../../labs/024-integration.md) 联调与复盘 | Python、浏览器 | 可从本机打开联调页面 |
-| [026～035](../../labs/026-solo.md) 对照与集成 | 脚本用 Bash；[030～033](../../labs/030-same-line.md) 加 Node.js | 版本符合下节要求；[029](../../labs/029-native-worktree.md) 另需能调用 Paseo 工具的 MCP 客户端，没有就读案例 |
+| [026～035](../../labs/026-solo.md) 对照与集成 | 脚本用 Bash；[030～033](../../labs/030-same-line.md) 加 Node.js | 版本符合下节要求；[029](../../labs/029-native-worktree.md) 另需能调用工作区工具的 Paseo 会话或 MCP 客户端，没有就读案例 |
 | [036～040](../../labs/036-board.md) 项目管理 | 纸笔即可；网页实操另用全新私有练习库 | 能区分纸面记录和 GitHub 上的实际状态 |
 | [041～045](../../labs/041-local-checks.md) 检查、预览与[046～050](../../labs/046-contracts.md) 综合练习 | Git、Bash；041 的检查用 Python 和 Node.js；调度及预览按课加 Python、浏览器 | 工具达标，能分清教材目录、个人练习库和临时目录 |
 
