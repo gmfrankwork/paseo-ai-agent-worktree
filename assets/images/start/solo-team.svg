@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="960" height="424" viewBox="0 0 960 424" role="img" aria-labelledby="title desc">
+  <title id="title">同样三个页面，两种分工</title>
+  <desc id="desc">一个助手依次做图书、读者、借阅。三个助手可以各做一个页面，两种方式最终都由你验收。</desc>
+  <defs>
+    <g id="bot" stroke="#123f40" stroke-linejoin="round" stroke-width="4">
+      <path d="M0-21V-34"/><circle cy="-35" r="6" fill="currentColor"/>
+      <rect x="-45" y="-9" width="90" height="23" rx="9" fill="currentColor"/>
+      <rect x="-38" y="-25" width="76" height="55" rx="22" fill="#fffdf1"/>
+      <rect x="-29" y="-16" width="58" height="37" rx="14" fill="#123f40"/>
+      <path d="M-11-2v8M11-2v8" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>
+    </g>
+    <path id="next" d="M-15 0h30M4-11 15 0 4 11" fill="none" stroke="#4c7672" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <g id="tasks" font-size="38" font-weight="700" fill="#113f40">
+      <rect width="136" height="76" rx="18" fill="#b9e1fb"/><text x="68" y="52">图书</text>
+      <rect x="211" width="136" height="76" rx="18" fill="#a5efd4"/><text x="279" y="52">读者</text>
+      <rect x="422" width="136" height="76" rx="18" fill="#ffdc94"/><text x="490" y="52">借阅</text>
+    </g>
+  </defs>
+  <rect width="960" height="424" rx="25" fill="#0b4141"/>
+  <rect x="13" y="13" width="934" height="166" rx="17" fill="#fffaf0"/>
+  <rect x="13" y="191" width="934" height="220" rx="17" fill="#effaf5"/>
+  <g text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-weight="700" fill="#123f40">
+    <g font-size="38"><text x="115" y="80">一个助手</text><text x="115" y="129" fill="#526b6b">依次做</text>
+      <text x="115" y="286">三个助手</text><text x="115" y="335" fill="#146857">分头做</text></g>
+    <path d="M216 42v108m0 70v162" stroke="#c2d7d1" stroke-width="3"/>
+    <use xlink:href="#bot" x="285" y="100" color="#8debd1"/>
+    <use xlink:href="#tasks" x="361" y="58"/>
+    <use xlink:href="#next" x="534" y="96"/><use xlink:href="#next" x="745" y="96"/>
+    <g fill="none" stroke="#4c7672" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M339 292v24m-9-9 9 9 9-9m256-15v24m-9-9 9 9 9-9m256-15v24m-9-9 9 9 9-9"/>
+    </g>
+    <use xlink:href="#bot" x="339" y="254" color="#93d6ff"/><use xlink:href="#bot" x="604" y="254" color="#8debd1"/><use xlink:href="#bot" x="869" y="254" color="#ffce65"/>
+    <g font-size="38">
+      <rect x="271" y="326" width="136" height="68" rx="18" fill="#b9e1fb"/><text x="339" y="374">图书</text>
+      <rect x="536" y="326" width="136" height="68" rx="18" fill="#a5efd4"/><text x="604" y="374">读者</text>
+      <rect x="801" y="326" width="136" height="68" rx="18" fill="#ffdc94"/><text x="869" y="374">借阅</text>
+    </g>
+  </g>
+</svg>
