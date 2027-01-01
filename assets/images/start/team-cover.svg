@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1120 344" width="1120" height="344" role="img" aria-labelledby="title desc">
+  <title id="title">多 AI Agent 协同开发实战</title>
+  <desc id="desc">三个助手分别拿着代码、分支与审核文件夹，三条线汇合到同一个节点。</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".25">
+      <stop stop-color="#082f32"/><stop offset="1" stop-color="#0c5951"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#32c7a0" stop-opacity=".44"/><stop offset="1" stop-color="#1fac90" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="shell" x2=".2" y2="1">
+      <stop stop-color="#fffef5"/><stop offset=".72" stop-color="#fff6da"/><stop offset="1" stop-color="#c0dace"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".3" y2="1">
+      <stop stop-color="#154c50"/><stop offset="1" stop-color="#092c34"/>
+    </linearGradient>
+    <linearGradient id="jade" x2=".2" y2="1">
+      <stop stop-color="#aeffdc"/><stop offset="1" stop-color="#50d2ae"/>
+    </linearGradient>
+    <linearGradient id="blue" x2=".25" y2="1">
+      <stop stop-color="#c4efff"/><stop offset="1" stop-color="#73b9ef"/>
+    </linearGradient>
+    <linearGradient id="amber" x2=".1" y2="1">
+      <stop stop-color="#ffe49a"/><stop offset="1" stop-color="#ffae45"/>
+    </linearGradient>
+    <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.5" fill="#a1ffe4" opacity=".18"/>
+    </pattern>
+    <clipPath id="edge"><rect width="1120" height="344" rx="28"/></clipPath>
+    <path id="star" d="M0-15Q1-2 13 0Q1 2 0 15Q-1 2-13 0Q-1-2 0-15Z"/>
+    <!-- Each assistant uses the same shell and a different face, folder and task. -->
+    <g id="head" stroke="#082f32" stroke-width="5" stroke-linejoin="round">
+      <path d="M0-47v-19" stroke="#ecf8da"/>
+      <circle cy="-70" r="10" fill="currentColor"/>
+      <rect x="-86" y="-16" width="172" height="42" rx="16" fill="currentColor"/>
+      <rect x="-72" y="-50" width="144" height="109" rx="44" fill="url(#shell)"/>
+      <rect x="-59" y="-35" width="118" height="72" rx="29" fill="url(#glass)" stroke-width="4"/>
+      <path d="M-48-12q4-13 19-13h23" stroke="#448480" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M-62 44h35l11 10h69q12 0 12 12v36H-74V56q0-12 12-12Z" fill="currentColor"/>
+      <rect x="-62" y="56" width="123" height="46" rx="5" fill="#fffbed" stroke-width="3"/>
+    </g>
+    <path id="folder" d="M-70 66H70q10 0 8 11l-9 47q-2 11-14 11H-55q-12 0-14-11l-9-47q-2-11 8-11Z" stroke="#082f32" stroke-width="5"/>
+    <g id="grip" stroke="#082f32" stroke-width="4">
+      <rect x="-72" y="57" width="28" height="23" rx="11" fill="url(#shell)"/>
+      <rect x="44" y="57" width="28" height="23" rx="11" fill="url(#shell)"/>
+    </g>
+  </defs>
+  <g clip-path="url(#edge)">
+    <rect width="1120" height="344" fill="url(#bg)"/>
+    <ellipse cx="850" cy="157" rx="367" ry="285" fill="url(#glow)"/>
+    <path fill="url(#dots)" d="M540 0h580v344H540Z"/>
+    <g fill="none" stroke="#a6fbe1" opacity=".13" stroke-width="1.5">
+      <circle cx="832" cy="184" r="200"/><circle cx="832" cy="184" r="240"/>
+    </g>
+    <g font-family="'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif" font-weight="800" fill="#fff9e7">
+      <text x="53" y="150" font-size="92">多<tspan dx="19" fill="#ffce65" font-family="Arial,Helvetica,sans-serif" font-size="94" letter-spacing="-2">AI Agent</tspan></text>
+      <text x="53" y="259" font-size="80" letter-spacing="1">协同开发实战</text>
+    </g>
+    <g stroke-linejoin="round" stroke-linecap="round">
+      <path d="M656 245v22q0 24 24 24h304q24 0 24-24v-22M832 242v49" fill="none" stroke="#7cdac0" stroke-width="5"/>
+      <g fill="#ffcf62" stroke="#093a38" stroke-width="4">
+        <circle cx="832" cy="291" r="14"/><circle cx="832" cy="291" r="5" fill="#093a38" stroke="none"/>
+      </g>
+      <g transform="translate(652 138) rotate(-8) scale(.81)" color="#8fcdfb">
+        <use xlink:href="#head"/>
+        <path d="M-16-6V7M22-6V7" stroke="#b4ebff" stroke-width="11"/>
+        <use xlink:href="#folder" fill="url(#blue)"/><use xlink:href="#grip"/>
+        <path d="m-17 91-13 11 13 11M17 91l13 11-13 11M5 87l-10 30" fill="none" stroke="#173e54" stroke-width="7"/>
+      </g>
+      <g transform="translate(1012 138) rotate(8) scale(.81)" color="#ffbe59">
+        <use xlink:href="#head"/>
+        <path d="M-33 4q9-17 18 0M9 4q9-17 18 0" fill="none" stroke="#ffdc85" stroke-width="8"/>
+        <use xlink:href="#folder" fill="url(#amber)"/><use xlink:href="#grip"/>
+        <path d="m-19 101 13 12 25-25" stroke="#663f1a" stroke-width="9" fill="none"/>
+      </g>
+      <g transform="translate(832 114) scale(1.04)" color="#6ce5bc">
+        <use xlink:href="#head"/>
+        <path d="M-23-6V5M23-6V5" stroke="#a1ffe0" stroke-width="11"/>
+        <path d="M-7 10q7 8 14 0" stroke="#a1ffe0" stroke-width="4" fill="none"/>
+        <use xlink:href="#folder" fill="url(#jade)"/><use xlink:href="#grip"/>
+        <g fill="none" stroke="#104941" stroke-width="5">
+          <path d="M-12 91v21m0-4c0-12 25-4 25-17"/><circle cx="-12" cy="86" r="5"/><circle cx="-12" cy="117" r="5"/><circle cx="13" cy="86" r="5"/>
+        </g>
+      </g>
+    </g>
+    <g fill="#ffcd69"><use xlink:href="#star" x="716" y="54"/><use xlink:href="#star" x="1080" y="78"/></g>
+    <g fill="#c5ffe4"><use xlink:href="#star" x="944" y="63"/><use xlink:href="#star" x="578" y="185"/></g>
+  </g>
+</svg>
