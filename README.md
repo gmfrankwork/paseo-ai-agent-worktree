@@ -2,79 +2,38 @@
 
 # 一个人的 AI 开发团队
 
-你让一个 AI 助手做图书管理，另一个做借阅功能。它们都说做完了。**这时借出一本书，图书页还能把它删掉吗？**
+**没用过 Git，也可以从这里开始。**
 
-这套中文实战教程从改一句话开始。你会学着把一款应用拆成几个任务，交给不同的 AI 助手（Agent），再亲手检查它们的成果能否一起工作。
+从保存第一份文件，到组织多个 AI 助手完成一个小应用。这套中文教程带你从自己操作开始，逐步学习分工与协作。
 
-**[从零开始 →](START_HERE.md)**　·　[全部 50 课](labs/README.md)　·　[实战复盘](cases/parallel-library.md)
+**[第一次学习，从这里开始 →](START_HERE.md)** · [查看完整课表](labs/README.md)
 
-前 3 课只需浏览器和 GitHub 账号。不用写代码、安装 Git 或购买 AI 服务。
+前 3 课只需浏览器和 GitHub 账号，不必先安装开发工具或购买 AI 服务。
 
-## 1. 什么时候需要多个助手？
+## 最后能做出什么？
 
-做一个小功能，让一个助手从头做到尾就好。要同时做图书、读者和借阅三个页面，可以先约定大家如何识别同一本书、同一位读者，再分头开发。
+这是课程里的图书管理应用「书屿」。四个助手分别做首页、图书、读者和借阅功能，另外两个负责检查代码、记录过程。你负责分配任务、检查结果，决定哪些改动可以放到一起。
 
-![同样三个页面：一个助手依次完成图书、读者和借阅；三个助手可以各负责一页。](assets/images/start/solo-team.svg)
+[![书屿界面与六个助手的分工标注](assets/images/library-demo/04-team.png)](assets/images/library-demo/04-team.png)
 
-**你来定规则：未归还的书不能删。** 借阅助手负责记录谁借走了哪本书，图书助手在删除前查这份记录。这样，两个助手都知道自己该做什么。
+**借出一本书后，借阅页要有记录，图书页不能随意删除它，首页的数字也要对得上。** 学的就是怎样把这些分头完成的功能，变成能一起工作的应用。
 
-## 2. 怎样分开各自的改动？
+[查看大图](assets/images/library-demo/04-team.png) · [查看运行说明](apps/library-demo/README.md) · [查看真实协作记录](cases/parallel-library.md)
 
-想象两个人共用一个待寄的包裹。你刚放进去一本书，同事放入一张读者卡，寄走时两件东西就一起走了。代码也会这样：在[一次对照实验](cases/agent-modes.md)中，两个助手没动过同一个文件，却把两份改动一起提交了。
+演示使用虚构数据，数据只保存在本机浏览器。图片里的助手分工是教学标注，不是应用按钮。
 
-![GitHub 分任务和审核，Paseo 安排助手，Git Worktree 为图书和借阅各分配一个目录，Git 在同一仓库记录版本。](assets/images/start/tools.svg)
+## 你会怎样一步步学？
 
-| 工具 | 用它来做什么？ |
-|---|---|
-| GitHub | 写下“未归还的书不能删”，审核改动后决定是否合并。 |
-| Paseo | 给图书和借阅助手安排工作区，查看各自的进度。 |
-| Git Worktree（工作树） | 给两个任务各分一个目录，分开存放准备提交的改动。 |
-| Git | 每次提交保存一个版本，方便比较改动、找回旧版。 |
+- **保存第一次修改**：在网页上改一份文件，找到修改记录。
+- **完成一个小任务**：从提出需求，到检查和合并改动。
+- **让多个助手分工**：安排各自的工作目录，说明谁负责什么。
+- **检查结果、处理问题**：发现冲突，接手中断任务，验证功能能否一起运行。
+- **独立完成一次交付**：留下操作与检查记录，让别人能够复查。
 
-分开目录不等于限制访问权限，也不能保证功能合起来就能用。最后还得一起测。
-
-## 3. 六个助手做出了什么？
-
-这是图书管理应用「书屿」。四个助手各做一个页面，另外两个分别审核代码、记录协作过程。借出一本书后，除了去图书页试试能不能删除，你还会去哪里检查？
-
-![书屿实测截图与分工标注：A 首页与公共模块、B 图书、C 读者、D 借阅、E 独立审核、F 记录协作。](assets/images/library-demo/04-team.png)
-
-<details>
-<summary><strong>展开看 22 秒实测：借一本书，检查四个页面</strong></summary>
-
-在借阅页把书借给小周。到图书页确认这本书不能删除，到读者页核对她名下的书，再看首页的借阅数。归还后，「借阅中」从 5 本回到 4 本，「累计借阅」仍是 8 次。
-
-![书屿实测：借出、核对首页和图书及读者状态、归还，再次检查首页统计。](assets/images/library-demo/02-borrow-return.gif)
-
-[静态数字对照](assets/images/library-demo/03-loan-counts.svg) · [下载书屿 ZIP](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/download/v1.0.5/shuyu-v1.0.5.zip) · [本机运行说明](apps/library-demo/README.md) · [配图来源](assets/README.md)
-
-演示使用虚构数据，数据只保存在本机浏览器。自己试时也请使用虚构资料。
-
-</details>
-
-[看任务怎么拆](https://github.com/gmfrankwork/paseo-ai-agent-worktree/issues/12) · [看审核发现的问题](https://github.com/gmfrankwork/paseo-ai-agent-worktree/issues/17) · [看开发者怎么修](https://github.com/gmfrankwork/paseo-ai-agent-worktree/pull/20)
-
-## 4. 今天从哪里开始？
-
-**第一次用 GitHub？** 先[检查邮箱隐私](docs/getting-started/GitHub.md)，再按[第 1 课](labs/001-repository.md)建一个自己的私有练习仓库，用来保存文件和修改记录。看到 `README.md`，能打开第一次提交，今天就可以停在这里。
-
-不用一次学完 50 课。先选一个目标：
-
-| 学习路线 | 做完后，你能…… |
-|---|---|
-| [01～03 · 第一次合并](START_HERE.md) | 在网页上改一句话，把它合并到另一个分支。 |
-| [04～06 · 分开目录](labs/004-clone.md) | 同时打开两个分支，验证各自的改动互不混入。 |
-| [07～13 · 接入 Paseo](labs/007-paseo.md) | 核对助手的工作位置，完成一个小任务的提交和审核。 |
-| [14～25 · 多助手协作](labs/014-task-design.md) | 分配六个角色，合起来验证一次借还。 |
-| [26～45 · 处理意外](labs/026-solo.md) | 解决冲突、接手中断的任务、安排进度并练习回退。 |
-| [46～50 · 独立交付](labs/046-contracts.md) | 带队为书屿增加键盘跳转功能，交给别人复测。 |
-
-第 4 课再装 Git，第 7 课再接入 Paseo。没有 AI 也能手做 Git 练习、用纸笔拆任务。实际启动助手需要[可用的 AI 服务](docs/getting-started/AI-Provider.md)。已有基础可以跳读，动手前先核对每课第 3～4 节的起点。
+课程共有八篇、五十课，不用一次学完。[完整课表](labs/README.md)列出了学习顺序，以及每课做到什么才算完成。
 
 <details>
 <summary><strong>按课号直达：展开 50 课与逐课验收标准</strong></summary>
-
-第 26 课起，按每课要求[区分个人练习库、教材和实验目录](docs/field-guide/materials.md)。最后三课共用一份现场，按[第 48 课的顺序](labs/048-parallel.md)操作，不重复建库。
 
 | 实验 | 做完后检查什么？ |
 |---|---|
@@ -131,12 +90,24 @@
 
 </details>
 
-## 5. 学习资源
+## 这些工具怎样配合？
 
-[环境准备](docs/getting-started/README.md) · [AI 助教](prompts/learning-assistant.md) · [进度表](LEARNING_CHECKLIST.md) · [角色分工卡](prompts/parallel.md) · [常见问题](faq/README.md) · [离线下载 · v1.0.5](https://github.com/gmfrankwork/paseo-ai-agent-worktree/releases/tag/v1.0.5)
+![GitHub 管任务与审核，Paseo 组织助手，Worktree 分开工作目录，Git 保存版本](assets/images/start/tools.svg)
 
-只读课文选 HTML，查看源码选教材 ZIP，需要历史版本做结业练习时选练习库 Bundle。[查看获取与校验方法](docs/field-guide/materials.md)
+**现在不必记住这些工具，用到时课程会说明。** 独立目录不等于权限隔离，分头完成的功能仍需一起检查。
 
-遇到卡点？在 [Issues](https://github.com/gmfrankwork/paseo-ai-agent-worktree/issues) 写明课号、步骤、预期和脱敏后的实际结果。贡献教程请看[编写规范](docs/WRITING_GUIDE.md)，向 `develop` 提交合并请求。
+## 从这里开始，不用自己找路
 
-作者：[frank](https://github.com/gmfrankwork) · 代码、脚本及已按 MIT 授权的既有内容沿用 [MIT](LICENSE)。新增原创教材的 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans) 适用范围及例外见[版权与转载说明](LICENSE-DOCS.md)。
+**第一次学习：** 打开[学习指南](START_HERE.md)，按指引准备、记下进度，再进入第一课。每课都有操作步骤、结果检查和下一步。
+
+**回来继续：** 对照自己的进度，从[完整课表](labs/README.md)进入对应课程。先确认上次成果还在，不必重新创建已有仓库。
+
+后续实际运行助手，需要按课程要求接入[可用的 AI 服务](docs/getting-started/AI-Provider.md)；没有 AI 也能先做前面的网页与 Git 练习。
+
+---
+
+[准备工具](docs/getting-started/README.md) · [可选 AI 助教](prompts/learning-assistant.md) · [学习进度表](LEARNING_CHECKLIST.md) · [遇到问题](faq/README.md) · [离线资料](docs/field-guide/materials.md)
+
+需要反馈？在 [Issues](https://github.com/gmfrankwork/paseo-ai-agent-worktree/issues) 写明课号、步骤和实际结果，先遮盖账号、私人路径等信息，不发送密码或密钥。[贡献说明](docs/WRITING_GUIDE.md) · [配图来源](assets/README.md)
+
+作者：[frank](https://github.com/gmfrankwork)。代码、脚本及已按 MIT 授权的既有内容沿用 [MIT](LICENSE)；新增原创教材的 CC BY-NC-SA 4.0 适用范围及例外见[版权与转载说明](LICENSE-DOCS.md)。
